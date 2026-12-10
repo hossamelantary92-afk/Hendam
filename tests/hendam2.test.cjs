@@ -50,4 +50,5 @@ test('(()=>{let old=page;page=5;let html=scentPage();page=old;return html.includ
 test('hdFashionSearch("تي شيرت").includes("Crew Neck T-shirt") && hdFashionSearch("Oxford").includes("Oxford Shirt")','search supports separated Arabic terms and English names');
 test('(()=>{const old=activeCategory;activeCategory="القطع العلوية";const filters=hdLibFilters();activeCategory=old;return filters.length===5 && filters.some(f=>f.key==="code") && filters.some(f=>f.key==="color")})()','five independent filters retain formality and colour');
 test('hdHomeColorsFor({key:"القطع العلوية:2",color:"أبيض"})[0]==="كحلي" && home().includes("مساحتي الشخصية")','image-accurate colour and personal space retained');
-console.log('PASS: visual library, active filter model and updated home contract');
+test('(()=>{const old=topsOpen,oldCategory=activeCategory;topsOpen=false;const index=hdLibraryRender().includes("hd-library-index");topsOpen=true;activeCategory="القطع العلوية";const detail=hdLibraryRender().includes("hd-library-index");topsOpen=old;activeCategory=oldCategory;return index&&!detail})()','editorial styles scoped to library landing');
+console.log('PASS: visual library, active filter model, editorial scope and updated home contract');

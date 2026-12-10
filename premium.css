@@ -150,19 +150,39 @@ body.light .hd-dashboard .hd-today .row-actions button.hd-gold{color:#fff}
 .hd-lib-active-filters button{padding:3px 8px;min-height:32px;font-size:12px;border-radius:9px;color:var(--gold);background:var(--surface);border:1px solid var(--line)}
 .hd-lib-active-filters .hd-lib-reset{background:transparent;border:0;text-decoration:underline;text-underline-offset:3px}
 .hd-lib-chip span{font-size:15px;margin-inline-start:4px}
-.hd-library .hd-visual-categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.hd-library .hd-visual-categories .hd-category{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;min-width:0;min-height:0;padding:5px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--ink);text-align:start;overflow:hidden}
-.hd-cat-visual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;aspect-ratio:2/1;overflow:hidden;border-radius:9px;background:#f5ede0;min-width:0}
+/* Hendam 2.7 — quiet luxury library covers; original garment/bottle assets unchanged. */
+.hd-library-index .hd-library-title{margin:4px 0 12px}
+.hd-library-index .hd-library-title>div{width:100%;flex-direction:column;align-items:center;gap:3px;text-align:center}
+.hd-library-index .hd-library-title h2{font-size:21px!important;letter-spacing:0;font-weight:600}
+.hd-library-index .hd-library-count{font-size:11.5px;line-height:1.45;white-space:normal;font-weight:400}
+.hd-library-index .hd-lib-search-row{margin-bottom:12px}
+.hd-library-index .hd-lib-search{border-radius:28px;background:transparent;padding-inline:13px}
+#app .hd-library-index .hd-lib-search input{height:44px}
+.hd-library .hd-visual-categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-items:stretch}
+.hd-library .hd-visual-categories .hd-category{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;min-width:0;min-height:0;padding:0;border:1px solid var(--line);border-radius:13px;background:var(--bg);background:color-mix(in srgb,var(--bg) 80%,var(--surface));color:var(--ink);text-align:start;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.hd-cat-visual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;aspect-ratio:2/1;overflow:hidden;border-radius:0;background:var(--hd-cover-bg,#f5ede0);min-width:0;width:100%;position:relative;isolation:isolate}
+.hd-category[data-category="القطع العلوية"]{--hd-cover-bg:#f9f0eb}
+.hd-category[data-category="الجواكت والمعاطف"]{--hd-cover-bg:#f9ede0}
+.hd-category[data-category="البناطيل"]{--hd-cover-bg:#f7ebdc}
+.hd-category[data-category="الأحذية"]{--hd-cover-bg:#f9ecdf}
+.hd-category[data-category="الساعات"]{--hd-cover-bg:#fcf6ec}
+.hd-category[data-category="الإكسسوارات"]{--hd-cover-bg:#f3e6d8}
+.hd-category[data-category="البدل"]{--hd-cover-bg:#f1e1d0}
+.hd-category[data-category="العطور"]{--hd-cover-bg:#f5ede0}
 .hd-cat-image,.hd-garment-photo,.hd-item-image{position:relative;min-width:0;overflow:hidden;background:#f5ede0;display:grid;place-items:center}
-.hd-cat-image{aspect-ratio:1/1}
+.hd-cat-image{aspect-ratio:1/1;background:var(--hd-cover-bg,#f5ede0);width:100%;height:100%;min-height:0}
 .hd-cat-image .product-photo,.hd-garment-photo .product-photo,.hd-item-image .product-photo{display:block;width:100%;height:100%;object-fit:contain;max-width:none;min-height:0;margin:0;transform:scale(var(--hd-lib-zoom,1));transform-origin:center;border:0;background:transparent;border-radius:0}
-.hd-cat-caption{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:8px 4px 5px;min-width:0;flex:1}
-.hd-library .hd-category-copy{display:flex;flex-direction:column;gap:3px;text-align:start;align-items:flex-start;min-width:0}
-.hd-library .hd-category-copy b{font-size:13px;line-height:1.25;color:var(--ink);font-weight:600;overflow-wrap:normal}
+/* Feather only the inner photo edges into a shared warm background,
+   without processing or replacing any original product photograph. */
+.hd-cat-image:not(.hd-cat-image-scent):first-child{-webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000);mask-image:linear-gradient(to right,transparent,#000 7%,#000)}
+.hd-cat-image:not(.hd-cat-image-scent):last-child{-webkit-mask-image:linear-gradient(to left,transparent,#000 7%,#000);mask-image:linear-gradient(to left,transparent,#000 7%,#000)}
+.hd-cat-caption{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:7px 9px 8px;min-width:0;min-height:47px;flex:1}
+.hd-library .hd-category-copy{display:flex;flex-direction:column;gap:2px;text-align:start;align-items:flex-start;min-width:0}
+.hd-library .hd-category-copy b{font-size:clamp(12px,3.25vw,15px);line-height:1.25;color:var(--ink);font-weight:600;overflow-wrap:normal}
 .hd-library .hd-category-copy>span{font-size:11px;font-weight:400;color:var(--muted);line-height:1.2}
-.hd-library .hd-cat-count{color:var(--gold);font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:8px;padding:3px 6px;min-width:26px;text-align:center;flex:none}
+.hd-library .hd-cat-count{color:var(--gold);font-size:15px;font-weight:500;font-variant-numeric:tabular-nums;border:0;border-inline-start:1px solid var(--line);border-radius:0;padding:1px 8px 1px 0;min-width:25px;text-align:center;flex:none}
 @media(max-width:699px){.hd-library .hd-visual-categories>.hd-category:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 4.5px);display:flex;flex-direction:column;align-items:stretch;gap:0}}
-.hd-cat-image-scent img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;mix-blend-mode:multiply;padding:8px;background:transparent}
+.hd-cat-image-scent img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;mix-blend-mode:multiply;padding:5px;background:transparent}
 .hd-cat-image-scent .fc-placeholder{width:100%;height:100%;min-height:0;aspect-ratio:1;border:0;background:transparent;color:#85672e}
 .hd-cat-image-scent .fc-placeholder small{display:none}
 .hd-cat-image-scent svg{width:36%;max-height:65%;color:#85672e}
@@ -179,7 +199,10 @@ button.hd-library-garment .hd-garment-caption>span{font-size:11px;line-height:1.
 .hd-library .hd-library-empty{display:grid;place-items:center;gap:8px;padding:28px 12px;text-align:center;border:1px dashed var(--line);border-radius:12px;margin:8px 0;color:var(--muted)}
 .hd-library-empty svg{width:26px;height:26px;color:var(--gold)}.hd-library-empty b{color:var(--ink);font-size:15px}.hd-library-empty p{margin:0;font-size:13px}
 .hd-library-subhead{font-size:16px;margin:12px 0 6px;color:var(--gold)}
-.hd-library button.hd-category:hover,.hd-library button.hd-library-garment:hover,#itemDialog button.hd-library-garment:hover{background:var(--surface);color:var(--ink);border-color:var(--gold)}
+.hd-library button.hd-library-garment:hover,#itemDialog button.hd-library-garment:hover{background:var(--surface);color:var(--ink);border-color:var(--gold)}
+.hd-library .hd-visual-categories button.hd-category:hover{background:var(--bg);background:color-mix(in srgb,var(--bg) 80%,var(--surface));color:var(--ink);border-color:var(--line)}
+@media(hover:hover) and (pointer:fine){.hd-library .hd-visual-categories button.hd-category:hover{border-color:var(--gold)}}
+.hd-library .hd-visual-categories button.hd-category:active{border-color:var(--gold)}
 .hd-library button:focus-visible,#itemDialog button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media(hover:none){.hd-library button:not(:active):hover{color:inherit;background:var(--surface)}.hd-library .hd-lib-filter-button:not(:active):hover{color:var(--gold)}}
 #itemDialog{box-sizing:border-box;width:min(480px,calc(100% - 24px));max-width:calc(100% - 24px)!important;max-height:min(84dvh,820px);padding:12px!important;border-radius:16px;background:var(--bg)!important;color:var(--ink)!important;border:1px solid var(--line);overflow-y:auto}
