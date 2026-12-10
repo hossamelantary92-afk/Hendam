@@ -17,12 +17,13 @@ Baseline: `da74cfdb7804ca3b696627442343db3dfc89706b`. All original catalog IDs a
 | 10 | Data integration checks, image batch, refinements, cache revision | see current release commit |
 
 ## Image inventory
-- 150 clothing types: 25 pre-existing photos + 85 generated visual references = 110 available; 40 missing. No incorrect product image substitutes.
+- 150 clothing types: 25 pre-existing photos + 110 generated visual references = 135 available; 15 missing. No incorrect product image substitutes.
 - New educational photos: `101-blazer.webp` (navy blazer, generic), `206-chinos.webp` (beige chinos, generic). AI-generated original unbranded product photography, not official brand images. Prompts: front-facing whole single garment, luxury catalog product photo, soft studio lighting, warm ivory background, no text, branding, people or accessories.
 - Phase 11 outerwear: all 25 educational outerwear images mapped; 24 newly uploaded WebP references, cache v51. Image files confirmed by repository inventory; device visual review pending.
 - Phase 11 bottoms: all 20 educational bottoms images mapped; 19 newly uploaded WebP references, cache v52. Image files confirmed by repository inventory; device visual review pending.
 - Phase 11 footwear: all 25 educational footwear images mapped, cache v53. Repository inventory verified; visual device review pending.
 - Phase 11 watches: all 15 educational watch and strap images mapped, cache v54. Repository inventory verified; visual device review pending.
+- Phase 11 accessories: all 25 educational accessory images mapped, cache v55. Repository inventory verified; visual device review pending.
 - 2 original editorial PNGs converted to WebP; originals retained.
 - 284 fragrance editions: 0 verified bottle photo mappings currently. 59 existing note-image mappings reuse 18 illustrative family image files; do not imply each is a distinct ingredient photo.
 - Preserve curated source references and exact edition identifiers; image rights and price verification remain future batches.
