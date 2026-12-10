@@ -31,7 +31,7 @@ test('(()=>{const a=hdGenerate(); const b=hdGenerate({...hdOutCfg,only:"owned"},
 test('hdFrMatches(scentAll().find(x=>x[0]==="dior-sauvage-edt"),{q:"Sauvage",strength:"EDT"}) && !hdFrMatches(scentAll().find(x=>x[0]==="dior-sauvage-edp"),{q:"Sauvage",strength:"EDT"})','unified fragrance concentration');
 test('hdGuides.length===9 && hdGuides.reduce((n,g)=>n+g[2].length,0)===41 && hdAcadQuestion(0,0).filter(x=>x.ok).length===1','9 tracks and 41 lessons');
 test('hdAcadSave("0:0",false) && hdAcadSave("0:0",true) && hdProgress()["0:0"].completed && hdProgress()["0:0"].wrong===1','progress and correction');
-test('home().includes("إطلالة اليوم") && home().includes("الطقس (اختيار يدوي)")','daily home renders');
+test('home().includes("إطلالة اليوم") && home().includes("الطقس")&&!home().includes("اختيار يدوي")','daily home renders');
 test('hdStyleData.length===10 && hdColorPalette("كحلي","complementary").length===3','style and color data');
 test('(()=>{hdOutfit=hdGenerate();return hdOutSave()&&hdRead(HD_OUT).length===1})()','save outfit locally');
 test('hdStoreRecord(HD_JOURNAL,{id:"sample-journal",name:"Test",rating:"4",catalogId:"dior-sauvage-edt"}) && hdJournal().includes("Test")','personal journal save');
@@ -40,3 +40,6 @@ console.log('PASS: outfit generation, owned-only and locks, save, concentration 
 test('(()=>{const o=hdTodayOutfit();const m=hdDailyMini("القطعة العلوية",o.top,"top");return m.includes("hd-mini-media")&&!m.includes("<b>")&&!m.includes("لون مقترح:")})()','visual-only outfit card');
 test('hdHomePalette({top:{color:"كحلي"},bottom:{color:"كريمي"},shoe:{color:"كحلي"}}).match(/hd-palette-entry/g).length===2','deduplicated suggested palette');
 test('home().includes("hd-home-palette")&&home().includes("data-hd-home-studio")&&home().includes("data-hd-home-save")','visual home retains actions');
+
+test('hdHomePalette({top:{color:"كحلي"}}).includes("<circle")&&!home().includes("الصور مرجعية وقد تختلف")','visual swatches and compact dashboard');
+test('new Set(Object.values(hdDiscoveryIcons)).size===4','distinct discovery icons');
