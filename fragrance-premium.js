@@ -206,14 +206,16 @@ function hpWrapText(ctx,value,max){
 }
 async function hpExportCanvas(x){
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');if(!ctx)throw Error('Canvas unavailable');
- const w=1080,p=hpProfile(x),font='Arial, sans-serif',gold='#dfbd79',cream='#f6e8ce';
+ const w=1080,p=hpProfile(x),font='HendamArabic, Arial, sans-serif',gold='#dfbd79',cream='#f6e8ce';
+ if(document.fonts?.load)await Promise.allSettled([document.fonts.load('400 30px HendamArabic','الهرم العطري'),document.fonts.load('700 30px HendamArabic','هندام')]);
  const logo=await hpLoadLocalImage('./icon.svg'),bottle=catalogBottleImages[x[0]]?await hpLoadLocalImage(catalogBottleImages[x[0]]):null;
- ctx.font='30px '+font;
+ ctx.font='bold 32px '+font;
  const label=x[2]+' · '+x[1],name=hpWrapText(ctx,label,850);
+ ctx.font='27px '+font;
  const rows=p.stages.map((arr,i)=>{
   const content=arr.length?arr.join('  ·  '):'غير متاحة من المصدر';
   const lines=hpWrapText(ctx,content,[400,610,760][i]);
-  return {lines,height:i===0?Math.max(250,120+lines.length*80):Math.max(158,90+lines.length*42)};
+  return {lines,height:i===0?Math.max(250,120+lines.length*80):Math.max(158,115+lines.length*42)};
  });
  const loose=p.unplaced.length?hpWrapText(ctx,p.unplaced.join('  ·  '),870):[];
  const showPyramid=p.stages.some(a=>a.length);

@@ -129,3 +129,5 @@
 .hp-note-card .hp-outline{white-space:normal}
 @media(max-width:400px){.hp-pyramid{padding:7px 4px}.hp-layer-0 .hp-layer-content{padding-inline:13%}.hp-layer-1 .hp-layer-content,.hp-layer-2 .hp-layer-content{padding-inline:10%}.hp-compare .hp-layer-content{padding-inline:5%}.hp-compare .hp-layer-0 .hp-layer-content{padding-inline:6%}.hp-compare .hp-note-card .hp-outline{padding:8px 3px}.fc-detail{padding:9px;gap:7px}}
 @media(prefers-reduced-motion:reduce){.hp-note{transition:none!important}}
+@font-face{font-family:HendamArabic;src:url('./fonts/hendam-arabic-regular.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:HendamArabic;src:url('./fonts/hendam-arabic-bold.woff') format('woff');font-weight:700;font-style:normal;font-display:swap}
