@@ -57,7 +57,11 @@ const hpExtras=[
 const hpNorm=v=>String(v||'').normalize('NFKC').toLowerCase().trim().replace(/[\u064b-\u065f\u0670ـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/\s+/g,' ');
 const hpSlug=v=>v.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const hpAliases={
- 'mandarin':['يوسفي','اليوسفي','ماندرين','Mandarin Orange'],
+ 'mandarin':['يوسفي','اليوسفي','ماندرين','مندرِين','مندرین','Mandarin Orange'],
+ 'bergamot':['برجموت','برغاموت','Bergamot Orange'],
+ 'vanilla':['فانيلا','فانيليا','Vanilla'],
+ 'lavender':['خزامى','خزامي','الخزامى'],
+ 'guaiac-wood':['خشب الغاياك','خشب الغواياك','Guaiac'],
  'cedarwood':['خشب الأرز','خشب الارز','Cedar Wood','Cedar'],
  'marine-accord':['نوتات بحرية','أكورد بحري','Marine Notes','Sea Notes'],
  'aquatic-accord':['أكورد مائي','Aquatic Notes'],
@@ -66,7 +70,6 @@ const hpAliases={
  'leather':['أكورد جلدي','نوتات جلدية'],
  'labdanum':['لادن','لبدانوم'],
  'oakmoss':['طحلب بلوط','Oak Moss'],
- 'guaiac-wood':['خشب الغاياك','خشب الغواياك','خشب الغواياك','Guaiac'],
  'sandalwood':['خشب الصندل','Sandal Wood'],
  'tonka-bean':['حبوب تونكا','حبوب التونكا','Tonka'],
  'frankincense':['لبان الذكر','Olibanum'],
@@ -82,15 +85,15 @@ const hpAliases={
  'incense-accord':['Incense'],
  'vetiver':['فيتيفير']
 };
-const hpAtlas=new Map(),hpLookup=new Map();
+const hpAtlas=new Map(),hpLookup=new Map(),hpRawLabels=new Map();
 function hpRegister(ar,en,family,description,effect){
  const id=hpSlug(en),item={id,ar,en,family,description,effect};hpAtlas.set(id,item);
  for(const a of [ar,en,...(hpAliases[id]||[])])hpLookup.set(hpNorm(a),id);
 }
 scentNotes.forEach(n=>hpRegister(n[0],n[1],n[2],n[4],n[5]));
 hpExtras.forEach(n=>hpRegister(...n));
-function hpId(n){return hpLookup.get(hpNorm(n))||('raw:'+hpNorm(n))}
-function hpEntry(id){return hpAtlas.get(id)||{id,ar:id.replace(/^raw:/,''),en:'غير متاح',family:'غير مصنفة',description:'لا يتوفر وصف موثق في موسوعة النوتات بعد.',effect:'لا يُستنتج تأثيرها من الاسم وحده.'}}
+function hpId(n){const known=hpLookup.get(hpNorm(n));if(known)return known;const id='raw:'+hpNorm(n);if(!hpRawLabels.has(id))hpRawLabels.set(id,String(n).trim());return id}
+function hpEntry(id){return hpAtlas.get(id)||{id,ar:hpRawLabels.get(id)||id.replace(/^raw:/,''),en:'غير متاح',family:'غير مصنفة',description:'لا يتوفر وصف موثق في موسوعة النوتات بعد.',effect:'لا يُستنتج تأثيرها من الاسم وحده.'}}
 /* source, x, y, width, height percentages. Use crops only where the ingredient is clearly visible. */
 const hpImages={
  bergamot:['citrus',10,25,16,31,true],
@@ -157,5 +160,5 @@ function hpImage(n,large=false){
  const id=hpId(n),r=hpImages[id];if(!r)return '';
  const [file,x,y,w,h,representative]=r;
  const style='background-image:url(./'+file+'.webp);background-size:'+10000/w+'% '+10000/h+'%;background-position:'+100*x/(100-w)+'% '+100*y/(100-h)+'%';
- return '<span role="img" title="'+(representative?'صورة تمثيلية للأكورد':'صورة توضيحية للنوتة')+'" aria-label="'+hpEsc(n)+(representative?' · تمثيلية':' · توضيحية')+'" class="hp-ingredient'+(large?' hp-large':'')+(representative?' hp-representative':'')+'" style="'+style+'"></span>';
+ return '<span role="img" title="'+(representative?'صورة تمثيلية للانطباع العطري':'صورة توضيحية للنوتة')+'" aria-label="'+hpEsc(n)+(representative?' · تمثيلية':' · توضيحية')+'" class="hp-ingredient'+(large?' hp-large':'')+(representative?' hp-representative':'')+'" style="'+style+'"></span>';
 }

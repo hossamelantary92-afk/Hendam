@@ -31,7 +31,7 @@ function hpNote(n,shared=new Set(),context=''){
 function hpPyramid(x,shared=new Set()){
   const p=hpProfile(x),known=p.stages.some(a=>a.length);
   return '<div class="hp-pyramid" dir="rtl" aria-label="الهرم العطري">'+
-    (known?p.stages.map((a,i)=>'<div class="hp-layer hp-layer-'+i+'">'+hpShape(i)+'<div class="hp-layer-content"><header><b>'+hpStages[i][1]+'</b><small>'+hpStages[i][2]+'</small></header><div class="hp-notes">'+(a.length?a.map(n=>hpNote(n,shared,x[0])).join(''):'<span class="hp-missing">غير متاحة من المصدر</span>')+'</div></div></div>').join(''):'<p class="hp-missing">الترتيب الهرمي غير موثق لهذا الإصدار.</p>')+
+    (known?p.stages.map((a,i)=>'<div class="hp-layer hp-layer-'+i+(a.length>6?' hp-dense':'')+'">'+hpShape(i)+'<div class="hp-layer-content"><header><b>'+hpStages[i][1]+'</b><small>'+hpStages[i][2]+'</small></header><div class="hp-notes">'+(a.length?a.map(n=>hpNote(n,shared,x[0])).join(''):'<span class="hp-missing">غير متاحة من المصدر</span>')+'</div></div></div>').join(''):'<p class="hp-missing">الترتيب الهرمي غير موثق لهذا الإصدار.</p>')+
     (p.unplaced.length?'<div class="hp-unplaced"><h5>نوتات معلنة دون ترتيب مؤكد</h5><div class="hp-notes">'+p.unplaced.map(n=>hpNote(n,shared,x[0])).join('')+'</div></div>':'')+
     (p.remarks.length?'<details class="hp-evidence"><summary>ملاحظات المصدر</summary><p>'+p.remarks.map(hpEsc).join(' · ')+'</p><p>'+hpEsc(p.raw)+'</p></details>':'')+'<div class="hp-note-panel" hidden></div></div>';
 }
@@ -53,7 +53,7 @@ function hpNoteCard(id,context=''){
  const n=hpEntry(id),all=(hpIndex.get(id)||[]).filter(x=>x[0]!==context),img=hpImage(n.ar,true);
  const sections=[['عطور عربية',all.filter(x=>scentLocal.includes(x))],['عطور عالمية',all.filter(x=>scentGlobal.includes(x))],['اقتصادية',all.filter(x=>smartTier(x)==='اقتصادية')],['متوسطة',all.filter(x=>smartTier(x)==='متوسطة')],['راقية وفاخرة',all.filter(x=>['راقية','فاخرة'].includes(smartTier(x)))]];
  return '<article class="hp-note-card"><div class="hp-card-heading">'+img+'<div><h4>'+hpEsc(n.ar)+'</h4><small dir="ltr">'+hpEsc(n.en)+'</small><p>'+hpEsc(n.family)+'</p></div></div>'+
- (hpImages[id]?.[5]?'<small>الصورة تمثيلية للانطباع العطري، وليست مكوّنًا طبيعيًا محددًا.</small>':'')+
+ (!img?'<small>الصورة الفردية غير متاحة بعد.</small>':hpImages[id]?.[5]?'<small>الصورة تمثيلية للانطباع العطري؛ لا تؤكد وجود مادة طبيعية في التركيبة.</small>':'')+
  '<p><b>الرائحة:</b> '+hpEsc(n.description)+'</p><p><b>التأثير:</b> '+hpEsc(n.effect)+'</p><p class="hp-card-count">'+all.length+' عطرًا آخر يحمل النوتة المعلنة</p>'+
  sections.filter(([,a])=>a.length).map(([l,a])=>'<details class="hp-note-list"><summary>'+l+' ('+a.length+')</summary>'+a.slice(0,5).map(hpFragranceLink).join('')+(a.length>5?'<small>5 أمثلة من '+a.length+'</small>':'')+'</details>').join('')+
  '<button class="hp-outline" data-hp-directory="'+hpEsc(id)+'">فتح النوتة في الموسوعة</button><button class="hp-outline" data-hp-explore="'+hpEsc(id)+'">كل العطور بهذه النوتة</button></article>';
@@ -71,7 +71,7 @@ function hpOpenFragrance(id){const x=scentAll().find(x=>x[0]===id);if(!x)return;
 function hpToggle(b){
  const host=b.closest('.hp-pyramid,.hp-directory,.nv-notes');if(!host)return;
  const panel=host.querySelector('.hp-note-panel');if(!panel)return;
- const selected=b.getAttribute('aria-expanded')==='true'&&!panel.hidden;
+ const selected=!panel.hidden&&(b.getAttribute('aria-expanded')==='true'||(host.classList.contains('hp-directory')&&hpDirectoryId===b.dataset.hpNote));
  host.querySelectorAll('[data-hp-note]').forEach(e=>e.setAttribute('aria-expanded','false'));
  if(selected){panel.hidden=true;panel.innerHTML='';if(host.classList.contains('hp-directory'))hpDirectoryId='';return}
  b.setAttribute('aria-expanded','true');panel.hidden=false;panel.innerHTML=hpNoteCard(b.dataset.hpNote,b.dataset.hpContext||'');
