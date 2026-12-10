@@ -115,3 +115,22 @@ function hpCompare(a,b){
  '<p class="note">المواسم والمناسبات اقتراحات تحريرية. الثبات والفوحان غير مقاسين بصورة موحدة. الأسعار مرجعية وليست أسعارًا لحظية.</p><div class="hp-duo">'+[x,y].map(v=>'<div><button data-scent-global-save="'+hpEsc(v[0])+'">حفظ العطر</button>'+(Number.isFinite(v[10])?'<a class="fc-source" href="'+hpEsc(v[12]||v[8])+'" target="_blank" rel="noopener noreferrer">مرجع السعر ↗</a>':'')+'</div>').join('')+'</div></section>';
 }
 function hpOpenCompare(a,b=''){hpCompareSelection=[a,b];scentTab='compare';catalogOpen='';render();window.scrollTo(0,0)}
+function hpAlternativeCandidates(x){
+ const documented=scentAltPairs.filter(p=>p[0]===x[0]||p[1]===x[0]).map(p=>({pair:p,y:scentAll().find(v=>v[0]===(p[0]===x[0]?p[1]:p[0]))})).filter(v=>v.y);
+ const price=smartUnitPrice(x),ids=new Set(documented.map(v=>v.y[0]));
+ // Functional options only: an editorial match by use and climate, not a smell similarity score.
+ const extra=price!==null&&price>=350?scentAll().filter(y=>y!==x&&!ids.has(y[0])&&['اقتصادية','متوسطة'].includes(smartTier(y))&&x[6]===y[6]&&x[7].split('،').some(o=>y[7].split('،').map(s=>s.trim()).includes(o.trim()))).sort((a,b)=>Number(b[4]===x[4])-Number(a[4]===x[4])||smartUnitPrice(a)-smartUnitPrice(b)).slice(0,6).map(y=>({y,pair:null})):[];
+ return [...documented,...extra];
+}
+function hpAlternatives(x){
+ const candidates=hpAlternativeCandidates(x);
+ if(!candidates.length)return '';
+ return '<section class="hp-alternatives"><h4>البدائل والمقارنات</h4><p class="note">ترشيحات من الدور العربية والعالمية. التشابه الشمي والأداء لا يُضمنان؛ جرّب عينة.</p>'+candidates.map(({pair,y})=>{
+  const shared=hpShared(x,y),a=smartUnitPrice(x),b=smartUnitPrice(y),delta=a!==null&&b!==null?a-b:null;
+  const commonUse=x[7].split('،').map(s=>s.trim()).filter(s=>y[7].split('،').map(o=>o.trim()).includes(s));
+  const kind=pair?({'طابع متقارب':'طابع عطري متقارب','بديل وظيفي':'بديل وظيفي لنفس المناسبة'}[pair[2]]||pair[2]):'بديل وظيفي لنفس المناسبة';
+  return '<details class="hp-alt"><summary><div><b dir="auto">'+hpEsc(y[2])+'</b><small>'+hpEsc(y[1]+' · '+smartTier(y))+'</small></div><span>'+hpEsc(kind)+'</span></summary><p><b>سبب الترشيح:</b> '+hpEsc(pair?pair[3]:'مناسب لـ '+commonUse.join('، ')+' وفي طقس '+x[6]+'؛ ينتمي إلى فئة اقتصادية أو متوسطة.')+'</p><p><b>النوتات المشتركة المسجلة:</b> '+([...shared].map(id=>hpEsc(hpEntry(id).ar)).join('، ')||'لا توجد نوتات مشتركة مؤكدة')+'</p><p><b>الاختلاف:</b> '+hpEsc(pair?pair[4]:'الطابع المعلن '+x[4]+' مقابل '+y[4]+'؛ لا توجد مقارنة شمية مباشرة.')+'</p><p>'+hpEsc(hpPrice(y))+(delta===null?' · الفارق غير متاح':delta>0?' · أوفر بنحو '+Math.round(delta)+' ر.س / 100 مل':delta<0?' · أعلى بنحو '+Math.round(-delta)+' ر.س / 100 مل':' · نفس السعر المرجعي لكل 100 مل')+'</p>'+
+ (pair&&pair[5]?'<a href="'+hpEsc(pair[5])+'" target="_blank" rel="noopener noreferrer">مصدر الترشيح ↗</a>':'<small>ترشيح تحريري حسب المناسبة والطقس.</small>')+
+ '<div class="fc-actions"><button data-hp-open="'+hpEsc(y[0])+'">تفاصيل العطر</button><button data-hp-compare="'+hpEsc(x[0]+'|'+y[0])+'">قارن الهرمين</button></div></details>';
+ }).join('')+'<button data-scent="alternatives">موسوعة البدائل الاقتصادية ←</button></section>';
+}

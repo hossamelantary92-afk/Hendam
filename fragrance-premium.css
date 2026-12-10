@@ -89,3 +89,9 @@
 .hp-comparison-table>div>small{color:var(--gold);display:block;text-align:center;font-size:12px}
 .hp-comparison-table>div>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;text-align:center;font-size:12px;margin-top:4px}
 @media(max-width:500px){.hp-compare .hp-duo{gap:4px}.hp-compare .hp-layer-0{min-height:105px}.hp-compare .hp-layer-0 .hp-layer-content{padding-top:46px}.hp-compare .hp-layer-1,.hp-compare .hp-layer-2{min-height:70px}.hp-compare .hp-ingredient{width:26px;height:26px}.hp-compare .hp-note{min-height:36px!important}}
+.hp-alt{border:1px solid #c5a05944;border-radius:11px;padding:8px;margin:6px 0}
+.hp-alt summary{display:flex;align-items:center;justify-content:space-between;gap:5px;cursor:pointer}
+.hp-alt summary>div{display:grid;min-width:0;gap:2px}
+.hp-alt summary span{font-size:10px;color:var(--gold);border:1px solid #c5a05966;border-radius:7px;padding:4px;max-width:44%}
+.hp-alt p{font-size:12px;margin:7px 0;line-height:1.55}
+.hp-alt a{color:var(--gold);font-size:12px}
