@@ -84,6 +84,7 @@ function hpBind(){
  if(typeof hpExplorerBind==='function')hpExplorerBind();
 }
 function hpClick(b){
+ if(hpExplorerClick(b))return true;
  if(b.dataset.hpCompare){const [a,c]=b.dataset.hpCompare.split('|');hpOpenCompare(a,c||'');return true}
  if(b.dataset.hpNote!==undefined){hpToggle(b);return true}
  if(b.dataset.hpOpen){hpOpenFragrance(b.dataset.hpOpen);return true}
@@ -133,4 +134,56 @@ function hpAlternatives(x){
  (pair&&pair[5]?'<a href="'+hpEsc(pair[5])+'" target="_blank" rel="noopener noreferrer">مصدر الترشيح ↗</a>':'<small>ترشيح تحريري حسب المناسبة والطقس.</small>')+
  '<div class="fc-actions"><button data-hp-open="'+hpEsc(y[0])+'">تفاصيل العطر</button><button data-hp-compare="'+hpEsc(x[0]+'|'+y[0])+'">قارن الهرمين</button></div></details>';
  }).join('')+'<button data-scent="alternatives">موسوعة البدائل الاقتصادية ←</button></section>';
+}
+let hpExplorer={required:[],excluded:[],family:'',origin:'',tier:'',budget:'',weather:'',occasion:'',strength:'',query:''},hpExplorerLimit=24;
+function hpOpenExplorer(id=''){
+ if(id){hpExplorer.required=[id];hpExplorer.excluded=hpExplorer.excluded.filter(v=>v!==id)}
+ hpExplorerLimit=24;scentTab='explorer';catalogOpen='';render();window.scrollTo(0,0);
+}
+function hpExplorerOptions(label,values,key){
+ return '<label class="studio-field">'+label+'<select data-hp-filter="'+key+'"><option value="">الكل</option>'+values.map(v=>'<option value="'+hpEsc(v)+'" '+(hpExplorer[key]===v?'selected':'')+'>'+hpEsc(v)+'</option>').join('')+'</select></label>';
+}
+function hpExplorerUI(){
+ const all=scentAll(),unique=f=>[...new Set(all.flatMap(f).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ar'));
+ return '<section class="hp-explorer"><p class="note">ابحث بالنوتات المعلنة، مع إمكانية استبعاد نوتات. عدم إدراج النوتة لا يثبت غيابها من التركيبة.</p><div class="hp-explorer-pick"><label class="studio-field">ابحث عن نوتة<input type="search" id="hpExplorerQuery" value="'+hpEsc(hpExplorer.query)+'" placeholder="برغموت / Bergamot"></label><div id="hpExplorerOptions">'+hpExplorerNoteOptions()+'</div><div id="hpExplorerChips">'+hpExplorerChips()+'</div></div><div class="hp-explorer-filters">'+
+ hpExplorerOptions('العائلة',unique(x=>[x[4]]),'family')+hpExplorerOptions('النوع',['عربي','عالمي'],'origin')+hpExplorerOptions('الفئة السعرية',smartTiers,'tier')+hpExplorerOptions('الطقس / الموسم',['حار','معتدل','بارد','غير محدد'],'weather')+hpExplorerOptions('المناسبة',unique(x=>x[7].split('،').map(t=>t.trim())),'occasion')+hpExplorerOptions('التركيز',unique(x=>[x[3]]),'strength')+'<label class="studio-field">ميزانية الزجاجة (ر.س)<input id="hpExplorerBudget" type="number" min="0" inputmode="decimal" placeholder="بدون حد" value="'+hpEsc(hpExplorer.budget)+'"></label><button type="button" class="hp-outline" data-hp-reset-explorer>مسح الفلاتر</button></div><div id="hpExplorerResults" aria-live="polite">'+hpExplorerResults()+'</div></section>';
+}
+function hpExplorerNoteOptions(){
+ const q=hpNorm(hpExplorer.query),ids=[...hpIndex.keys()].filter(id=>{const n=hpEntry(id);return !q||hpNorm(n.ar+' '+n.en+' '+(hpAliases[id]||[]).join(' ')).includes(q)}).sort((a,b)=>(hpIndex.get(b)?.length||0)-(hpIndex.get(a)?.length||0));
+ return '<div class="hp-explorer-picklist">'+ids.slice(0,12).map(id=>'<div><span>'+hpEsc(hpEntry(id).ar)+'<small dir="ltr">'+hpEsc(hpEntry(id).en)+'</small></span><button aria-label="أضف '+hpEsc(hpEntry(id).ar)+'" data-hp-add-required="'+hpEsc(id)+'">مطلوبة</button><button aria-label="استبعد '+hpEsc(hpEntry(id).ar)+'" data-hp-add-excluded="'+hpEsc(id)+'">استبعاد</button></div>').join('')+'</div>'+(ids.length>12?'<small>ابحث لعرض نوتات أكثر · '+ids.length+' نوتة</small>':'');
+}
+function hpExplorerChips(){return [['required','مطلوبة'],['excluded','مستبعدة']].map(([k,label])=>'<div class="hp-chip-row"><b>'+label+'</b>'+(hpExplorer[k].map(id=>'<button class="hp-filter-chip" data-hp-remove="'+k+'|'+hpEsc(id)+'" aria-label="حذف '+hpEsc(hpEntry(id).ar)+'">'+hpEsc(hpEntry(id).ar)+' <span aria-hidden="true">×</span></button>').join('')||'<small>لا يوجد</small>')+'</div>').join('')}
+function hpExplorerMatches(x,f=hpExplorer){
+ const ids=new Set(hpAllIds(x));
+ if(!f.required.every(id=>ids.has(id))||f.excluded.some(id=>ids.has(id)))return false;
+ if(f.excluded.length&&!ids.size)return false;
+ if(f.family&&x[4]!==f.family||f.origin&&hpOrigin(x)!==f.origin||f.tier&&smartTier(x)!==f.tier||f.weather&&x[6]!==f.weather||f.occasion&&!x[7].split('،').map(v=>v.trim()).includes(f.occasion)||f.strength&&x[3]!==f.strength)return false;
+ return f.budget===''||(Number.isFinite(x[10])&&x[10]<=Number(f.budget));
+}
+function hpExplorerReason(x){
+ const f=hpExplorer,out=[];
+ if(f.required.length)out.push('النوتات المطلوبة: '+f.required.map(id=>hpEntry(id).ar).join('، '));
+ if(f.excluded.length)out.push('لا تظهر النوتات المستبعدة في القائمة المعلنة');
+ if(f.family)out.push(x[4]);if(f.origin)out.push(hpOrigin(x));if(f.tier)out.push(smartTier(x));
+ if(f.weather)out.push('طقس '+x[6]);if(f.occasion)out.push(f.occasion);if(f.strength)out.push(x[3]);if(f.budget!=='')out.push('سعر مرجعي ضمن الميزانية');
+ return out.join(' · ')||'لم تحدد فلاتر بعد';
+}
+function hpExplorerResults(){
+ const a=scentAll().filter(x=>hpExplorerMatches(x));
+ return '<p class="result-count">'+a.length+' عطرًا مطابقًا</p>'+(a.length?'<div class="hp-explorer-list">'+a.slice(0,hpExplorerLimit).map(x=>'<article>'+hpFragranceLink(x)+'<p>'+hpEsc(hpExplorerReason(x))+'</p><small>'+hpEsc(scentPrice(x))+'</small></article>').join('')+'</div>':'<p class="empty">لا توجد نتائج مطابقة لكل الفلاتر. جرّب إزالة أحد الخيارات.</p>')+(a.length>hpExplorerLimit?'<button data-hp-more>عرض المزيد ('+Math.min(24,a.length-hpExplorerLimit)+')</button>':'');
+}
+function hpExplorerPaint(){const c=document.querySelector('#hpExplorerChips'),r=document.querySelector('#hpExplorerResults');if(c)c.innerHTML=hpExplorerChips();if(r)r.innerHTML=hpExplorerResults()}
+function hpExplorerBind(){
+ const q=document.querySelector('#hpExplorerQuery'),budget=document.querySelector('#hpExplorerBudget');if(!q)return;
+ q.oninput=()=>{hpExplorer.query=q.value;document.querySelector('#hpExplorerOptions').innerHTML=hpExplorerNoteOptions()};
+ budget.oninput=()=>{hpExplorer.budget=budget.value;hpExplorerLimit=24;hpExplorerPaint()};
+ document.querySelectorAll('[data-hp-filter]').forEach(s=>s.onchange=()=>{hpExplorer[s.dataset.hpFilter]=s.value;hpExplorerLimit=24;hpExplorerPaint()});
+}
+function hpExplorerClick(b){
+ const d=b.dataset;let id=d.hpAddRequired||d.hpAddExcluded;
+ if(id){const k=d.hpAddRequired?'required':'excluded',other=k==='required'?'excluded':'required';hpExplorer[k]=[...new Set([...hpExplorer[k],id])];hpExplorer[other]=hpExplorer[other].filter(v=>v!==id);hpExplorerLimit=24;hpExplorerPaint();return true}
+ if(d.hpRemove){const [k,id]=d.hpRemove.split('|');hpExplorer[k]=hpExplorer[k].filter(v=>v!==id);hpExplorerLimit=24;hpExplorerPaint();return true}
+ if(b.hasAttribute('data-hp-more')){hpExplorerLimit+=24;hpExplorerPaint();return true}
+ if(b.hasAttribute('data-hp-reset-explorer')){hpExplorer={required:[],excluded:[],family:'',origin:'',tier:'',budget:'',weather:'',occasion:'',strength:'',query:''};hpExplorerLimit=24;render();return true}
+ return false;
 }
