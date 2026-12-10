@@ -95,3 +95,28 @@ body.light .hd-dashboard .hd-today .row-actions button.hd-gold{color:#fff}
 .hd-dashboard .hd-tip p{font-size:14px;line-height:1.6;margin:0}
 @media(hover:none){.hd-dashboard button.hd-daily-mini:hover:not(:active){background:transparent!important}.hd-dashboard .hd-today .row-actions button:not(.hd-gold):hover:not(:active){background:transparent;color:var(--ink)}}
 @media(max-width:360px){.hd-dashboard .hd-today{padding:9px}.hd-dashboard .hd-home-title h2{font-size:18px}.hd-dashboard .hd-home-title .hd-muted{font-size:11px}.hd-dashboard .hd-home-field{padding-inline:5px!important;gap:3px!important}.hd-dashboard .hd-home-field>span{font-size:11px}.hd-dashboard .hd-home-field select{font-size:12px!important}.hd-dashboard button.hd-discover,.hd-dashboard button.hd-quick-link{padding:6px;gap:6px}.hd-dashboard .hd-discover-media,.hd-dashboard .hd-discover-media .hd-icon,.hd-dashboard .hd-quick-link .hd-icon{width:36px;height:36px}.hd-dashboard .hd-discover-media{flex-basis:36px}.hd-dashboard .hd-discover b,.hd-dashboard .hd-quick-link b{font-size:13px}.hd-dashboard .hd-palette-entry{width:22px;height:22px;flex-basis:22px}}
+
+/* Hendam 2.4.1 — accurate visual palette, normalized daily photos and personal space. */
+.hd-dashboard .hd-mini-media{aspect-ratio:1/1;background:#f5ede0;border-radius:10px}
+.hd-dashboard .hd-mini-media .product-photo{width:100%;height:100%;object-fit:cover;mix-blend-mode:normal;transform:scale(var(--hd-photo-zoom,1));transform-origin:center}
+.hd-dashboard .hd-mini-media .hd-image{object-fit:contain;transform:none}
+.hd-dashboard .hd-mini-media .hd-bottle-photo{display:block;object-fit:contain;width:100%;height:100%;padding:5px;mix-blend-mode:multiply;background:transparent}
+.hd-dashboard .hd-mini-media .fc-placeholder svg{width:60%;height:auto;max-width:60%;max-height:75%;aspect-ratio:48/58}
+.hd-dashboard .hd-home-palette{gap:8px;flex-wrap:wrap;margin:10px 0}
+.hd-dashboard .hd-palette-swatches{gap:6px;flex-wrap:wrap}
+.hd-dashboard .hd-palette-entry{width:23px;height:23px;flex-basis:23px}
+.hd-dashboard button.hd-discover{min-height:54px;padding:6px 8px;gap:7px}
+.hd-dashboard .hd-discover-media{width:34px;height:34px;flex-basis:34px}
+.hd-dashboard .hd-discover-media .hd-icon{width:34px;height:34px;padding:4px;border-radius:9px}
+.hd-dashboard .hd-discover-media svg{width:23px;height:23px}
+.hd-dashboard .hd-personal-space{padding:11px 10px;margin:12px 0;border-radius:15px}
+.hd-dashboard .hd-personal-space h2{margin:0 0 9px;font-size:17px;color:var(--gold)}
+.hd-personal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.hd-dashboard button.hd-personal-stat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:86px;min-width:0;padding:8px 3px 7px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:11px;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.hd-personal-stat .hd-personal-icon{display:grid;place-items:center;color:var(--gold);width:25px;height:25px;flex:none}
+.hd-personal-stat svg{display:block;width:24px;height:24px}
+.hd-personal-stat strong{font-size:23px;font-weight:600;line-height:1.05;color:var(--gold);font-variant-numeric:tabular-nums}
+.hd-personal-stat>span:last-child{font-size:12px;line-height:1.25;white-space:nowrap}
+.hd-dashboard .hd-personal-stat:hover,.hd-dashboard .hd-personal-stat:focus-visible{color:var(--ink);background:var(--bg);border-color:var(--gold)}
+.hd-dashboard .hd-personal-stat:active{background:color-mix(in srgb,var(--surface),var(--gold) 12%);border-color:var(--gold)}
+@media(max-width:360px){.hd-dashboard .hd-personal-space{padding:9px 7px}.hd-personal-grid{gap:5px}.hd-personal-stat>span:last-child{font-size:11px}.hd-dashboard .hd-discover-media,.hd-dashboard .hd-discover-media .hd-icon{width:32px;height:32px}.hd-dashboard .hd-discover-media{flex-basis:32px}.hd-dashboard .hd-palette-entry{width:21px;height:21px;flex-basis:21px}}
