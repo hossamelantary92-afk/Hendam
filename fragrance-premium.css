@@ -113,3 +113,7 @@
 .hp-export-panel[hidden]{display:none!important}
 .hp-export-panel img{width:min(100%,420px);height:auto;display:block;margin-inline:auto;border-radius:8px}
 .hp-download{display:block;text-align:center;padding:12px;border:1px solid #b7985f;background:#372c1b;color:#f2e0b1;border-radius:10px;text-decoration:none}
+.hp-review{border:1px solid #c5a05944;border-radius:9px;padding:8px;margin-top:6px;font-size:12px}
+.hp-review summary{color:var(--gold);cursor:pointer}
+.hp-review a{display:block;color:var(--gold);margin-top:4px}
+.hp-review p{line-height:1.5;font-size:12px}

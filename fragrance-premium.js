@@ -256,3 +256,11 @@ async function hpExport(b){
   (hpExportFile&&navigator.canShare?.({files:[hpExportFile]})?'<button data-hp-share>مشاركة / حفظ في الصور</button>':'')+'<small>على الآيفون يمكنك فتح الصورة أو الضغط المطول لحفظها.</small>';
  }catch(e){panel.innerHTML='<p role="alert">تعذر إنشاء الصورة. أعد المحاولة.</p>'}finally{b.disabled=false}
 }
+function hpReviewEvidence(x){
+ const m=typeof scentReviewMeta!=='undefined'?scentReviewMeta[x[0]]:null;if(!m)return '';
+ const labels={official:'مصدر رسمي',secondary:'مصدر ثانوي',conflict:'تعارض موثق'};
+ return '<details class="hp-review"><summary>'+labels[m.quality]+' · مراجعة '+m.date.split('-').reverse().join('/')+'</summary><p>'+hpEsc(m.comment)+'</p>'+
+ '<a href="'+hpEsc(x[8])+'" target="_blank" rel="noopener noreferrer">المصدر الأساسي ↗</a>'+
+ (m.additionalSources||[]).map((url,i)=>'<a href="'+hpEsc(url)+'" target="_blank" rel="noopener noreferrer">مرجع مقارن '+(i+1)+' ↗</a>').join('')+
+ '<p>السجل السابق: '+hpEsc(m.previousNotes)+'</p><a href="'+hpEsc(m.previousSource)+'" target="_blank" rel="noopener noreferrer">المصدر السابق ↗</a></details>';
+}
