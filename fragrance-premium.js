@@ -84,9 +84,34 @@ function hpBind(){
  if(typeof hpExplorerBind==='function')hpExplorerBind();
 }
 function hpClick(b){
+ if(b.dataset.hpCompare){const [a,c]=b.dataset.hpCompare.split('|');hpOpenCompare(a,c||'');return true}
  if(b.dataset.hpNote!==undefined){hpToggle(b);return true}
  if(b.dataset.hpOpen){hpOpenFragrance(b.dataset.hpOpen);return true}
  if(b.dataset.hpDirectory){hpDirectoryId=b.dataset.hpDirectory;hpDirQuery=hpEntry(hpDirectoryId).ar;scentTab='notes';noteOpen=-1;render();document.querySelector('.hp-directory')?.scrollIntoView({block:'start'});return true}
  if(b.dataset.hpExplore!==undefined&&typeof hpOpenExplorer==='function'){hpOpenExplorer(b.dataset.hpExplore);return true}
  return false;
 }
+let hpCompareSelection=['',''];
+function hpShared(x,y){const b=new Set(hpAllIds(y));return new Set(hpAllIds(x).filter(id=>b.has(id)))}
+function hpStageNames(x,id){const p=hpProfile(x);return [...p.stages.map((arr,i)=>arr.map(hpId).includes(id)?hpStages[i][1]:null).filter(Boolean),...(p.unplaced.map(hpId).includes(id)?['بدون ترتيب']:[])]}
+function hpPrice(x){
+ const p=smartUnitPrice(x);
+ return p===null?'غير موثق':Math.round(x[10])+' ر.س / '+x[11]+' مل · '+Math.round(p)+' ر.س لكل 100 مل';
+}
+function hpCompare(a,b){
+ const x=scentAll().find(v=>v[0]===a),y=scentAll().find(v=>v[0]===b);
+ if(!x||!y)return scentCard('ابدأ المقارنة','اختر عطرين مختلفين.');
+ if(a===b)return scentCard('العطران متطابقان','اختر إصدارًا مختلفًا للمقارنة.');
+ const shared=hpShared(x,y);
+ const cross=[...shared].filter(id=>{const l=hpStageNames(x,id),r=hpStageNames(y,id);return l.join('|')!==r.join('|')});
+ const rows=[['التركيز',x[3],y[3]],['العائلة العطرية',x[4],y[4]],['الطقس المقترح',x[6],y[6]],['المناسبة',x[7],y[7]],['السعر المرجعي والحجم',hpPrice(x),hpPrice(y)],['الفئة السعرية',smartTier(x),smartTier(y)]];
+ const pair=scentAltPairs.find(p=>(p[0]===a&&p[1]===b)||(p[0]===b&&p[1]===a));
+ return '<section class="hp-compare"><div class="hp-compare-head"><h3>Fragrance Pyramid</h3><span class="hp-common-label">نوتة مشتركة</span></div><div class="hp-duo">'+[x,y].map(v=>'<div class="hp-compare-col"><h4 dir="auto">'+hpEsc(v[2])+'</h4><small>'+hpEsc(v[1])+'</small>'+hpPyramid(v,shared)+'<a href="'+hpEsc(v[8])+'" target="_blank" rel="noopener noreferrer">مصدر النوتات ↗</a></div>').join('')+'</div>'+
+ '<p class="note">المشتركة: '+(shared.size?[...shared].map(id=>hpEsc(hpEntry(id).ar)).join('، '):'لا توجد نوتات مشتركة مؤكدة من البيانات المتاحة.')+' · مشاركة النوتات لا تثبت تشابه الرائحة.</p>'+
+ (cross.length?'<div class="hp-diff"><h4>نوتات مشتركة بمواضع مختلفة أو دون ترتيب</h4>'+cross.map(id=>'<div><b>'+hpEsc(hpEntry(id).ar)+'</b><span>'+hpEsc(hpStageNames(x,id).join('، '))+' ↔ '+hpEsc(hpStageNames(y,id).join('، '))+'</span></div>').join('')+'</div>':'')+
+ '<div class="hp-comparison-table">'+rows.map(([label,l,r])=>'<div><small>'+label+'</small><div><span>'+hpEsc(l)+'</span><span>'+hpEsc(r)+'</span></div></div>').join('')+'</div>'+
+ '<div class="hp-diff"><h4>الشخصية العطرية</h4><p>'+hpEsc(x[2]+' — '+x[4])+'</p><p>'+hpEsc(y[2]+' — '+y[4])+'</p><p>النوتات الخاصة بالأول: '+(hpAllIds(x).filter(id=>!shared.has(id)).map(id=>hpEsc(hpEntry(id).ar)).join('، ')||'غير متاحة')+'</p><p>النوتات الخاصة بالثاني: '+(hpAllIds(y).filter(id=>!shared.has(id)).map(id=>hpEsc(hpEntry(id).ar)).join('، ')||'غير متاحة')+'</p></div>'+
+ (pair?scentCard('مقارنة تحريرية: '+pair[2],pair[3]+'؛ '+pair[4])+'<a href="'+hpEsc(pair[5])+'" target="_blank" rel="noopener noreferrer">مرجع المقارنة ↗</a>':'<p class="note">لا يوجد تقييم تشابه منشور لهذا الزوج.</p>')+
+ '<p class="note">المواسم والمناسبات اقتراحات تحريرية. الثبات والفوحان غير مقاسين بصورة موحدة. الأسعار مرجعية وليست أسعارًا لحظية.</p><div class="hp-duo">'+[x,y].map(v=>'<div><button data-scent-global-save="'+hpEsc(v[0])+'">حفظ العطر</button>'+(Number.isFinite(v[10])?'<a class="fc-source" href="'+hpEsc(v[12]||v[8])+'" target="_blank" rel="noopener noreferrer">مرجع السعر ↗</a>':'')+'</div>').join('')+'</div></section>';
+}
+function hpOpenCompare(a,b=''){hpCompareSelection=[a,b];scentTab='compare';catalogOpen='';render();window.scrollTo(0,0)}

@@ -59,3 +59,33 @@
 .hp-directory-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(75px,1fr));gap:5px}
 .hp-directory-grid .hp-note{justify-content:center;align-items:center;color:inherit;background:transparent;border:1px solid #c5a05933!important}
 .nv-notes{display:flex!important;flex-wrap:wrap;gap:6px}.nv-notes .hp-note-panel{flex:1 0 100%;min-width:0}
+.hp-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.hp-compare-col{min-width:0;display:flex;flex-direction:column;gap:5px;overflow-wrap:anywhere}
+.hp-compare-col h4{font-size:13px;margin:0;color:var(--gold);text-align:center}
+.hp-compare-col>small{text-align:center;font-size:11px}
+.hp-compare-col>a,.hp-compare a{font-size:12px;color:var(--gold)}
+.hp-compare-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hp-compare-head h3{font-size:16px}
+.hp-common-label{border:1px solid #c5a059;border-radius:20px;color:var(--gold);padding:4px 9px;font-size:11px}
+.hp-pyramid button.hp-shared{border-color:#c5a059;background:#8d6c2938}
+.hp-compare .hp-pyramid{width:100%;padding:6px 3px;margin:0}
+.hp-compare .hp-layer-0{width:90%}
+.hp-compare .hp-layer-0 .hp-layer-content{padding-top:52px;padding-inline:9%}
+.hp-compare .hp-layer-content{padding-inline:7%}
+.hp-compare .hp-ingredient{width:29px;height:29px}
+.hp-compare .hp-note{font-size:10px!important;padding:3px!important;min-width:28px}
+.hp-compare .hp-layer-content header b{font-size:12px}
+.hp-compare .hp-layer-content header small{font-size:8px;letter-spacing:.4px}
+.hp-compare .hp-note-card{padding:7px;gap:4px}
+.hp-compare .hp-note-card p{font-size:11px}
+.hp-compare .hp-card-heading{flex-wrap:wrap;gap:3px}
+.hp-compare .hp-card-heading h4{font-size:15px}
+.hp-diff,.hp-comparison-table{border:1px solid #c5a05944;margin:8px 0;border-radius:12px;padding:9px;background:var(--surface)}
+.hp-diff h4{margin:0 0 5px;color:var(--gold)}
+.hp-diff p,.hp-diff span{font-size:12px;line-height:1.5}
+.hp-diff>div{display:flex;justify-content:space-between;gap:5px}
+.hp-comparison-table>div{padding:5px 0;border-bottom:1px solid #c5a05922}
+.hp-comparison-table>div:last-child{border:0}
+.hp-comparison-table>div>small{color:var(--gold);display:block;text-align:center;font-size:12px}
+.hp-comparison-table>div>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;text-align:center;font-size:12px;margin-top:4px}
+@media(max-width:500px){.hp-compare .hp-duo{gap:4px}.hp-compare .hp-layer-0{min-height:105px}.hp-compare .hp-layer-0 .hp-layer-content{padding-top:46px}.hp-compare .hp-layer-1,.hp-compare .hp-layer-2{min-height:70px}.hp-compare .hp-ingredient{width:26px;height:26px}.hp-compare .hp-note{min-height:36px!important}}
