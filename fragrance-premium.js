@@ -24,7 +24,7 @@ function hpShape(i){
   const points=['50,1 99,99 1,99','18,1 82,1 99,99 1,99','13,1 87,1 99,99 1,99'][i];
   return '<svg class="hp-shape" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="'+points+'" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>';
 }
-function hpNote(n){return '<span class="hp-note"><span>'+hpEsc(n)+'</span></span>'}
+function hpNote(n){return '<span class="hp-note">'+hpImage(n)+'<span>'+hpEsc(n)+'</span></span>'}
 function hpPyramid(x){
   const p=hpProfile(x),known=p.stages.some(a=>a.length);
   return '<div class="hp-pyramid" dir="rtl" aria-label="الهرم العطري">'+
