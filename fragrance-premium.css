@@ -39,3 +39,23 @@
 .fc-detail .fc-hero .fc-placeholder,.fc-detail .fc-hero>img{aspect-ratio:4/5;max-height:120px;min-height:0}
 .fc-detail .fc-hero h3{text-align:start}
 @media(min-width:650px){.hp-layer-0 .hp-layer-content{padding-top:75px}.hp-pyramid .hp-note{font-size:13px}.hp-ingredient{width:48px;height:48px}}
+.hp-pyramid button.hp-note,.hp-directory button.hp-note,.nv-notes button.hp-note{border:1px solid transparent;background:none;border-radius:9px;color:inherit;padding:4px;min-height:44px;font-weight:500;font-size:12px;line-height:1.35;box-shadow:none;transition:background .12s}
+.hp-pyramid button.hp-note[aria-expanded=true],.hp-directory button.hp-note[aria-expanded=true],.nv-notes button.hp-note[aria-expanded=true]{background:#a77b3b26;border-color:#c5a059}
+.hp-note:focus-visible,.hp-outline:focus-visible{outline:2px solid #dfb86c;outline-offset:2px}
+.hp-note-panel[hidden]{display:none!important}
+.hp-note-card{display:grid;gap:8px;background:#151311;border:1px solid #a9844355;border-radius:12px;padding:12px;color:#f1e7d6;text-align:start;margin-top:6px;overflow-wrap:anywhere}
+.hp-note-card p{margin:0;font-size:13px;line-height:1.6}
+.hp-note-card small{color:#bdb3a0;font-size:11px}
+.hp-card-heading{display:flex;align-items:center;gap:10px}
+.hp-card-heading h4{margin:0;color:#eac689;font-size:19px}
+.hp-card-heading p{color:#c9ab71}
+.hp-note-list{border-top:1px solid #bda06e33;padding:7px 0}
+.hp-note-list summary{cursor:pointer;color:#e6c68a;font-size:13px}
+.hp-fragrance-link{display:grid;gap:3px;width:100%;text-align:start!important;color:#eaddc7!important;background:#30281c66!important;border:1px solid #ba995344!important;padding:8px!important;margin-top:5px}
+.hp-fragrance-link b{color:#f2dfb6;overflow-wrap:anywhere}
+.hp-outline{border:1px solid #c5a05977!important;color:#e7cc92!important;background:#30271a!important;min-height:42px;font-size:12px}
+.hp-directory{padding:12px;border:1px solid #c5a05955;border-radius:14px;background:var(--surface);margin-bottom:14px}
+.hp-directory h3{margin:0 0 6px}
+.hp-directory-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(75px,1fr));gap:5px}
+.hp-directory-grid .hp-note{justify-content:center;align-items:center;color:inherit;background:transparent;border:1px solid #c5a05933!important}
+.nv-notes{display:flex!important;flex-wrap:wrap;gap:6px}.nv-notes .hp-note-panel{flex:1 0 100%;min-width:0}
