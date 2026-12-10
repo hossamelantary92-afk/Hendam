@@ -36,3 +36,7 @@ test('hdStyleData.length===10 && hdColorPalette("كحلي","complementary").leng
 test('(()=>{hdOutfit=hdGenerate();return hdOutSave()&&hdRead(HD_OUT).length===1})()','save outfit locally');
 test('hdStoreRecord(HD_JOURNAL,{id:"sample-journal",name:"Test",rating:"4",catalogId:"dior-sauvage-edt"}) && hdJournal().includes("Test")','personal journal save');
 console.log('PASS: outfit generation, owned-only and locks, save, concentration filter, 41 academy lessons, progress, journal, dashboard');
+
+test('(()=>{const o=hdTodayOutfit();const m=hdDailyMini("القطعة العلوية",o.top,"top");return m.includes("hd-mini-media")&&!m.includes("<b>")&&!m.includes("لون مقترح:")})()','visual-only outfit card');
+test('hdHomePalette({top:{color:"كحلي"},bottom:{color:"كريمي"},shoe:{color:"كحلي"}}).match(/hd-palette-entry/g).length===2','deduplicated suggested palette');
+test('home().includes("hd-home-palette")&&home().includes("data-hd-home-studio")&&home().includes("data-hd-home-save")','visual home retains actions');
