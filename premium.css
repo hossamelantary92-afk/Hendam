@@ -26,3 +26,7 @@ img{max-width:100%;height:auto} .row-actions{display:flex;flex-wrap:wrap;gap:7px
 @media(min-width:700px){.hd-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:360px){nav button{font-size:10px}main{padding-inline:9px!important}.studio-link{padding:10px!important}.editorial-copy h2{font-size:21px!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+#hdOutBoard article h3{font-size:15px;line-height:1.4;margin:7px 0}#hdOutBoard article .product-photo,#hdOutBoard article .fc-placeholder,#hdOutBoard article .hd-placeholder{max-height:180px}
+#hdOutBoard article button{font-size:13px;padding:7px}#hdOutBoard article .row-actions{margin-top:8px}.hd-grid>.hd-card h3{font-size:15px}
+#hdHomeContext .hd-grid,#hdOutForm .hd-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hd-grid .hd-card .product-photo,.hd-grid .hd-card .hd-placeholder{max-height:170px}
+#hdWardResults .hd-grid .hd-card button{padding:7px}.hd-card>.section-head{margin-top:0!important}

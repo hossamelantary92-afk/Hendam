@@ -5,8 +5,8 @@ const hdCategories=Object.keys(catalog).filter(c=>c!=='العطور');
 const hdItems=wardrobeItems.filter(t=>t.category!=='العطور');
 const hdGet=key=>wardrobeItems.find(t=>t.key===key);
 const hdArt=(i=1)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+navIcons[i]+'</svg>';
-const hdImageMap=Object.fromEntries(TOPS.map(t=>['القطع العلوية:'+t.id,topPhotos[t.id-1]]));
-function hdPhoto(t,detail=false){const src=hdImageMap[t.key||t.category+':'+t.id];return src?'<img class="product-photo '+(detail?'detail-photo':'')+'" src="'+hdEsc(src)+'" alt="'+hdEsc(t.en)+'" loading="lazy" decoding="async">':'<div class="hd-placeholder">'+hdArt(1)+'<span>صورة القطعة غير متوفرة</span></div>'}
+const hdImageMap={...Object.fromEntries(TOPS.map(t=>['القطع العلوية:'+t.id,topPhotos[t.id-1]])),'الجواكت والمعاطف:101':'101-blazer.webp','البناطيل:206':'206-chinos.webp'};
+function hdPhoto(t,detail=false){const src=hdImageMap[t.key||t.category+':'+t.id];return src?'<img class="product-photo '+(detail?'detail-photo':'')+'" src="'+hdEsc(src)+'" alt="'+hdEsc(t.en)+' — صورة تعليمية مرجعية" loading="lazy" decoding="async">':'<div class="hd-placeholder">'+hdArt(1)+'<span>صورة القطعة غير متوفرة</span></div>'}
 photo=(t,detail=false)=>activeCategory==='العطور'?scentIcon():hdPhoto({...t,category:activeCategory},detail);
 tiles=a=>'<div class="grid">'+a.map(x=>'<button class="tile" data-category="'+hdEsc(x[0])+'"><span class="hd-icon">'+(x[0]==='العطور'?scentIcon():hdArt(1))+'</span><b>'+hdEsc(x[0])+'</b><span>'+hdEsc(x[1])+' · '+(x[0]==='العطور'?scentAll().length:catalog[x[0]].length)+'</span></button>').join('')+'</div>';
 const fashionState={material:'',color:'',style:'',q:'',globalQ:''};

@@ -6,10 +6,10 @@ const el={innerHTML:'',classList:{add(){},contains(){return false}},querySelecto
 const c=vm.createContext({console,Date,Math,localStorage:{getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)},document:{querySelector:()=>el,addEventListener(){},body:el},window:{},navigator:{},alert(){}});
 for(const f of ['tops','outerwear','bottoms','footwear','watches','accessories','tailoring','fragrance','fragrance-ingredients','fragrance-premium'])vm.runInContext(read(f+'.js'),c);
 let html=read('index.html');let base=html.match(/<script>([\s\S]*?)<\/script>/)[1];base=base.replace(/;render\(\);if\('serviceWorker'[\s\S]*$/,';');vm.runInContext(base,c);
-for(const f of ['fashion.js','wardrobe-v2.js','outfit-v2.js','style-lab.js','fragrance-v2.js','academy-v2.js','home-v2.js'])if(fs.existsSync(path.join(root,f)))vm.runInContext(read(f).replace(/\nrender\(\);\s*$/,''),c);
+for(const f of ['fashion.js','wardrobe-v2.js','outfit-v2.js','style-lab.js','fragrance-v2.js','academy-v2.js','lookbook-v2.js','home-v2.js'])if(fs.existsSync(path.join(root,f)))vm.runInContext(read(f).replace(/\nrender\(\);\s*$/,''),c);
 const test=(q,msg)=>assert.equal(vm.runInContext(q,c),true,msg);
 test('hdItems.length===150 && new Set(hdItems.map(t=>t.key)).size===150','all clothing IDs');
-test('Object.keys(hdImageMap).length===25 && hdPhoto(hdGet("الأحذية:301")).includes("غير متوفرة")','honest placeholders');
+test('Object.keys(hdImageMap).length===27 && hdPhoto(hdGet("الأحذية:301")).includes("غير متوفرة")','honest placeholders');
 test('hdFashionSearch("Oxford").includes("data-hd-item") && hdFashionSearch("Sauvage").includes("data-hd-scent")','bilingual unified search');
 test('hdOwned().length===1 && hdOwned()[0].legacyKey==="القطع العلوية:1"','old wardrobe available');
 test('hdWishlist().length===1 && hdWishlist()[0].key==="الأحذية:301"','old wishlist available');
@@ -17,3 +17,15 @@ test('hdStoreRecord(HD_WARD,{...hdOwned()[0],id:"test-1",color:"أبيض",wears:
 test('hdStoreRecord(HD_WARD,{id:"test-2",key:"القطع العلوية:1",name:"قميص",category:"القطع العلوية",color:"كحلي"}) && hdOwned().length===2','multiple colors same type');
 assert.equal(JSON.parse(m.get('hendam-wardrobe-v1')).owned[0],'القطع العلوية:1');
 console.log('PASS: fashion 150 stable records, honest photo mapping, bilingual search, wardrobe migration and multiple colors');
+test('Object.keys(hdGenerate()).length===8 && hdGenerate().scent.scent','real scent in outfit');
+test('Object.values(hdGenerate({...hdOutCfg,only:"owned"})).filter(Boolean).every(r=>r.owned)','owned-only selection');
+test('(()=>{const a=hdGenerate(); const b=hdGenerate(hdOutCfg,a,new Set(["top"]),1);return a.top.id===b.top.id})()','locked slot stable');
+test('(()=>{const a=hdGenerate(); const b=hdGenerate({...hdOutCfg,only:"owned"},a,new Set(["shoe"]));return b.shoe===null})()','owned-only cannot retain unowned lock');
+test('hdFrMatches(scentAll().find(x=>x[0]==="dior-sauvage-edt"),{q:"Sauvage",strength:"EDT"}) && !hdFrMatches(scentAll().find(x=>x[0]==="dior-sauvage-edp"),{q:"Sauvage",strength:"EDT"})','unified fragrance concentration');
+test('hdGuides.length===9 && hdGuides.reduce((n,g)=>n+g[2].length,0)===41 && hdAcadQuestion(0,0).filter(x=>x.ok).length===1','9 tracks and 41 lessons');
+test('hdAcadSave("0:0",false) && hdAcadSave("0:0",true) && hdProgress()["0:0"].completed && hdProgress()["0:0"].wrong===1','progress and correction');
+test('home().includes("إطلالة اليوم") && home().includes("الطقس (اختيار يدوي)")','daily home renders');
+test('hdStyleData.length===10 && hdColorPalette("كحلي","complementary").length===3','style and color data');
+test('(()=>{hdOutfit=hdGenerate();return hdOutSave()&&hdRead(HD_OUT).length===1})()','save outfit locally');
+test('hdStoreRecord(HD_JOURNAL,{id:"sample-journal",name:"Test",rating:"4",catalogId:"dior-sauvage-edt"}) && hdJournal().includes("Test")','personal journal save');
+console.log('PASS: outfit generation, owned-only and locks, save, concentration filter, 41 academy lessons, progress, journal, dashboard');

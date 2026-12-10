@@ -14,12 +14,12 @@ const HendamBackup=(()=>{
     case 'wardrobe':return plain(v)&&['owned','favorites','wishlist'].every(p=>Array.isArray(v[p])&&v[p].every(x=>typeof x==='string'));
     case 'object':return plain(v);
     case 'numbers':return Array.isArray(v)&&v.every(Number.isInteger);
-    case 'records':return Array.isArray(v)&&v.every(plain);
+    case 'records':return Array.isArray(v)&&v.every(r=>plain(r)&&(!k.endsWith('-v2')||typeof r.id==='string'));
     default:return false;
   }}
   function read(storage,k){const r=storage.getItem(k);if(r===null)return undefined;return keys[k]==='theme'?r:JSON.parse(r)}
   function exportData(storage){const data={};for(const k of Object.keys(keys)){const v=read(storage,k);if(v!==undefined){if(!valid(k,v))throw Error('بيانات غير سليمة: '+k);data[k]=v}}return {app:'Hendam',schemaVersion:2,createdAt:new Date().toISOString(),data}}
-  function parse(raw){if(typeof raw!=='string'||raw.length>20000000)throw Error('حجم الملف غير مدعوم');let x;try{x=JSON.parse(raw)}catch{throw Error('الملف ليس JSON صالحًا')}if(!plain(x)||x.app!=='Hendam'||x.schemaVersion!==2||typeof x.createdAt!=='string'||!Number.isFinite(Date.parse(x.createdAt))||!plain(x.data)||!Object.keys(x.data).length)throw Error('صيغة نسخة هندام غير مدعومة');for(const [k,v] of Object.entries(x.data))if(!Object.hasOwn(keys,k)||!valid(k,v))throw Error('بيانات غير صالحة: '+k);return x}
+  function parse(raw){if(typeof raw!=='string'||raw.length>20000000)throw Error('حجم الملف غير مدعوم');let x;try{x=JSON.parse(raw)}catch{throw Error('الملف ليس JSON صالحًا')}if(!plain(x)||x.app!=='Hendam'||x.schemaVersion!==2||typeof x.createdAt!=='string'||!Number.isFinite(Date.parse(x.createdAt))||!plain(x.data))throw Error('صيغة نسخة هندام غير مدعومة');for(const [k,v] of Object.entries(x.data))if(!Object.hasOwn(keys,k)||!valid(k,v))throw Error('بيانات غير صالحة: '+k);return x}
   const signature=v=>{if(Array.isArray(v))return '['+v.map(signature).join(',')+']';if(plain(v))return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+signature(v[k])).join(',')+'}';return JSON.stringify(v)};
   function identity(k,x){if(!plain(x))return signature(x);if(x.id!=null)return 'id:'+x.id;if(k==='hendam-scent-collection')return 'scent:'+(x.catalogId||String(x.brand||'')+'|'+String(x.name||''));return signature(x)}
   function merge(k,a,b){if(a===undefined)return b;if(Array.isArray(a)&&Array.isArray(b)){const seen=new Set(a.map(x=>identity(k,x)));return a.concat(b.filter(x=>{const id=identity(k,x);if(seen.has(id))return false;seen.add(id);return true}))}if(plain(a)&&plain(b)){const result={...a};for(const [p,v] of Object.entries(b))result[p]=Object.hasOwn(a,p)?merge(k,a[p],v):v;return result}return a}
