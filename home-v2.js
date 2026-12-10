@@ -87,7 +87,7 @@ const hd26Hex=n=>hdColors.find(c=>c[0]===n)?.[1]||hdPaletteHex[n]||'';
 function hd26OutColors(){
  const board=app.querySelector('#hdOutBoard');if(!board)return;
  [...board.querySelectorAll('.hd-grid>article')].forEach((card,i)=>{
- const slot=hdOutSlots[i]?.[0],r=hdOutfit[slot];if(!r||r.scent)return;
+ const slot=hdOutSlots.filter(([k])=>!hdOptionalSlot(k,hdOutCfg))[i]?.[0],r=hdOutfit[slot];if(!r||r.scent)return;
  const visual=hdHomeVisualColors[hdHomePhotoId(r)]||[];
  const proposed=r.color;const note=card.querySelector('.hd-muted');
  if(!note)return;
@@ -223,4 +223,11 @@ const hd30Color=hdColorTool;
 hdColorTool=function(){hd30Color();const p=app.querySelector('#hd26ColorResult');if(!p)return;const enhance=()=>{const palette=p.querySelector('.hd26-palette');if(!palette||p.querySelector('.hd30-preview'))return;const parts=[...palette.children];if(parts.length!==3)return;const colors=parts.map(x=>x.style.backgroundColor||x.style.background);const names=parts.map(x=>x.textContent);palette.insertAdjacentHTML('beforebegin',hd30Preview(...colors));palette.insertAdjacentHTML('afterend','<div class="hd30-key">'+names.map((n,i)=>'<div><i class="hd26-dot" style="background:'+colors[i]+'"></i>'+hdEsc(n)+'<small>'+['60% أساسي','30% مساعد','10% لمسة'][i]+'</small></div>').join('')+'</div>')};enhance();const obs=new MutationObserver(enhance);obs.observe(p,{childList:true});};
 const hd30StyleCompare=hdCompareStyles;
 hdCompareStyles=function(){hd30StyleCompare();const p=app.querySelector('#hdStyleResult');if(!p)return;const enhance=()=>{if(p.querySelector('.hd30-style-visuals'))return;const names=['styleA','styleB'].map(n=>app.querySelector('[name='+n+']')?.value);const markup=names.map(n=>{const l=looks.find(x=>hd28StyleName(x)===n);return '<div>'+(l?hd30Collage(l):'')+'</div>'}).join('');p.insertAdjacentHTML('afterbegin','<div class="hd30-style-visuals">'+markup+'</div>')};enhance();new MutationObserver(enhance).observe(p,{childList:true})};
+render();
+
+
+/* 3.1: optional slots and compact controls */
+const hd31Form=hdOutForm;
+hdOutForm=function(){const h=document.createElement('div');h.innerHTML=hd31Form();const extra=h.querySelector('.hd-studio-options');if(extra){const block=document.createElement('div');block.className='hd31-options';block.innerHTML='<b>استبعاد من الإطلالة</b>'+[['skipOuter','الجاكيت'],['skipAccessories','الساعة والحزام والإكسسوارات'],['skipScent','العطر']].map(([k,n])=>'<label><input type="checkbox" name="'+k+'" value="yes" '+(hdOutCfg[k]==='yes'?'checked':'')+'><span>'+n+'</span></label>').join('');extra.append(block)}return h.innerHTML};
+const hd31CSS=document.createElement('style');hd31CSS.textContent='.hd31-options{display:grid;gap:8px;margin-top:10px;padding-top:8px;border-top:1px solid #c5a05944;font-size:12px}.hd31-options>b{color:var(--gold)}#hdOutForm .hd31-options label{display:flex;align-items:center;gap:8px;min-height:30px}.hd31-options input{width:18px!important;height:18px;min-height:0!important;margin:0!important;accent-color:var(--gold)}#hdOutBoard .hd-grid>article{gap:3px}#hdOutBoard .hd-grid>article .hd29-photo img{aspect-ratio:1.15;object-fit:contain}#hdOutBoard .hd-grid>article .hd-eyebrow{font-size:11px}#hdOutBoard .hd-grid>article .studio-field select{min-height:34px}';document.head.append(hd31CSS);
 render();
