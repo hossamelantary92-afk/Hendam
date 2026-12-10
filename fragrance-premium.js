@@ -84,6 +84,8 @@ function hpBind(){
  if(typeof hpExplorerBind==='function')hpExplorerBind();
 }
 function hpClick(b){
+ if(b.dataset.hpExport){hpExport(b);return true}
+ if(b.hasAttribute("data-hp-share")){if(hpExportFile&&navigator.share)navigator.share({files:[hpExportFile],title:"Hendam | Fragrance Pyramid"}).catch(()=>{});return true}
  if(hpExplorerClick(b))return true;
  if(b.dataset.hpCompare){const [a,c]=b.dataset.hpCompare.split('|');hpOpenCompare(a,c||'');return true}
  if(b.dataset.hpNote!==undefined){hpToggle(b);return true}
@@ -186,4 +188,71 @@ function hpExplorerClick(b){
  if(b.hasAttribute('data-hp-more')){hpExplorerLimit+=24;hpExplorerPaint();return true}
  if(b.hasAttribute('data-hp-reset-explorer')){hpExplorer={required:[],excluded:[],family:'',origin:'',tier:'',budget:'',weather:'',occasion:'',strength:'',query:''};hpExplorerLimit=24;render();return true}
  return false;
+}
+let hpExportURL='',hpExportFile=null;
+function hpLoadLocalImage(src){
+ return new Promise(resolve=>{try{
+ const url=new URL(src,location.href);if(url.origin!==location.origin){resolve(null);return}
+ const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>resolve(null);im.src=url.href;
+ }catch(e){resolve(null)}});
+}
+function hpWrapText(ctx,value,max){
+ const result=[];let current='';
+ for(const word of String(value).split(/\s+/)){
+  if(current&&ctx.measureText(current+' '+word).width>max){result.push(current);current=word}else current=current?current+' '+word:word;
+  if(ctx.measureText(current).width>max){let part='';for(const char of current){if(part&&ctx.measureText(part+char).width>max){result.push(part);part=char}else part+=char}current=part}
+ }
+ if(current)result.push(current);return result;
+}
+async function hpExportCanvas(x){
+ const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');if(!ctx)throw Error('Canvas unavailable');
+ const w=1080,p=hpProfile(x),font='Arial, sans-serif',gold='#dfbd79',cream='#f6e8ce';
+ const logo=await hpLoadLocalImage('./icon.svg'),bottle=catalogBottleImages[x[0]]?await hpLoadLocalImage(catalogBottleImages[x[0]]):null;
+ ctx.font='30px '+font;
+ const label=x[2]+' · '+x[1],name=hpWrapText(ctx,label,850);
+ const rows=p.stages.map((arr,i)=>{
+  const content=arr.length?arr.join('  ·  '):'غير متاحة من المصدر';
+  const lines=hpWrapText(ctx,content,[400,610,760][i]);
+  return {lines,height:i===0?Math.max(250,120+lines.length*80):Math.max(158,90+lines.length*42)};
+ });
+ const loose=p.unplaced.length?hpWrapText(ctx,p.unplaced.join('  ·  '),870):[];
+ const showPyramid=p.stages.some(a=>a.length);
+ const h=390+name.length*44+(bottle?175:0)+(showPyramid?rows.reduce((s,v)=>s+v.height+10,0):90)+(loose.length?105+loose.length*40:0)+110;
+ canvas.width=w;canvas.height=h;ctx.fillStyle='#0e0d0c';ctx.fillRect(0,0,w,h);
+ const gl=ctx.createRadialGradient(w/2,180,0,w/2,180,w);gl.addColorStop(0,'#352717');gl.addColorStop(1,'#0c0c0d');ctx.fillStyle=gl;ctx.fillRect(0,0,w,h);
+ ctx.strokeStyle='#917040';ctx.lineWidth=3;ctx.strokeRect(26,26,w-52,h-52);
+ function text(t,x,y,size=30,fill=cream,weight='normal'){ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=fill;ctx.font=weight+' '+size+'px '+font;ctx.direction='rtl';ctx.fillText(t,x,y)}
+ if(logo)ctx.drawImage(logo,w/2-32,55,64,64);
+ text('هِندام | HENDAM',w/2,151,32,gold,'bold');
+ text('الهرم العطري',w/2,208,49,gold,'bold');
+ let y=272;for(const line of name){text(line,w/2,y,32,cream,'bold');y+=44}
+ text(x[3]+'  ·  '+x[4],w/2,y+5,26,cream);y+=61;
+ if(bottle){const scale=Math.min(135/bottle.width,155/bottle.height);ctx.drawImage(bottle,w/2-bottle.width*scale/2,y,bottle.width*scale,bottle.height*scale);y+=175}
+ if(showPyramid){
+  rows.forEach((row,i)=>{
+   const width=[760,900,1000][i],l=(w-width)/2,r=w-l,t=y,b=y+row.height,topInset=i===0?width/2:[0,160,125][i];
+   ctx.beginPath();ctx.moveTo(l+topInset,t);ctx.lineTo(r-topInset,t);ctx.lineTo(r,b);ctx.lineTo(l,b);ctx.closePath();
+   const gradient=ctx.createLinearGradient(0,t,0,b);gradient.addColorStop(0,'#7a582b');gradient.addColorStop(.55,'#16120e');gradient.addColorStop(1,'#292012');ctx.fillStyle=gradient;ctx.fill();ctx.strokeStyle=gold;ctx.lineWidth=3;ctx.stroke();
+   const body=row.lines.length*40,head=i===0?b-body-82:t+44;
+   text(hpStages[i][1],w/2,head,36,gold,'bold');text(hpStages[i][2],w/2,head+34,18,gold);
+   row.lines.forEach((line,j)=>text(line,w/2,head+73+j*39,27));
+   y=b+10;
+  });
+ }else{text('الترتيب الهرمي غير موثق',w/2,y+26,29,gold);y+=90}
+ if(loose.length){text('نوتات معلنة دون ترتيب مؤكد',w/2,y+34,30,gold,'bold');y+=78;loose.forEach(line=>{text(line,w/2,y,27);y+=40});y+=27}
+ text('النوتات المعلنة وفق المصدر المتاح · لا تمثل قياسًا للأداء',w/2,h-65,20,'#c9b48a');
+ return canvas;
+}
+async function hpExport(b){
+ const x=scentAll().find(x=>x[0]===b.dataset.hpExport),panel=b.closest('.fc-detail')?.querySelector('.hp-export-panel');if(!x||!panel)return;
+ if(!panel.hidden){panel.hidden=true;panel.innerHTML='';return}
+ panel.hidden=false;panel.innerHTML='<p role="status">جارٍ إنشاء الصورة...</p>';b.disabled=true;
+ try{
+  const canvas=await hpExportCanvas(x);
+  const blob=await new Promise((resolve,reject)=>canvas.toBlob(v=>v?resolve(v):reject(Error('PNG unavailable')),'image/png'));
+  if(hpExportURL)URL.revokeObjectURL(hpExportURL);
+  hpExportURL=URL.createObjectURL(blob);hpExportFile=typeof File==='function'?new File([blob],'Hendam-'+x[0]+'.png',{type:'image/png'}):null;
+  panel.innerHTML='<img src="'+hpExportURL+'" alt="صورة الهرم العطري للتصدير"><a class="hp-download" download="Hendam-'+hpEsc(x[0])+'.png" href="'+hpExportURL+'">تنزيل PNG</a>'+
+  (hpExportFile&&navigator.canShare?.({files:[hpExportFile]})?'<button data-hp-share>مشاركة / حفظ في الصور</button>':'')+'<small>على الآيفون يمكنك فتح الصورة أو الضغط المطول لحفظها.</small>';
+ }catch(e){panel.innerHTML='<p role="alert">تعذر إنشاء الصورة. أعد المحاولة.</p>'}finally{b.disabled=false}
 }

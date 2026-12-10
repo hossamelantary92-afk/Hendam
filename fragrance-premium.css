@@ -109,3 +109,7 @@
 .hp-explorer-list article>p{font-size:12px;margin:7px 0;color:var(--muted)}
 .hp-explorer-list article>small{font-size:10px}
 @media(max-width:360px){.hp-explorer-list{grid-template-columns:1fr}.hp-explorer-picklist button{padding-inline:4px}}
+.hp-export-panel{display:grid;gap:8px;background:#141211;border:1px solid #ae884d55;padding:10px;border-radius:12px;color:#e8d5b0}
+.hp-export-panel[hidden]{display:none!important}
+.hp-export-panel img{width:min(100%,420px);height:auto;display:block;margin-inline:auto;border-radius:8px}
+.hp-download{display:block;text-align:center;padding:12px;border:1px solid #b7985f;background:#372c1b;color:#f2e0b1;border-radius:10px;text-decoration:none}
