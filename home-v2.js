@@ -73,3 +73,48 @@ const hdStudioOriginalColor=hdColorTool;
 hdColorTool=function(){hdStudioOriginalColor();const p=app.querySelector('#studioPanel');if(p?.querySelector('[name=hdColorBase]')){const b=document.createElement('button');b.className='hd-studio-legacy';b.dataset.tool='1';b.textContent='دليل توافق الألوان الأساسي';p.append(b)}};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=app.querySelector('#studioPanel');if(!p)return;if('hdStudioBack'in b.dataset){e.stopImmediatePropagation();p.innerHTML='';window.scrollTo(0,0)}else if('hdStudioCompare'in b.dataset){e.stopImmediatePropagation();p.innerHTML='<h2>المقارنات</h2><button class="studio-link" data-tool="2"><b>مقارنة القطع</b><span>←</span></button><button class="studio-link" data-hd-style><b>مقارنة مدارس الأناقة</b><span>←</span></button>';window.scrollTo(0,0)}},true);
 render();
+
+
+/* 2.6 visual studio refinement */
+const hd26CSS=document.createElement('style');
+hd26CSS.textContent=`
+.hd-studio-menu h2{margin:4px 0 5px}.hd-studio-menu>p{margin:0 0 12px}.hd-studio-shell #studioPanel h2{font-size:20px;margin:6px 0 12px}.hd-studio-shell #studioPanel .hd-card{padding:10px}.hd-studio-shell #studioPanel .hd-form label{gap:4px;margin:0}.hd-studio-shell #studioPanel select{min-width:0;width:100%;min-height:38px;font-size:14px}.hd-studio-shell #hdOutForm .hd-grid{gap:8px}.hd-studio-shell #hdOutForm .hd-muted{font-size:11px;line-height:1.5;margin:5px 0}.hd-studio-shell #hdOutForm .hd-studio-options{margin:5px 0}.hd-studio-shell #hdOutForm button{min-height:42px;padding:8px}.hd-studio-shell #hdOutBoard .hd-grid{gap:8px}.hd-studio-shell #hdOutBoard h3{font-size:14px;margin:6px 0}.hd-studio-shell #hdOutBoard .hd-muted{font-size:11px;line-height:1.45;margin:4px 0}.hd-studio-shell #hdOutBoard .row-actions{gap:5px}.hd-studio-shell #hdOutBoard button{font-size:12px;padding:6px 5px;min-height:32px}.hd-studio-shell #hdOutBoard .studio-field{margin:6px 0}.hd26-color-line{display:flex;align-items:center;gap:6px;margin:5px 0;font-size:11px;color:var(--muted)}.hd26-dot{width:16px;height:16px;border:1px solid #c5a05988;border-radius:50%;flex:none}.hd26-colors{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:10px 0 14px}.hd26-colors button{min-width:0;display:grid;justify-items:center;gap:4px;border:1px solid transparent;background:transparent;padding:5px 1px;font-size:11px;line-height:1.4}.hd26-colors button[aria-pressed=true]{border-color:var(--gold);background:#c5a05918}.hd26-colors i{display:block;width:36px;height:36px;border-radius:50%;border:1px solid #c5a05988}.hd26-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0 14px}.hd26-modes button{font-size:12px;padding:8px 4px}.hd26-palette{display:grid;grid-template-columns:6fr 3fr 2fr;gap:4px;min-height:78px;margin:10px 0}.hd26-palette div{display:flex;align-items:end;justify-content:center;padding:5px;border-radius:8px;border:1px solid #c5a05944;min-width:0}.hd26-palette span{font-size:10px;color:white;background:#0009;border-radius:4px;padding:4px;text-align:center;overflow-wrap:anywhere}.hd26-caption{font-size:12px;color:var(--muted);margin:5px 0}.hd-studio-shell #studioPanel .hd26-label{display:block;color:var(--gold);font-size:13px;margin:8px 0}.hd-studio-shell .hd-studio-back{margin-bottom:5px}.hd-studio-shell #studioPanel .hd26-guide{padding:8px;font-size:12px;width:100%;margin-top:8px}
+`;
+document.head.append(hd26CSS);
+const hd26Studio=studio;
+studio=()=>hd26Studio().replace('<h2>استوديو الإطلالات</h2>','<h2>عالم الإطلالات</h2>');
+const hd26Hex=n=>hdColors.find(c=>c[0]===n)?.[1]||hdPaletteHex[n]||'';
+function hd26OutColors(){
+ const board=app.querySelector('#hdOutBoard');if(!board)return;
+ [...board.querySelectorAll('.hd-grid>article')].forEach((card,i)=>{
+ const slot=hdOutSlots[i]?.[0],r=hdOutfit[slot];if(!r||r.scent)return;
+ const visual=hdHomeVisualColors[hdHomePhotoId(r)]||[];
+ const proposed=r.color;const note=card.querySelector('.hd-muted');
+ if(!note)return;
+ const line=(label,n)=>'<div class="hd26-color-line">'+(hd26Hex(n)?'<i class="hd26-dot" style="background:'+hd26Hex(n)+'"></i>':'')+hdEsc(label+': '+n)+'</div>';
+ if(!r.owned&&visual.length){note.outerHTML=visual.map((n,i)=>line(i===0?'لون الصورة المرجعية':'لون إضافي بالصورة',n)).join('')+(proposed&&!visual.includes(proposed)?line('اللون المقترح',proposed):'')}
+ else if(proposed){note.outerHTML=line(r.owned?'لون القطعة':'اللون المقترح (الصورة مرجعية)',proposed)}
+ });
+}
+const hd26Paint=hdOutPaint;hdOutPaint=function(){hd26Paint();hd26OutColors()};
+const hd26Form=hdOutForm;hdOutForm=function(){const h=document.createElement('div');h.innerHTML=hd26Form();const note=h.querySelector('.hd-muted'),extra=h.querySelector('.hd-studio-options');if(note&&extra)extra.append(note);return h.innerHTML};
+const hd26Open=hdOpenOutfit;hdOpenOutfit=function(initial=null){hd26Open(initial);window.scrollTo(0,0)};
+const hd26LookOpen=openLookbook;openLookbook=function(){hd26LookOpen();window.scrollTo(0,0)};
+hdColorTool=function(){
+ const p=app.querySelector('#studioPanel');if(!p)return;
+ const colors=[...new Map(hdColors).entries()];let base='كحلي',mode='neutral';
+ const modes=[['neutral','محايد'],['monochrome','درجات اللون'],['complementary','متباين'],['analogous','متقارب']];
+ p.innerHTML='<section class="hd-card"><h2>معمل الألوان</h2><span class="hd26-label">اختار اللون الأساسي</span><div class="hd26-colors"></div><span class="hd26-label">طريقة التنسيق</span><div class="hd26-modes"></div><div id="hd26ColorResult" aria-live="polite"></div></section><button class="hd26-guide" data-tool="1">دليل توافق الألوان الأساسي ←</button>';
+ const paint=()=>{
+ p.querySelector('.hd26-colors').innerHTML=colors.map(([n,h])=>'<button type="button" data-hd26-base="'+hdEsc(n)+'" aria-pressed="'+(n===base)+'"><i style="background:'+h+'"></i>'+hdEsc(n)+'</button>').join('');
+ p.querySelector('.hd26-modes').innerHTML=modes.map(([k,n])=>'<button type="button" data-hd26-mode="'+k+'" aria-pressed="'+(k===mode)+'" class="'+(k===mode?'active':'')+'">'+n+'</button>').join('');
+ let seq=hdColorPalette(base,mode);
+ if(mode==='neutral')seq=[base,...['بيج','رمادي','كحلي','أبيض'].filter(n=>n!==base).slice(0,2)];
+ const hex=hd26Hex(base)||'#777777';
+ const sw=seq.map((n,i)=>'<div style="background:'+(n.startsWith('درجة أفتح')?hdTone(hex,.4):n.startsWith('درجة أغمق')?hdTone(hex,-.35):hd26Hex(n)||'#777')+'"><span>'+hdEsc(n)+'</span></div>').join('');
+ p.querySelector('#hd26ColorResult').innerHTML='<span class="hd26-label">لوحة التنسيق المقترحة</span><div class="hd26-palette">'+sw+'</div><p class="hd26-caption">60% أساسي · 30% مساعد · 10% لمسة لونية (نسبة تقريبية)</p><p>قطعة علوية '+hdEsc(seq[0])+'، بنطلون '+hdEsc(seq[1])+'، وإكسسوار '+hdEsc(seq[2])+'.</p>';
+ p.querySelectorAll('[data-hd26-base]').forEach(b=>b.onclick=()=>{base=b.dataset.hd26Base;paint()});
+ p.querySelectorAll('[data-hd26-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.hd26Mode;paint()});
+ };paint();window.scrollTo(0,0)
+};
+render();
