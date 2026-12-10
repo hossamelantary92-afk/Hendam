@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict'),B=require('../backup.js');
+const store=entries=>{const m=new Map(entries);return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k),m}};
+const source=store([['hendam-theme','dark'],['hendam-wardrobe-v1',JSON.stringify({owned:['القطع العلوية:1'],favorites:[],wishlist:[]})],['hendam-scent-collection',JSON.stringify([{catalogId:'arabian-kalemat',status:'أمتلكه'}])],['hendam-looks-v1','[1,2]'],['other-app','secret']]);
+const data=B.parse(JSON.stringify(B.exportData(source)));assert.equal(data.data['other-app'],undefined);
+const target=store([['hendam-theme','light'],['hendam-looks-v1','[2,3]']]);B.apply(target,data);
+assert.equal(target.getItem('hendam-theme'),'light');assert.deepEqual(JSON.parse(target.getItem('hendam-looks-v1')),[2,3,1]);assert.equal(target.getItem('hendam-wardrobe-v1'),source.getItem('hendam-wardrobe-v1'));
+const before=JSON.stringify([...target.m]);B.apply(target,data);assert.equal(JSON.stringify([...target.m]),before);
+assert.throws(()=>B.parse('{"app":"Hendam","schemaVersion":2,"createdAt":"2026-12-10","data":{"other-app":1}}'));
+assert.throws(()=>B.parse('{"app":"Hendam","schemaVersion":2,"createdAt":"2026-12-10","data":{"hendam-profile-v1":{"__proto__":{"bad":true}}}}'));
+const failed=store([['hendam-theme','light']]);const oldSet=failed.setItem;failed.setItem=(k,v)=>{if(k==='hendam-looks-v1')throw Error('quota');oldSet(k,v)};assert.throws(()=>B.apply(failed,data));assert.deepEqual([...failed.m],[['hendam-theme','light']]);
+console.log('PASS: export/import round-trip, local priority, stable IDs, deduplication, invalid/prototype rejection and rollback');
