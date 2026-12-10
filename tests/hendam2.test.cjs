@@ -41,5 +41,10 @@ test('(()=>{const o=hdTodayOutfit();const m=hdDailyMini("القطعة العلو
 test('hdHomePalette({top:{color:"كحلي"},bottom:{color:"كريمي"},shoe:{color:"كحلي"}}).match(/hd-palette-entry/g).length===2','deduplicated suggested palette');
 test('home().includes("hd-home-palette")&&home().includes("data-hd-home-studio")&&home().includes("data-hd-home-save")','visual home retains actions');
 
-test('hdHomePalette({top:{color:"كحلي"}}).includes("<circle")&&!home().includes("الصور مرجعية وقد تختلف")','visual swatches and compact dashboard');
+test('hdHomePalette({top:{color:"كحلي"}}).includes("--swatch:#23334e")&&!home().includes("الصور مرجعية وقد تختلف")','visual swatches and compact dashboard');
 test('new Set(Object.values(hdDiscoveryIcons)).size===4','distinct discovery icons');
+test('tiles(cats).match(/class="hd-cat-visual"/g).length===7 && tiles(cats).match(/<img /g).length===14','seven visual category previews with fourteen existing images');
+test('hdFashionSearch("تي شيرت").includes("Crew Neck T-shirt") && hdFashionSearch("Oxford").includes("Oxford Shirt")','search supports separated Arabic terms and English names');
+test('(()=>{const old=activeCategory;activeCategory="القطع العلوية";const filters=hdLibFilters();activeCategory=old;return filters.length===5 && filters.some(f=>f.key==="code") && filters.some(f=>f.key==="color")})()','five independent filters retain formality and colour');
+test('hdHomeColorsFor({key:"القطع العلوية:2",color:"أبيض"})[0]==="كحلي" && home().includes("مساحتي الشخصية")','image-accurate colour and personal space retained');
+console.log('PASS: visual library, active filter model and updated home contract');

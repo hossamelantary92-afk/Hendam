@@ -6,11 +6,12 @@ const root=path.join(__dirname,'..'),source=fs.readFileSync(path.join(root,'sw.j
   vm.runInNewContext(source,{URL,self:{location:new URL(location),addEventListener:(name,fn)=>events[name]=fn,skipWaiting:async()=>{},clients:{claim:async()=>{}}},caches:{open:async()=>cache,keys:async()=>[]},fetch:async()=>{throw Error('offline')},Response:{error:()=>({ok:false})}});
   let pending;events.install({waitUntil:p=>pending=p});await pending;
   assert.ok(added.includes(base.href));assert.ok(added.includes(new URL('fragrance.js',base).href));
-  for(const url of added){assert.ok(url.startsWith(base.href),url);const rel=url.slice(base.href.length);if(rel)assert.ok(fs.existsSync(path.join(root,rel)),url)}
+  for(const url of added){assert.ok(url.startsWith(base.href),url);const rel=new URL(url).pathname.slice(base.pathname.length);if(rel)assert.ok(fs.existsSync(path.join(root,rel)),url)}
   let result;events.fetch({request:{method:'GET',url:base.href,mode:'navigate'},respondWith:p=>result=p});assert.equal((await result).ok,true);
   if(base.pathname!=='/'){result=null;events.fetch({request:{method:'GET',url:base.origin+'/other-site/index.html',mode:'navigate'},respondWith:p=>result=p});assert.equal(result,null)}
   assert.equal(new URL(m.start_url,base).href,base.href);assert.equal(new URL(m.scope,base).href,base.href);assert.equal(new URL(m.id,base).href,base.href);
  }
- assert.ok(html.includes('href="./manifest.webmanifest"'));assert.ok(html.includes("register('./sw.js'"));assert.ok(html.includes('href="./icon.svg"'));
+ assert.ok(html.includes('href="./manifest.webmanifest"'));assert.ok(/register\('\.\/sw\.js(?:\?v=\d+)?'/.test(html));assert.ok(html.includes('href="./icon.svg"'));
  console.log('PASS: PWA and offline fallback at root and /Hendam/, all cached assets present, unrelated Pages project not intercepted');
 })().catch(e=>{console.error(e);process.exitCode=1});
+
