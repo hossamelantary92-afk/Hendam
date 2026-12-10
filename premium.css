@@ -161,7 +161,7 @@ body.light .hd-dashboard .hd-today .row-actions button.hd-gold{color:#fff}
 .hd-library .hd-category-copy b{font-size:13px;line-height:1.25;color:var(--ink);font-weight:600;overflow-wrap:normal}
 .hd-library .hd-category-copy>span{font-size:11px;font-weight:400;color:var(--muted);line-height:1.2}
 .hd-library .hd-cat-count{color:var(--gold);font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:8px;padding:3px 6px;min-width:26px;text-align:center;flex:none}
-@media(max-width:699px){.hd-library .hd-visual-categories>.hd-category:last-child:nth-child(odd){display:grid;grid-template-columns:1.05fr 1fr;grid-column:1/-1;align-items:center;gap:8px}.hd-library .hd-visual-categories>.hd-category:last-child:nth-child(odd) .hd-cat-caption{padding:8px}}
+@media(max-width:699px){.hd-library .hd-visual-categories>.hd-category:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 4.5px);display:flex;flex-direction:column;align-items:stretch;gap:0}}
 .hd-library .hd-perfume-entry{display:flex;align-items:center;gap:9px;min-height:50px;width:100%;margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:7px 10px;text-align:start}
 .hd-perfume-entry .hd-icon{width:34px;height:34px;color:var(--gold);border-color:var(--gold);border-radius:9px}
 .hd-perfume-entry>span:nth-child(2){display:flex;align-items:center;gap:9px;flex-wrap:wrap;flex:1}
