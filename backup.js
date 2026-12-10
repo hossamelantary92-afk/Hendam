@@ -5,7 +5,7 @@ const HendamBackup=(()=>{
     'hendam-scent-collection':'records','hendam-scent-analysis':'records','hendam-scent-lessons-v1':'numbers',
     'hendam-scent-profile-v1':'object','hendam-year-wardrobes-v1':'records',
     'hendam-wardrobe-v2':'records','hendam-wishlist-v2':'records','hendam-outfits-v2':'records',
-    'hendam-fragrance-journal-v2':'records','hendam-academy-v2':'object','hendam-home-v2':'object'
+    'hendam-fragrance-journal-v2':'records','hendam-academy-v2':'object','hendam-home-v2':'object','hendam-fit-reference-v1':'object','hendam-brand-sizes-v1':'records','hendam-color-lab-saved-v1':'records'
   };
   const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
   const safe=(x,depth=0)=>{if(depth>16)return false;if(typeof x==='string')return x.length<=4000000;if(x===null||typeof x==='boolean'||Number.isFinite(x))return true;if(Array.isArray(x))return x.length<=10000&&x.every(v=>safe(v,depth+1));return plain(x)&&Object.keys(x).length<=10000&&Object.entries(x).every(([k,v])=>!['__proto__','constructor','prototype'].includes(k)&&safe(v,depth+1))};
