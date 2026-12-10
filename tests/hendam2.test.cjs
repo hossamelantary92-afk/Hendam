@@ -4,7 +4,7 @@ const root=path.join(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'
 const m=new Map([['hendam-wardrobe-v1',JSON.stringify({owned:['القطع العلوية:1'],favorites:['القطع العلوية:1'],wishlist:['الأحذية:301']})]]);
 const el={innerHTML:'',classList:{add(){},contains(){return false}},querySelector(){return null}};
 const c=vm.createContext({console,Date,Math,localStorage:{getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)},document:{querySelector:()=>el,addEventListener(){},body:el},window:{},navigator:{},alert(){}});
-for(const f of ['tops','outerwear','bottoms','footwear','watches','accessories','tailoring','fragrance','fragrance-ingredients','fragrance-premium'])vm.runInContext(read(f+'.js'),c);
+for(const f of ['tops','outerwear','bottoms','footwear','watches','accessories','tailoring','fragrance','fragrance-bottles','fragrance-ingredients','fragrance-premium'])vm.runInContext(read(f+'.js'),c);
 let html=read('index.html');let base=html.match(/<script>([\s\S]*?)<\/script>/)[1];base=base.replace(/;render\(\);if\('serviceWorker'[\s\S]*$/,';');vm.runInContext(base,c);
 for(const f of ['fashion.js','wardrobe-v2.js','outfit-v2.js','style-lab.js','fragrance-v2.js','academy-v2.js','lookbook-v2.js','home-v2.js'])if(fs.existsSync(path.join(root,f)))vm.runInContext(read(f).replace(/\nrender\(\);\s*$/,''),c);
 const test=(q,msg)=>assert.equal(vm.runInContext(q,c),true,msg);
@@ -43,7 +43,10 @@ test('home().includes("hd-home-palette")&&home().includes("data-hd-home-studio")
 
 test('hdHomePalette({top:{color:"كحلي"}}).includes("--swatch:#23334e")&&!home().includes("الصور مرجعية وقد تختلف")','visual swatches and compact dashboard');
 test('new Set(Object.values(hdDiscoveryIcons)).size===4','distinct discovery icons');
-test('tiles(cats).match(/class="hd-cat-visual"/g).length===7 && tiles(cats).match(/<img /g).length===14','seven visual category previews with fourteen existing images');
+test('tiles(cats).match(/class="hd-cat-visual"/g).length===8 && tiles(cats).match(/<img /g).length===16 && tiles(cats).indexOf(\'data-category="البدل"\')<tiles(cats).indexOf(\'data-category="العطور"\')','eight visual category previews with perfume beside tailoring');
+test('tiles(cats).includes("Fragrances") && tiles(cats).includes(">"+scentAll().length+"</span>") && !tiles(cats).includes("hd-perfume-entry")','fragrance is a full-size library card with live count');
+test('hdMainNavPages.join(",")==="0,1,2,3,4" && (()=>{const old=page;page=5;const result=hdActiveNavPage()===1;page=old;return result})()','five primary tabs and library active in fragrances');
+test('(()=>{let old=page;page=5;let html=scentPage();page=old;return html.includes("عالم العطور")})()','fragrance hub intact');
 test('hdFashionSearch("تي شيرت").includes("Crew Neck T-shirt") && hdFashionSearch("Oxford").includes("Oxford Shirt")','search supports separated Arabic terms and English names');
 test('(()=>{const old=activeCategory;activeCategory="القطع العلوية";const filters=hdLibFilters();activeCategory=old;return filters.length===5 && filters.some(f=>f.key==="code") && filters.some(f=>f.key==="color")})()','five independent filters retain formality and colour');
 test('hdHomeColorsFor({key:"القطع العلوية:2",color:"أبيض"})[0]==="كحلي" && home().includes("مساحتي الشخصية")','image-accurate colour and personal space retained');
