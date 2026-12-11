@@ -839,5 +839,17 @@ hdGarmentCard=function(t){
  return h.innerHTML;
 };
 
+/* v137: complete Signature outerwear. */
+const hSig137Map=Object.freeze({"112":"signature-outerwear-112-harrington.webp","114":"signature-outerwear-114-chore.webp","115":"signature-outerwear-115-overshirt.webp","116":"signature-outerwear-116-coach.webp","120":"signature-outerwear-120-shearling.webp","123":"signature-outerwear-123-quilted.webp","125":"signature-outerwear-125-rain.webp"});
+const hSig137Garment=hdGarmentCard;
+hdGarmentCard=function(t){
+ const html=hSig137Garment(t),file=hSig137Map[Number(t.id)];
+ if(!file)return html;
+ const h=document.createElement('div');h.innerHTML=html;
+ const art=h.querySelector('.hd-garment-photo');
+ if(art){art.replaceChildren(hSigImage(file+'?v=137',t.ar));art.classList.add('hsig-cover','hsig-product-cover','hsig-clean-top')}
+ return h.innerHTML;
+};
+
 // One final render after all the educational enhancements have been registered.
 render();
