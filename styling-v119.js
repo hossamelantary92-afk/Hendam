@@ -718,5 +718,23 @@ hSig127Style.textContent=`
 #app .hd-cat-caption,#app .hq-copy{min-height:46px!important;padding:7px 9px!important}
 `;document.head.append(hSig127Style);
 
+/* v128: compact, balanced outfits landing page; preserve all navigation. */
+const hSig128Style=document.createElement('style');
+hSig128Style.textContent=`
+#app .hq-menu{gap:8px!important}
+#app .hq-menu>.hn-banner.hsig-wide{margin-bottom:4px!important}
+#app .hq-menu>.he-heading{margin:4px 0 0!important}
+#app .hq-menu>.hd-muted{margin:2px 0 5px!important}
+#app .hq-menu .hq-grid{gap:8px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#app .hq-grid>.hq-tile:not([data-he="accessories"]):not([data-h109-inspiration]) .hq-art.hsig-cover{aspect-ratio:4/3!important}
+#app .hq-grid>.hq-tile:not([data-he="accessories"]):not([data-h109-inspiration]) .hq-art.hsig-cover>img{object-position:center 23%!important}
+#app .hq-grid>.hq-tile[data-he="accessories"],#app .hq-grid>.hq-tile[data-h109-inspiration]{grid-column:1/-1!important;display:grid!important;grid-template-columns:43% minmax(0,1fr)!important;grid-template-rows:auto!important;align-items:stretch!important;gap:0!important}
+#app .hq-grid>.hq-tile[data-he="accessories"] .hsig-finishing-art,#app .hq-grid>.hq-tile[data-h109-inspiration] .hq-art{aspect-ratio:3/2!important;height:auto!important;width:100%!important;min-height:0!important;border-radius:0!important}
+#app .hq-grid>.hq-tile[data-he="accessories"] .hsig-finishing-art>img{object-fit:contain!important}
+#app .hq-grid>.hq-tile[data-h109-inspiration] .hq-art>img{object-fit:cover!important;object-position:center 20%!important}
+#app .hq-grid>.hq-tile[data-he="accessories"] .hq-copy,#app .hq-grid>.hq-tile[data-h109-inspiration] .hq-copy{justify-content:center!important;min-width:0!important;padding:8px 10px 8px 22px!important;text-align:start}
+#app .hq-grid>.hq-tile[data-he="accessories"] .hq-copy i,#app .hq-grid>.hq-tile[data-h109-inspiration] .hq-copy i{top:50%!important;transform:translateY(-50%)}
+`;document.head.append(hSig128Style);
+
 // One final render after all the educational enhancements have been registered.
 render();
