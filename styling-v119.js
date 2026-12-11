@@ -851,5 +851,17 @@ hdGarmentCard=function(t){
  return h.innerHTML;
 };
 
+/* v138: first six Signature trousers. */
+const hSig138Map=Object.freeze({"201":"signature-bottoms-201-wool.webp","202":"signature-bottoms-202-flannel.webp","203":"signature-bottoms-203-pleated.webp","204":"signature-bottoms-204-flat-front.webp","205":"signature-bottoms-205-tuxedo.webp","206":"signature-bottoms-206-chinos.webp"});
+const hSig138Garment=hdGarmentCard;
+hdGarmentCard=function(t){
+ const html=hSig138Garment(t),file=hSig138Map[Number(t.id)];
+ if(!file)return html;
+ const h=document.createElement('div');h.innerHTML=html;
+ const art=h.querySelector('.hd-garment-photo');
+ if(art){art.replaceChildren(hSigImage(file+'?v=138',t.ar));art.classList.add('hsig-cover','hsig-product-cover','hsig-clean-top')}
+ return h.innerHTML;
+};
+
 // One final render after all the educational enhancements have been registered.
 render();
