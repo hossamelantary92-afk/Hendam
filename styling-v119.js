@@ -736,5 +736,21 @@ hSig128Style.textContent=`
 #app .hq-grid>.hq-tile[data-he="accessories"] .hq-copy i,#app .hq-grid>.hq-tile[data-h109-inspiration] .hq-copy i{top:50%!important;transform:translateY(-50%)}
 `;document.head.append(hSig128Style);
 
+/* v129: clean replacement outfit artwork, compact square previews. */
+const hSig129Studio=studio;
+studio=function(){const h=document.createElement('div');h.innerHTML=hSig129Studio();for(const im of h.querySelectorAll('.hq-grid .hq-art img')){const src=im.getAttribute('src');if(src&&/\b(hero-tops|school-old-money|school-smart-casual|signature-finishing-touches)\.webp$/.test(src))im.setAttribute('src',src+'?v=129')}return h.innerHTML};
+const hSig129School=h119SchoolCard;
+h119SchoolCard=function(s){const h=document.createElement('div');h.innerHTML=hSig129School(s);for(const im of h.querySelectorAll('img.hsig-image')){const src=im.getAttribute('src');if(src&&/school-(old-money|smart-casual)\.webp$/.test(src))im.setAttribute('src',src+'?v=129')}return h.innerHTML};
+const hSig129Style=document.createElement('style');
+hSig129Style.textContent=`
+#app .hq-menu>.hn-banner.hsig-wide{aspect-ratio:2.08!important}
+#app .hq-menu>.hn-banner.hsig-wide>img{object-position:center 56%!important}
+#app .hq-grid>.hq-tile:not([data-he="accessories"]):not([data-h109-inspiration]) .hq-art.hsig-cover{aspect-ratio:1!important;border-radius:0!important;background:#111b29!important}
+#app .hq-grid>.hq-tile:not([data-he="accessories"]):not([data-h109-inspiration]) .hq-art.hsig-cover>img{object-fit:cover!important;object-position:center 42%!important}
+#app .hq-grid>.hq-tile[data-he="schools"] .hq-art.hsig-cover>img{object-position:center top!important}
+#app .hq-grid>.hq-tile[data-h109-inspiration] .hq-art>img{object-position:center!important}
+#app .hq-grid>.hq-tile{border-radius:11px!important;overflow:hidden!important}
+`;document.head.append(hSig129Style);
+
 // One final render after all the educational enhancements have been registered.
 render();
