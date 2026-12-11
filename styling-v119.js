@@ -599,5 +599,26 @@ document.addEventListener('click',e=>{
   if('h119FrMore'in d){f.limit+=24;const p=app.querySelector('#h119FrResults');if(p)p.innerHTML=h119FrResults(scentTab)}
 },true);
 
+/* HENDAM Signature integration — editorial category covers, not product substitutions. */
+const hSigCats={'العطور':'fragrance','القطع العلوية':'tops','الجواكت والمعاطف':'outerwear','البناطيل':'bottoms','الأحذية':'footwear','الساعات':'watches','الإكسسوارات':'accessories','البدل':'suits'};
+const hSigSchools=new Set(['athleisure','beach-resort','business-casual','casual','classic','evening-style','formal','minimalist','old-money','smart-casual','streetwear','summer-style','winter-style','workwear-denim']);
+function hSigImage(src,alt=''){const im=document.createElement('img');im.className='hsig-image';im.src='./'+src;im.alt=alt;im.loading='lazy';im.decoding='async';return im}
+const hSigTilesBase=tiles;
+tiles=function(list){const h=document.createElement('div');h.innerHTML=hSigTilesBase(list);h.querySelectorAll('.hd-category[data-category]').forEach(b=>{const key=hSigCats[b.dataset.category],art=b.querySelector('.hd-cat-visual');if(!key||!art)return;const count=art.querySelector('.hd-cat-count');art.replaceChildren(hSigImage('category-'+key+'.webp'));if(count)art.append(count);art.classList.add('hsig-cover')});return h.innerHTML};
+const hSigSchoolBase=h119SchoolCard;
+h119SchoolCard=function(s){const h=document.createElement('div');h.innerHTML=hSigSchoolBase(s);const art=h.querySelector('.h119-school-pics');if(art&&hSigSchools.has(s.slug)){art.replaceChildren(hSigImage('school-'+s.slug+'.webp'));art.classList.add('hsig-cover')}return h.innerHTML};
+const hSigStudioBase=studio;
+studio=function(){const h=document.createElement('div');h.innerHTML=hSigStudioBase();for(const [sel,file] of [['[data-hb-menu]','hero-tops.webp'],['[data-he="schools"]','school-old-money.webp'],['[data-he="accessories"]','category-accessories.webp'],['[data-h109-inspiration]','school-smart-casual.webp']]){const art=h.querySelector(sel+' .hq-art');if(art){art.replaceChildren(hSigImage(file));art.classList.add('hsig-cover')}}return h.innerHTML};
+const hSigScentBase=scentHome;
+scentHome=function(){const h=document.createElement('div');h.innerHTML=hSigScentBase();const hero=h.querySelector('.h119-scent-hero');if(hero){const art=document.createElement('div');art.className='hsig-cover hsig-scent-cover';art.append(hSigImage('category-fragrance.webp'));hero.prepend(art)}return h.innerHTML};
+const hSigStyle=document.createElement('style');hSigStyle.textContent=`
+#app .hsig-cover{position:relative;display:block!important;overflow:hidden;background:#162334!important;padding:0!important;isolation:isolate}
+#app .hsig-cover>.hsig-image{display:block;width:100%!important;height:100%!important;aspect-ratio:auto!important;object-fit:cover!important;object-position:center!important;margin:0!important;border-radius:0!important;transform:none!important}
+#app .hd-cat-visual.hsig-cover,#app .hq-art.hsig-cover{aspect-ratio:1.15!important;height:auto!important;max-height:none!important}
+#app .h119-school-pics.hsig-cover{aspect-ratio:4/5}
+#app .hsig-scent-cover{aspect-ratio:1.7;max-height:220px;border-radius:10px;margin:0 0 10px}
+#app .hd-category:has(.hsig-cover),#app .h119-school-card:has(.hsig-cover),#app .hq-tile:has(.hsig-cover){border-radius:12px!important;box-shadow:0 4px 14px #0002;overflow:hidden}
+`;document.head.append(hSigStyle);
+
 // One final render after all the educational enhancements have been registered.
 render();
