@@ -641,5 +641,16 @@ hSigProductStyle.textContent=`
 #app .hsig-garment:focus-visible,#itemDialog .hsig-garment:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 `;document.head.append(hSigProductStyle);
 
+/* v123: respect portrait editorial artwork; no destructive image cropping. */
+const hSigFitStyle=document.createElement('style');
+hSigFitStyle.textContent=`
+#app .hd-cat-visual.hsig-cover,#app .hq-art.hsig-cover,#app .h119-school-pics.hsig-cover,#app .hsig-product-cover,#itemDialog .hsig-product-cover{aspect-ratio:2/3!important;height:auto!important;max-height:none!important;min-height:0!important;width:100%!important}
+#app .hsig-cover>.hsig-image,#itemDialog .hsig-cover>.hsig-image{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;box-sizing:border-box!important;padding:0!important}
+#app .hsig-scent-cover{aspect-ratio:2/3!important;width:min(100%,240px)!important;max-height:none!important;margin:0 auto 10px!important}
+#app .hn-banner{height:auto!important;aspect-ratio:2.1!important;min-height:0!important;max-height:none!important;background:var(--surface)!important}
+#app .hn-banner img{display:block;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important}
+#app .hq-tile:has(.hsig-cover),#app .hd-category:has(.hsig-cover){align-self:stretch}
+`;document.head.append(hSigFitStyle);
+
 // One final render after all the educational enhancements have been registered.
 render();
