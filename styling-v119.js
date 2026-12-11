@@ -791,5 +791,17 @@ hdGarmentCard=function(t){
  return h.innerHTML;
 };
 
+/* v133: ten individual knitwear images. */
+const hSig133Tops=Object.freeze({"13":"signature-tops-13-turtleneck.webp","14":"signature-tops-14-mock-neck.webp","15":"signature-tops-15-crewneck-sweater.webp","16":"signature-tops-16-v-neck-sweater.webp","17":"signature-tops-17-cardigan.webp","18":"signature-tops-18-shawl-cardigan.webp","19":"signature-tops-19-sweater-vest.webp","20":"signature-tops-20-cable-knit.webp","21":"signature-tops-21-knit-polo.webp","22":"signature-tops-22-quarter-zip.webp"});
+const hSig133Garment=hdGarmentCard;
+hdGarmentCard=function(t){
+ const html=hSig133Garment(t),file=hSig133Tops[Number(t.id)];
+ if(!file)return html;
+ const h=document.createElement('div');h.innerHTML=html;
+ const art=h.querySelector('.hd-garment-photo');
+ if(art){art.replaceChildren(hSigImage(file+'?v=133',t.ar));art.classList.add('hsig-cover','hsig-product-cover','hsig-clean-top')}
+ return h.innerHTML;
+};
+
 // One final render after all the educational enhancements have been registered.
 render();
