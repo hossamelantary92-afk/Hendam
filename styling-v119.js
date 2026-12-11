@@ -779,5 +779,17 @@ const hSig131Style=document.createElement('style');hSig131Style.textContent=`
 #app .hsig-garment .hsig-clean-top>.hsig-image,#itemDialog .hsig-garment .hsig-clean-top>.hsig-image{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;padding:0!important;transform:none!important}
 `;document.head.append(hSig131Style);
 
+/* v132: six individual shirts, WebP artwork. */
+const hSig132Tops=Object.freeze({"7":"signature-tops-07-oxford.webp","8":"signature-tops-08-linen.webp","9":"signature-tops-09-camp-collar.webp","10":"signature-tops-10-chambray.webp","11":"signature-tops-11-denim.webp","12":"signature-tops-12-flannel.webp"});
+const hSig132Garment=hdGarmentCard;
+hdGarmentCard=function(t){
+ const html=hSig132Garment(t),file=hSig132Tops[Number(t.id)];
+ if(!file)return html;
+ const h=document.createElement('div');h.innerHTML=html;
+ const art=h.querySelector('.hd-garment-photo');
+ if(art){art.replaceChildren(hSigImage(file+'?v=132',t.ar));art.classList.add('hsig-cover','hsig-product-cover','hsig-clean-top')}
+ return h.innerHTML;
+};
+
 // One final render after all the educational enhancements have been registered.
 render();
