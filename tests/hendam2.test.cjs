@@ -2,11 +2,12 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const root=path.join(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8');
 const m=new Map([['hendam-wardrobe-v1',JSON.stringify({owned:['القطع العلوية:1'],favorites:['القطع العلوية:1'],wishlist:['الأحذية:301']})]]);
-const el={innerHTML:'',classList:{add(){},contains(){return false}},querySelector(){return null}};
-const c=vm.createContext({console,Date,Math,localStorage:{getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)},document:{querySelector:()=>el,addEventListener(){},body:el},window:{},navigator:{},alert(){}});
-for(const f of ['tops','outerwear','bottoms','footwear','watches','accessories','tailoring','fragrance','fragrance-bottles','fragrance-ingredients','fragrance-premium'])vm.runInContext(read(f+'.js'),c);
+const makeEl=()=>({innerHTML:'',textContent:'',dataset:{},style:{},classList:{add(){},remove(){},toggle(){},contains(){return false}},querySelector(){return null},querySelectorAll(){return []},append(){},setAttribute(){},removeAttribute(){}});
+const el=makeEl();
+const c=vm.createContext({console,Date,Math,localStorage:{getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)},document:{querySelector:()=>el,querySelectorAll:()=>[],createElement:makeEl,addEventListener(){},body:el,head:makeEl()},window:{addEventListener(){},scrollTo(){}},navigator:{},alert(){}});
+for(const f of ['tops','outerwear','bottoms','footwear','watches','accessories','tailoring','fragrance','fragrance-bottles','fragrance-ingredients','fragrance-premium','fragrance-prices-v119'])vm.runInContext(read(f+'.js'),c);
 let html=read('index.html');let base=html.match(/<script>([\s\S]*?)<\/script>/)[1];base=base.replace(/;render\(\);if\('serviceWorker'[\s\S]*$/,';');vm.runInContext(base,c);
-for(const f of ['fashion.js','wardrobe-v2.js','outfit-v2.js','style-lab.js','fragrance-v2.js','academy-v2.js','lookbook-v2.js','home-v2.js'])if(fs.existsSync(path.join(root,f)))vm.runInContext(read(f).replace(/\nrender\(\);\s*$/,''),c);
+for(const f of ['fashion.js','wardrobe-v2.js','outfit-v2.js','style-lab.js','fragrance-v2.js','academy-v2.js','lookbook-v2.js','home-v2.js','education-v4.js','styling-v119-data.js','styling-v119.js'])if(fs.existsSync(path.join(root,f)))vm.runInContext(read(f).replace(/^render\(\);\s*$/gm,''),c);
 const test=(q,msg)=>assert.equal(vm.runInContext(q,c),true,msg);
 test('hdItems.length===150 && new Set(hdItems.map(t=>t.key)).size===150','all clothing IDs');
 test('Object.keys(hdImageMap).length===150 && hdItems.every(t=>hdImageMap[t.key])','honest placeholders');
@@ -31,7 +32,7 @@ test('(()=>{const a=hdGenerate(); const b=hdGenerate({...hdOutCfg,only:"owned"},
 test('hdFrMatches(scentAll().find(x=>x[0]==="dior-sauvage-edt"),{q:"Sauvage",strength:"EDT"}) && !hdFrMatches(scentAll().find(x=>x[0]==="dior-sauvage-edp"),{q:"Sauvage",strength:"EDT"})','unified fragrance concentration');
 test('hdGuides.length===9 && hdGuides.reduce((n,g)=>n+g[2].length,0)===41 && hdAcadQuestion(0,0).filter(x=>x.ok).length===1','9 tracks and 41 lessons');
 test('hdAcadSave("0:0",false) && hdAcadSave("0:0",true) && hdProgress()["0:0"].completed && hdProgress()["0:0"].wrong===1','progress and correction');
-test('home().includes("إطلالة اليوم") && home().includes("الطقس")&&!home().includes("اختيار يدوي")','daily home renders');
+test('home().includes("أناقتك تبدأ من هنا") && home().includes("درس النهارده")','daily home renders');
 test('hdStyleData.length===10 && hdColorPalette("كحلي","complementary").length===3','style and color data');
 test('(()=>{hdOutfit=hdGenerate();return hdOutSave()&&hdRead(HD_OUT).length===1})()','save outfit locally');
 test('hdStoreRecord(HD_JOURNAL,{id:"sample-journal",name:"Test",rating:"4",catalogId:"dior-sauvage-edt"}) && hdJournal().includes("Test")','personal journal save');
@@ -39,16 +40,37 @@ console.log('PASS: outfit generation, owned-only and locks, save, concentration 
 
 test('(()=>{const o=hdTodayOutfit();const m=hdDailyMini("القطعة العلوية",o.top,"top");return m.includes("hd-mini-media")&&!m.includes("<b>")&&!m.includes("لون مقترح:")})()','visual-only outfit card');
 test('hdHomePalette({top:{color:"كحلي"},bottom:{color:"كريمي"},shoe:{color:"كحلي"}}).match(/hd-palette-entry/g).length===2','deduplicated suggested palette');
-test('home().includes("hd-home-palette")&&home().includes("data-hd-home-studio")&&home().includes("data-hd-home-save")','visual home retains actions');
+test('home().includes("اختيارات هندام")&&home().includes("data-hj-guide")','visual home retains actions');
 
 test('hdHomePalette({top:{color:"كحلي"}}).includes("--swatch:#23334e")&&!home().includes("الصور مرجعية وقد تختلف")','visual swatches and compact dashboard');
 test('new Set(Object.values(hdDiscoveryIcons)).size===4','distinct discovery icons');
 test('tiles(cats).match(/class="hd-cat-visual"/g).length===8 && tiles(cats).match(/<img /g).length===16 && tiles(cats).indexOf(\'data-category="البدل"\')<tiles(cats).indexOf(\'data-category="العطور"\')','eight visual category previews with perfume beside tailoring');
 test('tiles(cats).includes("Fragrances") && tiles(cats).includes(">"+scentAll().length+"</span>") && !tiles(cats).includes("hd-perfume-entry")','fragrance is a full-size library card with live count');
-test('hdMainNavPages.join(",")==="0,1,2,3,4" && (()=>{const old=page;page=5;const result=hdActiveNavPage()===1;page=old;return result})()','five primary tabs and library active in fragrances');
+test('hdMainNavPages.join(",")==="0,1,2,6,3" && (()=>{const old=page;page=5;const result=hdActiveNavPage()===1;page=old;return result})()','five primary tabs and library active in fragrances');
 test('(()=>{let old=page;page=5;let html=scentPage();page=old;return html.includes("عالم العطور")})()','fragrance hub intact');
 test('hdFashionSearch("تي شيرت").includes("Crew Neck T-shirt") && hdFashionSearch("Oxford").includes("Oxford Shirt")','search supports separated Arabic terms and English names');
 test('(()=>{const old=activeCategory;activeCategory="القطع العلوية";const filters=hdLibFilters();activeCategory=old;return filters.length===5 && filters.some(f=>f.key==="code") && filters.some(f=>f.key==="color")})()','five independent filters retain formality and colour');
-test('hdHomeColorsFor({key:"القطع العلوية:2",color:"أبيض"})[0]==="كحلي" && home().includes("مساحتي الشخصية")','image-accurate colour and personal space retained');
+test('hdHomeColorsFor({key:"القطع العلوية:2",color:"أبيض"})[0]==="كحلي" && home().includes("فن بناء الإطلالة")','image-accurate colour and personal space retained');
 test('(()=>{const old=topsOpen,oldCategory=activeCategory;topsOpen=false;const index=hdLibraryRender().includes("hd-library-index");topsOpen=true;activeCategory="القطع العلوية";const detail=hdLibraryRender().includes("hd-library-index");topsOpen=old;activeCategory=oldCategory;return index&&!detail})()','editorial styles scoped to library landing');
 console.log('PASS: visual library, active filter model, editorial scope and updated home contract');
+
+// v119: original educational image set, exact catalogue linkage and stable progress.
+test('h119Schools.length===14 && h119LooksFlat.length===28 && h119LooksFlat.every(x=>x.parts.every(([id])=>h119Item(id)))','14 schools with 28 valid full looks');
+for(const file of vm.runInContext('h119LooksFlat.map(x=>h119SchoolImage(x.school,x.index))',c))assert.ok(fs.existsSync(path.join(root,file)),file);
+test('Object.keys(h119Questions).length===41 && h119LessonKeys().length===41 && h119LessonKeys().every(([i,j])=>h119Question(i,j)?.choices.filter(x=>x.ok).length===1)','all legacy lesson IDs have a unique applied quiz');
+test('h119AcademyHub().includes("رحلة التعلّم") && h119AcademyHub().includes("راجع أخطائي") && !h119AcademyHub().includes("الدروس والاختبارات السابقة")','academy visible path');
+test('h119Tones(24).includes("أسود")&&h119Ranked(24,h119RawPairs(24).filter(x=>x>=201&&x<=220),"أسود")[0].id===215','hoodie joggers prioritized');
+test('h119FitOptions.every(([k])=>h119RawPairs(211,k).length>0)','all six denim fit modes');
+const coverage=vm.runInContext('hdItems.map(t=>[t.id,t.ar,h119RawPairs(t.id).length,h119Outfits(t.id,h119Tones(t.id)[0]).length])',c);
+assert.equal(coverage.filter(x=>x[3]>0).length,150,'every catalogue item has at least one complete suggested look at a default colour');
+test('h119Schools.every(s=>h110Schools[s.name])','every school has its existing definition');
+console.log('v119 complete outfit coverage:',coverage.filter(x=>x[3]>0).length,'/150; unavailable:',coverage.filter(x=>!x[3]).map(x=>x[0]+':'+x[1]).join(', '));
+test('h119Outfits(24,"أسود").length===3&&h119Outfits(24,"أسود")[0].parts.some(([id])=>id===215)&&h119Outfits(24,"أسود").every(l=>l.parts.some(([id,c])=>id===24&&c==="أسود")&&l.parts.some(([id])=>id>=318&&id<=321))','three coherent black hoodie looks');
+test('h119Outfits(220,"كحلي").every(l=>l.parts.every(([id])=>!(id>=301&&id<=317)))','swim shorts not combined with formal shoes/boots');
+test('h119SockInfo(301).types.includes("mid-calf")&&h119SockInfo(324).types.length===0&&h119SockTypes.length===6','sock guidance and six lengths');
+test('Object.keys(h119PriceEvidence).length===25 && scentAll().filter(x=>x[13]==="11/12/2026"&&Number.isFinite(x[10])&&x[12]).length===25','25 documented SAR price/size snapshots');
+test('h119FrBaseList("luxury2").length>1 && h119FrBaseList("all2").length===284 && h119FrFamilies.length===10','correct documented tier and compact families');
+test('h119FrMatches(scentAll().find(x=>x[0]==="dior-sauvage-edt"),{q:"Sauvage",family:"citrus",strength:"EDT"})&&!h119FrMatches(scentAll().find(x=>x[0]==="dior-sauvage-edp"),{q:"Sauvage",strength:"EDT"})','broad families preserve exact concentration and search');
+test('scentAll().every(x=>h119FrFamilies.some(f=>h119FamilyMatch(x[4],f[0]))||h119FamilyMatch(x[4],"unknown"))','all family descriptors discoverable');
+test('h119FrCatalog("all2").includes("الطابع الفرعي")===false && h119FrCatalog("all2").includes("العيلة العطرية") && (h119FrResults("all2").match(/data-h119-fr-id=/g)||[]).length===24','catalogue loads 24 cards and retains full count');
+console.log('PASS: v119 galleries, 41 applied quizzes, compatibility, denim fits, socks, price provenance, broad family filters and pagination');

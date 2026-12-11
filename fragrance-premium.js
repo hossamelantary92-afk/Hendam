@@ -99,7 +99,7 @@ function hpShared(x,y){const b=new Set(hpAllIds(y));return new Set(hpAllIds(x).f
 function hpStageNames(x,id){const p=hpProfile(x);return [...p.stages.map((arr,i)=>arr.map(hpId).includes(id)?hpStages[i][1]:null).filter(Boolean),...(p.unplaced.map(hpId).includes(id)?['بدون ترتيب']:[])]}
 function hpPrice(x){
  const p=smartUnitPrice(x);
- return p===null?'غير موثق':Math.round(x[10])+' ر.س / '+x[11]+' مل · '+Math.round(p)+' ر.س لكل 100 مل';
+ return p===null?'غير موثق':Math.round(x[10])+' ر.س / '+x[11]+' مل · '+Math.round(p)+' ر.س لكل 100 مل'+(x[13]?' · '+x[13]:'');
 }
 function hpCompare(a,b){
  const x=scentAll().find(v=>v[0]===a),y=scentAll().find(v=>v[0]===b);

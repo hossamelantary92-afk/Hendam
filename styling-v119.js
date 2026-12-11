@@ -1,0 +1,603 @@
+/* Hendam v119: compact, visual, integrated education.
+ * Uses the existing catalogue, compatibility rules, palettes, photo engine,
+ * personal galleries and academy progress. No storage migration, observers,
+ * network dependency or duplicate navigation tab.
+ */
+const h119E = value => hdEsc(String(value ?? ''));
+const h119ItemMap=new Map(hdItems.map(t=>[Number(t.id),t]));
+const h119Item = id => h119ItemMap.get(Number(id));
+const h119Role = id => id < 100 ? 'top' : id < 200 ? 'outer' : id < 300 ? 'bottom' : id < 400 ? 'shoe' : id < 500 ? 'watch' : id < 600 ? 'extra' : id < 610 ? 'suit' : 'detail';
+const h119Ref = id => {
+  const t=h119Item(id);
+  const name=t ? hd90Reference({key:t.key,t}) : '';
+  return h114Palette(t).includes(name)?name:({'نبيتي':'خمري','أزرق فاتح':'لبني','بني فاتح':'عسلي'}[name]||name);
+};
+const h119ToneMap=new Map(hdItems.map(t=>[Number(t.id),h114Palette(t)]));
+const h119Tones = id => h119ToneMap.get(Number(id))||[];
+const h119Swatch = name => '<span class="h119-color-pill"><i style="background:'+(hcPalette[name]||'#888')+'"></i>'+h119E(name)+'</span>';
+const h119OutfitParts = parts => parts.map(([id,c])=>(h119Item(id)?.ar||'')+' '+c).join(' · ');
+const h119FitOptions=[['straight','Straight'],['slim','Slim'],['regular','Regular'],['relaxed','Relaxed'],['tapered','Tapered'],['wide','Wide Leg']];
+const h119Denim=id=>[211,212,213].includes(id);
+const h119PairCache=new Map();
+const h119SummerPairs=[[[216],[3,7,8,9,21,310,311,318,320,322,323]],[[217],[3,7,8,9,21,310,311,318,320,322,323]]];
+function h119RawPairs(id,fit='straight'){
+  const cacheKey=id+':'+(h119Denim(id)?fit:'all');
+  if(h119PairCache.has(cacheKey))return h119PairCache.get(cacheKey);
+  const ids=[];
+  for(const [a,b] of [...h107Rules,...h119SummerPairs]){if(a.includes(id))ids.push(...b);if(b.includes(id))ids.push(...a);}
+  if(h119Denim(id)){
+    const alias={regular:'straight',relaxed:'wide',tapered:'slim'}[fit]||fit;
+    ids.splice(0,ids.length,...(h107Fits[alias]||h107Fits.straight));
+    // The hoodies and sweatshirts approved in the piece guide still work with
+    // denim; preserve these compatible tops when applying a fit preference.
+    ids.push(23,24,25);
+  }
+  const own=h107Cats.find(([a,b])=>id>=a&&id<=b);
+  const result=[...new Set(ids)].filter(n=>n!==id&&h119Item(n)&&!(own&&n>=own[0]&&n<=own[1]&&own[0]!==401));
+  h119PairCache.set(cacheKey,result);return result;
+}
+function h119TypeScore(anchor,id,fit='straight'){
+  const a=h119Item(anchor),b=h119Item(id);
+  if(!a||!b)return 0;
+  const ar=hdFormalityRank[a.code]??1,br=hdFormalityRank[b.code]??1;
+  let score=18-6*Math.abs(ar-br);
+  if(a.season===b.season||a.season==='طوال العام'||b.season==='طوال العام')score+=3;
+  else score-=4;
+  if([23,24,25].includes(anchor)){
+    // Everyday hoodie: joggers and denim first; casual cargo is a streetwear option.
+    if(id===215)score+=18;
+    if([211,212,213].includes(id))score+=12;
+    if(id===214)score+=1;
+    if([319,320,321,318].includes(id))score+=8;
+  }
+  if(anchor===220&&[324,325,323,9,8].includes(id))score+=14;
+  if(anchor===215&&[23,24,25,319,321,318].includes(id))score+=8;
+  if(h119Denim(anchor)&&fit==='wide'&&[319,316,317,5,23,24].includes(id))score+=4;
+  return score;
+}
+function h119Ranked(anchor,ids,tone,fit='straight'){
+  return ids.map(id=>{
+    const colors=h114Matches(tone,h119Item(id));
+    const type=h119TypeScore(anchor,id,fit),rank=colors.length?Math.max(...colors.map(c=>h114Rank(tone,c))):0;
+    return {id,colors,type,rank,score:type+rank*2};
+  }).sort((a,b)=>b.score-a.score||a.id-b.id);
+}
+const h119StylePools={
+  formal:{top:[6,7],bottom:[201,204,203,202],shoe:[301,302,304,305,315],label:'رسمي',reason:'القطع متقاربة في الرسمية، والدرجات الهادية تخلي الطقم مرتب.'},
+  smart:{top:[21,7,3,13,8,15],bottom:[206,203,201,204,207,216,211],shoe:[307,308,302,310,318,313],label:'كاجوال راقي',reason:'قصة مرتبة مع خامات متوافقة وحذاء مناسب لدرجة الكاجوال الراقي.'},
+  casual:{top:[1,4,3,7,23,11,5,24],bottom:[211,212,213,209,206,214,215],shoe:[318,319,320,314,316,313],label:'يومي',reason:'قطع عملية من نفس الطابع، وفرق درجات الألوان يدي توازن.'},
+  sport:{top:[24,23,25,1,4],bottom:[215,211,213,212,214],shoe:[319,321,318,320],label:'كاجوال رياضي',reason:'الراحة والقصة متقاربين، والحذاء الكاجوال يكمل الطابع.'},
+  summer:{top:[8,9,3,1,21,7],bottom:[216,218,219,217,210,206],shoe:[323,320,311,310,322,318,324,325],label:'صيفي',reason:'الخامات الخفيفة والألوان المتناسقة تناسب الطابع الصيفي.'},
+  beach:{top:[9,8,1],bottom:[220,219,218,210,216],shoe:[324,325,323,320],label:'بحر ومصيف',reason:'قميص خفيف وشورت أو بنطلون صيفي مع حذاء عملي للمصيف.'}
+};
+function h119Profile(id){
+  if(id===220||[9,324,325].includes(id))return 'beach';
+  if([8,216,217,218,219,210,311,322,323].includes(id))return 'summer';
+  if([23,24,25,215,321,408,409,410,413,414,506,524].includes(id))return 'sport';
+  if([6,201,204,205,301,306,315,401,501,507,509,511,512,520,610,611,612,614,615].includes(id)||(id>=601&&id<=609&&id!==604))return 'formal';
+  return h119Item(id)?.code==='شبه رسمي'?'smart':'casual';
+}
+function h119PairOK(a,b,fit='straight'){
+  if(a===b)return false;
+  const ra=h119Role(a),rb=h119Role(b);
+  if(ra===rb)return false;
+  // Compatibility is semantic first. If the catalogue supplies a rule for
+  // this category, that rule takes precedence; no color score bypasses it.
+  const pairA=h119RawPairs(a,h119Denim(a)?fit:'straight').filter(x=>h119Role(x)===rb);
+  const pairB=h119RawPairs(b,h119Denim(b)?fit:'straight').filter(x=>h119Role(x)===ra);
+  // A watch/belt/bag list is positive guidance, not an exhaustive
+  // prohibition inferred from a clothing item that did not list an accessory.
+  if(['watch','extra'].includes(ra))return !pairA.length||pairA.includes(b);
+  if(['watch','extra'].includes(rb))return !pairB.length||pairB.includes(a);
+  if((ra==='bottom'&&rb==='shoe')||(ra==='shoe'&&rb==='bottom')){
+    const bottom=ra==='bottom'?a:b,shoe=ra==='shoe'?a:b;
+    if([215,220].includes(bottom)&&shoe>=301&&shoe<=317)return false;
+    // Apply explicit seasonal/sport or denim fit rules on the bottom itself.
+    // For classic trousers/chinos, the top and occasion determine formality.
+    if([205,210,211,212,213,214,215,216,217,218,219,220].includes(bottom)){
+      const allowed=h119RawPairs(bottom,fit).filter(x=>h119Role(x)==='shoe');
+      if(allowed.length&&!allowed.includes(shoe))return false;
+    }
+    if([201,204,205].includes(bottom)&&shoe>=319)return false;
+    return true;
+  }
+  if(pairA.length&&!pairA.includes(b))return false;
+  if(pairB.length&&!pairB.includes(a))return false;
+  return true;
+}
+const h119ColorChoiceCache=new Map();
+function h119ChooseColor(id,tone,previous=[],option=0){
+  const ck=id+':'+tone+':'+previous.join(',')+':'+option;
+  if(h119ColorChoiceCache.has(ck))return h119ColorChoiceCache.get(ck);
+  const ref=h119Ref(id),colors=h119Tones(id),candidates=h114Matches(tone,h119Item(id));
+  const list=candidates.length?candidates:colors;
+  if(!list.length)return ref||'';
+  const score=c=>h114Rank(tone,c)*4+previous.reduce((n,p)=>n+h114Rank(p,c),0)*1.2+(c===ref?4:0)+(c!==tone?1:0);
+  const ordered=list.slice().sort((a,b)=>score(b)-score(a));
+  const color=ordered[Math.min(option,ordered.length-1)]||ordered[0];
+  if(h119ColorChoiceCache.size>2000)h119ColorChoiceCache.clear();
+  h119ColorChoiceCache.set(ck,color);return color;
+}
+const h119LooksFlat=h119Schools.flatMap(s=>s.looks.map((look,i)=>({school:s,look,index:i,parts:look[2]})));
+function h119Outfits(anchor,tone,fit='straight'){
+  const role=h119Role(anchor),direct=h119RawPairs(anchor,fit),profile=h119Profile(anchor),pool=h119StylePools[profile],target=h119Item(anchor);
+  if(!target)return [];
+  const out=[],seen=new Set();
+  const add=(parts,label,reason,score,full=null)=>{
+    if(!parts.every(([id,c])=>h119Item(id)&&c)||!parts.some(([id,c])=>id===anchor&&c===tone))return;
+    const ids=parts.map(x=>x[0]);if(new Set(ids).size!==ids.length)return;
+    const key=ids.slice().sort((a,b)=>a-b).join('-');
+    if(seen.has(key))return;
+    seen.add(key);out.push({parts,label,reason,score,full});
+  };
+  // Exact visual examples: never pretend a differently colored photo matches.
+  if(role!=='detail'){
+    for(const info of h119LooksFlat.filter(x=>x.parts.some(([id,c])=>id===anchor&&c===tone))){
+      if(h119Denim(anchor)&&!['straight','regular'].includes(fit)&&!(fit==='wide'&&info.school.slug==='streetwear'&&info.index===1))continue; // photos have fixed cuts
+      add(info.parts,info.school.ar+' · '+info.look[1],info.look[3],200+([23,24,25].includes(anchor)&&info.parts.some(([id])=>id===215)?15:0),info);
+    }
+  }
+  if([522,523].includes(anchor)){
+    const winter=[[[106,13,211,312],'معطف وهاي كول'],[[106,20,201,313],'صوف وتريكو'],[[107,15,207,312],'طبقات شتوية']];
+    for(const [items,label] of winter){const ids=[...items,anchor],used=[];const parts=ids.map(id=>{const color=id===anchor?tone:h119ChooseColor(id,tone,used);used.push(color);return [id,color]});add(parts,label,'الكوفية أو الجوانتي يكملوا الطبقات؛ فرق الدرجات والخامات مع مراعاة الدفا.',180);}
+  }
+  const get=(slot,choices)=>{
+    if(role===slot)return [anchor];
+    const own=direct.filter(x=>h119Role(x)===slot);
+    const list=own.length?own:choices;
+    return h119Ranked(anchor,list,tone,fit).map(x=>x.id).slice(0,7);
+  };
+  // Suit, lapel and strap exceptions retain the selected item in the board.
+  if(role==='suit'||role==='detail'||[205,306,509].includes(anchor)){
+    const tux=[205,306,509,606,607,608,615].includes(anchor);
+    const suits=role==='suit'?[anchor]:tux?[606]:anchor===609?[609]:[601,602,605];
+    for(const suit of suits){
+      const tops=suit===604?[8,6,21]:[6];
+      const shoes=[606,607,608].includes(suit)?[306,301]:suit===604?[307,310,302]:[301,302,315];
+      for(const top of tops)for(const shoe of shoes){
+        const ids=[suit,top,shoe,...(tux?[509]:[])];
+        if(role!=='suit'&&!ids.includes(anchor))ids.push(anchor);
+        if(role==='detail'&&suit===606&&anchor!==615)continue;
+        const parts=[...new Set(ids)].map((id,i)=>[id,id===anchor?tone:h119ChooseColor(id,tone,[],i===1?1:0)]);
+        add(parts,'طقم مناسب للمناسبة',tux?'خليك مع قواعد لبس السهرة التقليدي: قميص مناسب وبابيون وحذاء رسمي.':'اختار قميص وحذاء من نفس درجة الرسمية، وراجع تفاصيل الدعوة.',120);
+      }
+    }
+  } else {
+    const tops=get('top',pool.top);
+    for(const top of tops){
+      const bottomFromTop=h119RawPairs(top).filter(x=>h119Role(x)==='bottom');
+      const bottoms=get('bottom',pool.bottom.filter(x=>!bottomFromTop.length||bottomFromTop.includes(x)));
+      for(const bottom of bottoms){
+        if(!h119PairOK(top,bottom,fit))continue;
+        const shoesFromTop=h119RawPairs(top).filter(x=>h119Role(x)==='shoe');
+        const shoes=get('shoe',pool.shoe.filter(x=>!shoesFromTop.length||shoesFromTop.includes(x)));
+        for(const shoe of shoes){
+          if(!h119PairOK(top,shoe,fit)||!h119PairOK(bottom,shoe,fit))continue;
+          const core=[top,bottom,shoe];
+          if(!core.includes(anchor)&&!core.every(x=>h119PairOK(anchor,x,fit)))continue;
+          // For straps, include a watch the strap is designed to complement.
+          const strap=role==='watch'&&anchor>=411;
+          const ids=[...core,...(!core.includes(anchor)?[anchor]:[]),...(strap?[anchor===411?401:anchor===414?403:407]:[])];
+          const parts=[],used=[];
+          for(const id of ids){const color=id===anchor?tone:h119ChooseColor(id,tone,used);parts.push([id,color]);used.push(color)}
+          const score=core.reduce((n,x)=>n+(x===anchor?0:h119TypeScore(anchor,x,fit)),0)+core.reduce((n,x)=>n+(pool[h119Role(x)]?.indexOf(x)>=0?7:0),0);
+          add(parts,pool.label,pool.reason,score);
+        }
+      }
+    }
+  }
+  // Different core silhouettes first; at most three sound educational suggestions.
+  const sorted=out.sort((a,b)=>b.score-a.score);
+  const selected=[],cores=new Set();
+  for(const x of sorted){const core=x.parts.filter(([id])=>['top','bottom','shoe','suit'].includes(h119Role(id))).map(([id])=>id).join('-');if(!cores.has(core)){selected.push(x);cores.add(core)}if(selected.length===3)break;}
+  return selected;
+}
+const h119PreviewCache=new Map();
+function h119Preview(id,tone){
+  const t=h119Item(id),ref=h119Ref(id);if(!t)return '';
+  const type=hd33Type({t,key:t.key,owned:false}),key=hd90Key(tone);
+  const simulated=!!type&&!!key&&hd33Engine()?.palette(type).includes(key)&&ref!==tone;
+  return '<div class="h119-preview" data-h119-id="'+id+'" data-h119-tone="'+h119E(tone)+'" '+(simulated?'data-h119-sim="'+h119E(type)+'" data-h119-key="'+h119E(key)+'"':'')+'>'+hdPhoto(t)+'<span class="h119-preview-color">'+(ref===tone?'نفس لون الصورة':ref?'الصورة: '+h119E(ref):'صورة مرجعية')+'</span></div>';
+}
+async function h119PaintPreviews(root){
+  for(const el of root.querySelectorAll('[data-h119-sim]')){
+    if(!el.isConnected||!root.isConnected)continue;
+    // Only process a visible expanded board; other boards retain honest photos.
+    if(el.closest('details:not([open])'))continue;
+    const cacheKey=el.dataset.h119Id+':'+el.dataset.h119Key;
+    try{
+      let url=h119PreviewCache.get(cacheKey);
+      if(!url){
+        await new Promise(r=>requestAnimationFrame(r));
+        if(!el.isConnected||!root.isConnected)continue;
+        const cv=document.createElement('canvas');
+        if(!await hd33PaintCanvas(cv,el.dataset.h119Sim,el.dataset.h119Key))continue;
+        const mini=document.createElement('canvas');const scale=Math.min(1,400/Math.max(cv.width,cv.height));mini.width=Math.max(1,Math.round(cv.width*scale));mini.height=Math.max(1,Math.round(cv.height*scale));mini.getContext('2d').drawImage(cv,0,0,mini.width,mini.height);
+        url=mini.toDataURL('image/webp',.86);
+        h119PreviewCache.set(cacheKey,url);
+        if(h119PreviewCache.size>32)h119PreviewCache.delete(h119PreviewCache.keys().next().value);
+      }
+      if(el.isConnected&&root.isConnected){
+        const im=el.querySelector('img');if(im){im.src=url;im.alt=h119Item(el.dataset.h119Id)?.ar+' · محاكاة لون '+el.dataset.h119Tone}
+        el.querySelector('.h119-preview-color').textContent='محاكاة: '+el.dataset.h119Tone;
+      }
+    }catch{/* Reference photo and label are the safe, always available fallback. */}
+  }
+}
+function h119OutfitCard(look,index){
+  const full=look.full,parts=look.parts;
+  return '<details class="h119-outfit-card" '+(index===0?'open':'')+'><summary><span class="h119-num">0'+(index+1)+'</span><div><b>'+h119E(look.label)+'</b><small>'+h119E(parts.slice(0,3).map(([id,c])=>c).join(' × '))+'</small></div><span class="h119-tier">'+(index===0?'اختيار مقترح':'بديل')+'</span></summary><div class="h119-outfit-body">'+(full?'<div class="h119-exact-look"><img src="'+h119SchoolImage(full.school,full.index)+'" alt="'+h119E(full.look[0])+'" width="500" height="625" loading="'+(index===0?'eager':'lazy')+'" decoding="async"><div><b>'+h119E(full.look[0])+'</b><p>'+h119E(full.look[4])+'</p><small>مثال تعليمي كامل</small></div></div>':'')+'<div class="h119-outfit-board">'+parts.map(([id,c])=>'<button type="button" data-h119-item="'+id+'">'+h119Preview(id,c)+'<b>'+h119E(h119Item(id).ar)+'</b>'+h119Swatch(c)+'</button>').join('')+'</div><p class="h119-reason"><b>ليه مناسب؟</b> '+h119E(look.reason)+'</p></div></details>';
+}
+function h119Guide(seed=null,chosenTone=null){
+  const panel=hePanel();if(!panel)return;
+  hbClearUrls();
+  let id=h119Item(Number(seed))?Number(seed):3,category=Math.max(0,h107Cats.findIndex(([a,b])=>id>=a&&id<=b)),tone='',fit='straight',pickerOpen=!seed;
+  function initialTone(){
+    const pal=h119Tones(id),ref=h119Ref(id);
+    return pal.includes(chosenTone)?chosenTone:pal.includes(ref)?ref:pal[0]||'';
+  }
+  tone=initialTone();chosenTone=null;
+  panel.innerHTML='<section class="hd-card he-article h119-guide"><h2>ألبسها مع إيه؟</h2><div id="h119Anchor"></div><section class="h119-picker" '+(pickerOpen?'':'hidden')+'><input type="search" id="h119Query" placeholder="ابحث عن قطعة" aria-label="ابحث عن قطعة"><div class="h119-tabs">'+h107Cats.map((x,i)=>'<button type="button" data-h119-cat="'+i+'" aria-pressed="'+(i===category)+'">'+h119E(x[2])+'</button>').join('')+'</div><p class="h119-count" role="status"></p><div class="h119-pick-grid"></div></section><div id="h119Results"></div></section>';
+  const root=panel.querySelector('.h119-guide'),anchor=root.querySelector('#h119Anchor'),picker=root.querySelector('.h119-picker'),q=root.querySelector('#h119Query'),result=root.querySelector('#h119Results');
+  function paintPicker(){
+    const term=q.value,[a,b]=h107Cats[category],list=hdItems.filter(t=>term?hdLibQuery(t.ar+' '+t.en,term):Number(t.id)>=a&&Number(t.id)<=b);
+    root.querySelectorAll('[data-h119-cat]').forEach(x=>x.setAttribute('aria-pressed',String(!term&&Number(x.dataset.h119Cat)===category)));
+    picker.querySelector('[role=status]').textContent=list.length?list.length+' قطعة':'مفيش قطع مطابقة';
+    picker.querySelector('.h119-pick-grid').innerHTML=list.map(t=>'<button type="button" data-h119-select="'+t.id+'" aria-pressed="'+(Number(t.id)===id)+'">'+hdPhoto(t)+'<b>'+h119E(t.ar)+'</b></button>').join('');
+  }
+  function paintAnchor(){
+    const t=h119Item(id);anchor.innerHTML='<div class="h119-anchor-row">'+h119Preview(id,tone)+'<div><b>'+h119E(t.ar)+'</b><small dir="ltr">'+h119E(t.en)+'</small></div><button type="button" class="h119-change" data-h119-toggle aria-expanded="'+pickerOpen+'" aria-label="غيّر القطعة">↔ غيّر القطعة</button></div>';
+  }
+  function paintResult(){
+    const pal=h119Tones(id),groups=h107Cats.map(([a,b,name])=>({name,items:h119Ranked(id,h119RawPairs(id,fit).filter(x=>x>=a&&x<=b),tone,fit)})).filter(g=>g.items.length),looks=h119Outfits(id,tone,fit);
+    result.innerHTML='<section class="h119-tone-box"><h3>اختار لون القطعة</h3><div class="h119-tones">'+pal.map(c=>'<button type="button" data-h119-tone-pick="'+h119E(c)+'" aria-pressed="'+(c===tone)+'"><i style="background:'+hcPalette[c]+'"></i><small>'+h119E(c)+'</small></button>').join('')+'</div><p class="h119-note">اللون في الدائرة هو المقترح؛ صورة القطعة مرجعية أو محاكاة موضّحة.</p></section>'+
+      (h119Denim(id)?'<label class="h119-fit-label">قصة الجينز<select id="h119Fit">'+h119FitOptions.map(([k,l])=>'<option value="'+k+'" '+(fit===k?'selected':'')+'>'+l+'</option>').join('')+'</select></label>':'')+
+      (id>=301&&id<=325?'<button class="h119-sock-inline" data-h119-socks="'+id+'"><b>الشراب المناسب</b><span>'+h119E(h111Sock(id))+' ‹</span></button>':'')+
+      '<div class="h119-section-head"><h3>أطقم مقترحة</h3><small>'+looks.length+' اختيارات</small></div>'+
+      (looks.length?looks.map(h119OutfitCard).join(''):'<p class="h119-empty">لسه مفيش طقم كامل موثوق للقطعة دي. اختار من ترشيحات القطع تحت بدل ما نعرض تنسيق مش دقيق.</p>')+
+      '<div class="h119-section-head"><h3>قطع تمشي معاها</h3><small>مرتبة حسب النوع واللون</small></div>'+
+      groups.map(g=>{const cs=[...new Set(g.items.flatMap(x=>x.colors))].sort((a,b)=>h114Rank(tone,b)-h114Rank(tone,a));return '<details class="h119-piece-group"><summary><div><b>'+h119E(g.name)+'</b><small>'+g.items.length+' قطعة</small></div><span class="h119-summary-colors">'+cs.slice(0,4).map(c=>'<i title="'+h119E(c)+'" style="background:'+hcPalette[c]+'"></i>').join('')+(cs.length>4?'<small>+'+(cs.length-4)+'</small>':'')+'</span></summary><div class="h119-related-grid">'+g.items.map((r,i)=>{const t=h119Item(r.id);return '<button type="button" data-h119-item="'+r.id+'">'+hdPhoto(t)+'<b>'+h119E(t.ar)+'</b><small class="h119-tier" data-level="'+(i<2?'best':'other')+'">'+(i<2?'اختيار قوي':'ينفع')+'</small><div class="h119-card-tones">'+r.colors.slice(0,4).map(h119Swatch).join('')+(!r.colors.length?'<small>جرّب درجة محايدة</small>':'')+'</div></button>'}).join('')+'</div></details>'}).join('')+
+      '<p class="h119-avoid"><b>خلي بالك:</b> '+h119E(h119Item(id)?.avoid||'راجع الخامة والقصة والمناسبة؛ توافق الألوان لوحده مش كفاية.')+'</p>'+
+      (hcGuides.some(g=>g[0]===id)?'<button type="button" data-h107-looks="'+id+'">شوف الأنماط اللونية للقطعة ‹</button>':'');
+    h119PaintPreviews(root);
+  }
+  function refresh(){paintAnchor();paintResult();if(pickerOpen)paintPicker();}
+  function toggle(show){pickerOpen=show;picker.hidden=!show;anchor.querySelector('[data-h119-toggle]').setAttribute('aria-expanded',String(show));if(show)paintPicker();}
+  q.addEventListener('input',paintPicker);
+  root.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+    if('h119Toggle'in d){toggle(!pickerOpen);return}
+    if('h119Cat'in d){category=Number(d.h119Cat);q.value='';paintPicker();return}
+    if('h119Select'in d){id=Number(d.h119Select);category=Math.max(0,h107Cats.findIndex(([a,b])=>id>=a&&id<=b));tone=initialTone();chosenTone=null;fit='straight';pickerOpen=false;picker.hidden=true;refresh();anchor.querySelector('[data-h119-toggle]')?.focus({preventScroll:true});return}
+    if('h119TonePick'in d){tone=d.h119TonePick;paintAnchor();paintResult();return}
+  });
+  root.addEventListener('change',e=>{if(e.target.id==='h119Fit'){fit=e.target.value;paintResult()}});
+  root.addEventListener('toggle',e=>{if(e.target.classList.contains('h119-outfit-card')&&e.target.open){root.querySelectorAll('.h119-outfit-card[open]').forEach(x=>{if(x!==e.target)x.open=false});h119PaintPreviews(e.target)}if(e.target.classList.contains('h119-piece-group')&&e.target.open){root.querySelectorAll('.h119-piece-group[open]').forEach(x=>{if(x!==e.target)x.open=false})}},true);
+  refresh();window.scrollTo(0,0);
+}
+h107Guide=h119Guide;hbMenu=()=>h119Guide();hbOpen=id=>h119Guide(id);
+
+/* Ready-made schools and inspiration. Personal IndexedDB album is unchanged. */
+const h119PersonalAlbum=h109Open;
+function h119SchoolCard(s){
+  const desc=h110Schools[s.name];
+  return '<button class="h119-school-card" data-h119-school="'+s.slug+'"><div class="h119-school-pics">'+s.looks.map((l,i)=>'<img src="'+h119SchoolImage(s,i)+'" alt="'+h119E(l[0])+'" loading="lazy" decoding="async" width="500" height="625">').join('')+'</div><div><b lang="en" dir="ltr">'+h119E(s.name)+'</b><span>'+h119E(s.ar)+'</span><small>مثالين عمليين ‹</small></div></button>';
+}
+heSchools=function(){
+  const p=hePanel();if(!p)return;hbClearUrls();
+  p.innerHTML='<section class="h119-schools"><div class="h119-pagehead"><div><h2>مدارس الأناقة</h2><p>اتعلّم الستايل من إطلالات كاملة.</p></div><span class="h119-tag">14 مدرسة</span></div><div class="h119-school-grid">'+h119Schools.map(h119SchoolCard).join('')+'</div></section>';
+  window.scrollTo(0,0);
+};
+function h119SchoolLook(s,l,i){
+  return '<article class="h119-learning-look"><div class="h119-learning-image"><img src="'+h119SchoolImage(s,i)+'" alt="'+h119E(l[0]+' · '+s.name)+'" width="500" height="625" loading="lazy" decoding="async"><span>'+h119E(l[1])+'</span></div><div class="h119-learning-copy"><h3>'+h119E(l[0])+'</h3><div class="h119-look-swatches">'+[...new Set(l[2].map(x=>x[1]))].map(h119Swatch).join('')+'</div><div class="h119-look-pieces">'+l[2].map(([id,c])=>'<button type="button" data-h119-guide-item="'+id+'" data-h119-guide-tone="'+h119E(c)+'">'+h119E(h119Item(id)?.ar)+' <span>'+h119E(c)+'</span> ‹</button>').join('')+'</div><p><b>الخامات:</b> '+h119E(l[4])+'</p><p><b>ليه مناسب؟</b> '+h119E(l[3])+'</p></div></article>';
+}
+function h119SchoolOpen(slug){
+  const p=hePanel(),s=h119Schools.find(x=>x.slug===slug);if(!p||!s)return;hbClearUrls();
+  const d=h110Schools[s.name];
+  p.innerHTML='<section class="h119-school-detail"><div class="h119-pagehead"><div><h2 lang="en" dir="ltr">'+h119E(s.name)+'</h2><p>'+h119E(s.ar)+'</p></div><button type="button" data-h119-schools>‹ المدارس</button></div><p class="h119-intro">'+h119E(d[0])+'</p><div class="h119-look-swatches">'+d[2].split('|').map(h119Swatch).join('')+'</div><div class="h119-look-grid">'+s.looks.map((l,i)=>h119SchoolLook(s,l,i)).join('')+'</div><p class="h119-note">صور تعليمية أصلية مولّدة لهندام. أمثلة توضح الستايل، مش منتجات أو ماركات بعينها.</p><button class="h119-personal-link" data-h119-personal-album="'+h119E(s.name)+'">♡ صوري في المدرسة دي · ضيف إلهامك</button></section>';
+  window.scrollTo(0,0);
+}
+function h119Inspiration(){
+  const p=hePanel();if(!p)return;hbClearUrls();
+  p.innerHTML='<section class="h119-inspiration"><div class="h119-pagehead"><div><h2>إلهام الإطلالات</h2><p>28 إطلالة جاهزة، اتعلّم من تفاصيلها.</p></div><button data-h119-personal-album="">♡ صوري</button></div><div class="h119-inspiration-filters">'+['الكل','كاجوال','شبه رسمي','رسمي','صيفي','شتوي','مصيف','مساء'].map((x,i)=>'<button data-h119-inspire-filter="'+h119E(x)+'" aria-pressed="'+(!i)+'">'+h119E(x)+'</button>').join('')+'</div><div class="h119-inspiration-grid"></div><p class="h119-note">الأمثلة تعليمية؛ صورك الشخصية منفصلة ومحفوظة على جهازك.</p></section>';
+  const r=p.querySelector('.h119-inspiration'),grid=r.querySelector('.h119-inspiration-grid');
+  function paint(tag){r.querySelectorAll('[data-h119-inspire-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.h119InspireFilter===tag)));grid.innerHTML=h119LooksFlat.filter(x=>tag==='الكل'||x.school.tag===tag).map(x=>'<button class="h119-inspire-card" data-h119-school="'+x.school.slug+'"><img src="'+h119SchoolImage(x.school,x.index)+'" alt="'+h119E(x.look[0])+'" width="500" height="625" loading="lazy" decoding="async"><b>'+h119E(x.look[0])+'</b><small>'+h119E(x.school.name)+'</small></button>').join('')}
+  r.addEventListener('click',e=>{const b=e.target.closest('[data-h119-inspire-filter]');if(b)paint(b.dataset.h119InspireFilter)});
+  paint('الكل');window.scrollTo(0,0);
+}
+h109Open=function(school=''){if(!school)h119Inspiration();else{const s=h119Schools.find(x=>x.name===school);if(s)h119SchoolOpen(s.slug);else h119PersonalAlbum(school)}};
+
+/* Six clear sock-length illustrations, categories and per-shoe guidance. */
+const h119SockTypes=[
+ ['no-show','No-show','مخفي','مفيش حافة ظاهرة',91],
+ ['ankle','Ankle','عند الكاحل','يغطي الكاحل',78],
+ ['quarter','Quarter','فوق الكاحل','أعلى الكاحل بشوية',63],
+ ['crew','Crew','متوسط','يغطي جزء من الساق',44],
+ ['mid-calf','Mid-calf','كلاسيكي','لنص الساق تقريبًا',26],
+ ['over-calf','Over-the-calf','طويل','لحد تحت الركبة',7]
+];
+function h119SockDrawing(type){
+  const y=type[4],left=y>=75?43:40,right=y>=75?72:74;
+  return '<svg class="h119-sock-drawing" viewBox="0 0 100 132" aria-label="'+h119E(type[1]+' '+type[2])+'" role="img"><path d="M40 3 H76 L72 78 Q72 95 81 111 L81 124 Q65 132 26 127 Q12 123 16 113 Q20 105 34 103 L43 96 L39 76Z" fill="#e9dbc5" stroke="#92785b" stroke-width="1.2"/><path d="M'+left+' '+y+' L43 96 L33 104 Q17 105 15 115 Q14 126 29 127 L80 127 Q87 121 82 111 L72 92 L'+right+' '+y+' Z" fill="#243950" stroke="#122234" stroke-width="1.1"/><path d="M40 '+y+' H74" stroke="#c5a059" stroke-width="3"/><path d="M12 '+y+' H32" stroke="#b69b71" stroke-dasharray="3 3" stroke-width="1.3"/></svg>';
+}
+function h119SockInfo(id){
+  if(id<=306)return {types:['mid-calf','over-calf'],color:'قريب من لون البنطلون، خصوصًا مع البدلة. مثال: بنطلون كحلي + شراب كحلي.',avoid:'بلاش شراب قصير يكشف الجلد في الرسميات.'};
+  if(id<=311)return {types:['no-show','mid-calf'],color:'مخفي مع الشورت أو الكاجوال الصيفي؛ مع بنطلون مفصل اختار لون قريب منه.',avoid:'بلاش رياضي سميك مع لوفر ضيق أو بدلة.'};
+  if(id<=317)return {types:['crew','mid-calf','over-calf'],color:'درجة من لون البنطلون أو البوت؛ اختار السمك اللي يناسب مقاس البوت.',avoid:'الشراب لازم يغطي مكان احتكاك حافة البوت.'};
+  if(id===318)return {types:['no-show','ankle','crew'],color:'أبيض مع السنيكرز الأبيض في الكاجوال، أو درجة هادية من البنطلون.',avoid:'مع طقم أشيك اختار مخفي أو شراب سادة.'};
+  if(id===319)return {types:['ankle','quarter','crew'],color:'أبيض أو رمادي أو لون بيتكرر في الإطلالة الرياضية.',avoid:'بلاش نقشة قوية لو الحذاء لافت بالفعل.'};
+  if(id===320)return {types:['no-show','ankle','crew'],color:'مخفي أو أبيض بسيط، خصوصًا مع شورت.',avoid:'اختار طول مريح وما يظهرش بالصدفة.'};
+  if(id===321)return {types:['ankle','quarter','crew'],color:'شراب رياضي مناسب للمقاس وخامة تساعد على إدارة الرطوبة.',avoid:'مش ضروري تطابق الشراب مع لون الحذاء؛ الراحة أهم.'};
+  if(id<=323)return {types:['no-show'],color:'مخفي أو من غير شراب حسب الراحة والتهوية.',avoid:'بلاش شراب كلاسيكي طويل مع شورت المصيف.'};
+  return {types:[],color:'غالبًا من غير شراب. Crew رياضي ممكن لو ستايل Streetwear مقصود.',avoid:'مش اختيار تقليدي للرسمية.'};
+}
+const h119SockCatalogGroups=[['الكل',301,325],['رسمي',301,306],['لوفر',307,311],['بوت',312,317],['سنيكرز',318,321],['صيفي',322,325]];
+function h119SockDetail(id){const t=h119Item(id),s=h119SockInfo(id);return '<div class="h119-sock-detail"><div class="h119-sock-selected">'+hdPhoto(t)+'<div><h3>'+h119E(t.ar)+'</h3><p>'+h119E(h111Sock(id))+'</p></div></div><div class="h119-sock-type-row">'+(s.types.length?h119SockTypes.filter(x=>s.types.includes(x[0])).map(x=>'<div>'+h119SockDrawing(x)+'<b>'+h119E(x[2])+'</b><small>'+x[1]+'</small></div>').join(''):'<div class="h119-sock-without">بدون شراب غالبًا</div>')+'</div><p><b>اللون:</b> '+h119E(s.color)+'</p><p class="h119-avoid"><b>خلي بالك:</b> '+h119E(s.avoid)+'</p></div>'}
+function h119Socks(seed=301){
+  const p=hePanel();if(!p)return;const selected=h119Item(seed)&&seed>=301&&seed<=325?Number(seed):301;let group=Math.max(0,h119SockCatalogGroups.findIndex((x,i)=>i>0&&selected>=x[1]&&selected<=x[2])),id=selected;
+  p.innerHTML='<section class="h119-socks"><div class="h119-pagehead"><div><h2>دليل الشرابات</h2><p>الطول واللون المناسبين لكل حذاء.</p></div><button data-h119-finishing>‹ التفاصيل</button></div><div class="h119-socks-length">'+h119SockTypes.map(x=>'<div>'+h119SockDrawing(x)+'<b>'+h119E(x[2])+'</b><small>'+x[1]+'</small></div>').join('')+'</div><p class="h119-note">الرسم يوضّح الفرق التقريبي في طول الشراب، مش مقاسات ثابتة.</p><h3>اختار الحذاء</h3><div class="h119-inspiration-filters">'+h119SockCatalogGroups.map((x,i)=>'<button data-h119-sock-cat="'+i+'" aria-pressed="'+(i===group)+'">'+x[0]+'</button>').join('')+'</div><div class="h119-sock-shoes"></div><div class="h119-sock-result"></div><h3>تنسيق اللون</h3><div class="h119-sock-examples">'+[['كحلي','كحلي','بني'],['رمادي','فحمي','أسود'],['أزرق داكن','أبيض','أبيض'],['بيج','خمري','بني']].map(cs=>'<div>'+cs.map((c,i)=>'<span><i style="background:'+hcPalette[c]+'"></i><small>'+['البنطلون','الشراب','الحذاء'][i]+'</small></span>').join('')+'</div>').join('')+'</div><p class="h119-note">في الرسمي قرب الشراب من البنطلون. في الكاجوال ممكن تكرر لون الحذاء أو تضيف لمسة محسوبة.</p></section>';
+  const r=p.querySelector('.h119-socks');function paint(){const [,a,b]=h119SockCatalogGroups[group];r.querySelectorAll('[data-h119-sock-cat]').forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.dataset.h119SockCat===group)));r.querySelector('.h119-sock-shoes').innerHTML=hdItems.filter(t=>Number(t.id)>=a&&Number(t.id)<=b).map(t=>'<button data-h119-sock-select="'+t.id+'" aria-pressed="'+(Number(t.id)===id)+'">'+hdPhoto(t)+'<b>'+h119E(t.ar)+'</b></button>').join('');r.querySelector('.h119-sock-result').innerHTML=h119SockDetail(id)}
+  r.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('h119SockCat'in b.dataset){group=Number(b.dataset.h119SockCat);const [,a,z]=h119SockCatalogGroups[group];if(id<a||id>z)id=a;paint()}else if('h119SockSelect'in b.dataset){id=Number(b.dataset.h119SockSelect);paint()}});
+  paint();window.scrollTo(0,0);
+}
+h111Socks=h119Socks;
+heAccessories=function(){
+  const p=hePanel();if(!p)return;
+  p.innerHTML='<section class="hm-page h119-finishing"><h2>كمّل إطلالتك</h2><p class="hm-intro">التفاصيل اللي بتفرق في الطقم.</p><div class="h119-finishing-grid">'+heLessons.slice(5).map(l=>'<button data-he-article="'+l[0]+'" class="h119-finish-card">'+(l[4].length?heBoard(l[4]):'<div class="h119-scent-icon">'+scentIcon()+'</div>')+'<b>'+h119E(l[1])+'</b><small>الدليل ‹</small></button>').join('')+'<button class="h119-finish-card" data-h119-socks="301"><div class="h119-sock-3">'+[h119SockTypes[0],h119SockTypes[2],h119SockTypes[4]].map(h119SockDrawing).join('')+'</div><b>دليل الشرابات</b><small>اختار حسب الحذاء ‹</small></button></div></section>';
+  window.scrollTo(0,0);
+};
+// Preserve the interactive shoe/belt tool inside its single lesson, rather
+// than repeating it in the finishing menu.
+const h119ArticleBase=heArticle;
+heArticle=function(id){h119ArticleBase(id);if(id==='belt'){hePanel()?.querySelector('.he-article')?.insertAdjacentHTML('beforeend','<button class="h119-personal-link" data-tool="0">جرّب تنسيق الحذاء والحزام ‹</button>')}};
+const h119ItemBase=hdOpenItem;
+hdOpenItem=function(key){h119ItemBase(key);const t=hdGet(key),d=document.querySelector('#itemDialog');if(t&&d&&Number(t.id)>=301&&Number(t.id)<=325){const after=d.querySelector('.hd-item-overview');after?.insertAdjacentHTML('afterend','<section class="hd-item-section h119-item-sock"><h3>الشراب المناسب</h3><p>'+h119E(h111Sock(t.id))+'</p><button data-h119-socks="'+Number(t.id)+'">شوف الطول واللون ‹</button></section>')}};
+
+/* Color wheel links to the exact closest palette shade for real catalogue pieces. */
+function h119Nearest(hex){
+  if(!/^#[0-9a-f]{6}$/i.test(hex||''))return 'كحلي';
+  const rgb=s=>s.slice(1).match(/../g).map(x=>parseInt(x,16));
+  const v=rgb(hex);return Object.entries(hcPalette).filter(([k,h])=>/^#[0-9a-f]{6}$/i.test(h)&&!['شفاف','ذهبي','فضي','روز جولد'].includes(k)).map(([k,h])=>[k,rgb(h).reduce((n,x,i)=>n+(x-v[i])**2,0)]).sort((a,b)=>a[1]-b[1])[0][0];
+}
+function h119WheelExamples(palette,mode){
+  if(!palette.length)return '';
+  const tone=h119Nearest(palette[0].hex);
+  const ids=[3,7,1,21,206,24].filter(id=>h119Tones(id).includes(tone)).slice(0,3);
+  const exact=ids.length?ids:[3,7,21];
+  const match=palette.map(x=>h119Nearest(x.hex));
+  const samples=exact.map(id=>{
+    const pal=h119Tones(id),chosen=pal.includes(tone)?tone:h119ChooseColor(id,tone);
+    return '<button data-h119-guide-item="'+id+'" data-h119-guide-tone="'+h119E(chosen)+'">'+hePhoto(id)+'<b>'+h119E(h119Item(id).ar)+'</b>'+h119Swatch(chosen)+'</button>'
+  }).join('');
+  const examples=h119LooksFlat.map(x=>({x,score:x.parts.filter(([,c])=>match.includes(c)).length})).filter(x=>x.score>=2).sort((a,b)=>b.score-a.score).slice(0,2);
+  return '<section class="h119-wheel-practice"><h3>طبّق الألوان على لبسك</h3><p>أقرب درجات عملية في المكتبة: '+match.map(h119E).join(' · ')+' (تقريب بصري)</p><div class="h119-wheel-pieces">'+samples+'</div>'+(examples.length?'<div class="h119-wheel-looks">'+examples.map(({x})=>'<button data-h119-school="'+x.school.slug+'"><img src="'+h119SchoolImage(x.school,x.index)+'" alt="'+h119E(x.look[0])+'" loading="lazy" width="500" height="625"><span>'+h119E(x.look[0])+'</span></button>').join('')+'</div>':'')+'</section>';
+}
+hpOutfit=function(colors){
+  const arr=colors.length?colors:['#c6af8c'];
+  const c=i=>arr[i]||arr[arr.length-1];
+  // Clear garment silhouettes are digital examples, not catalogue photos.
+  return '<div class="h119-color-outfit" aria-label="توزيع الألوان المقترح على الملابس"><div><svg viewBox="0 0 80 85" aria-hidden="true"><path d="M28 8 L17 13 3 31 15 42 22 34 22 76 58 76 58 34 65 42 77 31 63 13 52 8 Q40 20 28 8Z" fill="'+c(0)+'" stroke="#907f6a"/><path d="M28 8 Q40 22 52 8" fill="none" stroke="#907f6a"/></svg><small>قطعة علوية</small></div><div><svg viewBox="0 0 80 85" aria-hidden="true"><path d="M18 6H62L66 77H45L40 27 35 77H14Z" fill="'+c(1)+'" stroke="#907f6a"/><path d="M18 12H62M40 8V25" stroke="#907f6a" fill="none"/></svg><small>بنطلون</small></div><div><svg viewBox="0 0 80 85" aria-hidden="true"><path d="M4 52Q13 48 28 39L44 29Q53 31 58 44L69 40Q75 43 77 64L75 72H6Q0 65 4 52Z" fill="'+c(2)+'" stroke="#907f6a"/><path d="M6 63H75" stroke="#907f6a" fill="none"/></svg><small>حذاء</small></div><div><svg viewBox="0 0 80 85" aria-hidden="true"><rect x="8" y="29" width="64" height="25" rx="9" fill="'+c(3)+'" stroke="#907f6a"/><rect x="8" y="31" width="22" height="21" rx="3" stroke="#c5a059" fill="none" stroke-width="3"/></svg><small>إكسسوار</small></div></div>';
+};
+
+/* Academy: 41 existing lessons, stable progress, new applied assessments. */
+const h119LevelNames=['مبتدئ','متوسط','متقدم'];
+const h119LevelSub=['القطع الأساسية والألوان','الخامات والقصات والتنسيق','مدارس الأناقة والرسمية'];
+let h119AcLevel=0,h119AcCurrent=null;
+const h119LessonKeys=()=>[0,1,2].flatMap(level=>hdPathOrder.flatMap(i=>hdGuides[i][2].map((_,j)=>[i,j]).filter(([a,b])=>h119Levels[a][b]===level)));
+const h119LessonDone=(i,j)=>!!hdProgress()[i+':'+j]?.completed;
+function h119Question(i,j){
+  const q=h119Questions[i+':'+j];if(!q)return null;
+  const choices=q[1].map(([text,visual],k)=>({text,visual,ok:k===0}));
+  const rotate=(i+j)%choices.length;
+  return {prompt:q[0],choices:choices.slice(rotate).concat(choices.slice(0,rotate)),explain:q[2]};
+}
+function h119QuizVisual(v){
+  if(Array.isArray(v))return '<div class="h119-quiz-board">'+v.map(id=>'<div>'+hePhoto(id)+'</div>').join('')+'</div>';
+  const parts=typeof v==='string'&&v.match(/^(.+)-(1|2)$/);
+  if(parts&&h119Schools.some(s=>s.slug===parts[1]))return '<img class="h119-quiz-look" src="assets/schools/'+h119E(v)+'.webp" alt="" width="500" height="625" loading="lazy">';
+  if(typeof v==='string'&&/^[a-z-]+\.webp$/.test(v))return '<img class="h119-quiz-look h119-quiz-note" src="./'+h119E(v)+'" alt="" loading="lazy">';
+  const symbol={scent:'زجاجة عطر',storage:'دولاب',sun:'ضوء الشمس',heat:'حرارة'};
+  const art={scent:'<path d="M27 12h16v12H27zM22 25h26l8 10v32H14V35z"/><path d="M23 43h24v14H23z"/>',storage:'<rect x="12" y="10" width="46" height="58" rx="3"/><path d="M35 10v58m-6-30v8m12-8v8"/>',sun:'<circle cx="35" cy="36" r="14"/><path d="M35 5v12m0 38v12M4 36h12m38 0h12M13 14l9 9m26 26 9 9m0-44-9 9M22 49l-9 9"/>',heat:'<path d="M29 12a6 6 0 0 1 12 0v34a13 13 0 1 1-12 0zM35 27v24"/><circle cx="35" cy="58" r="5" fill="currentColor"/>'};
+  return '<div class="h119-quiz-symbol"><svg viewBox="0 0 70 78" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-label="'+(symbol[v]||'اختيار')+'">'+(art[v]||art.scent)+'</svg></div>';
+}
+function h119ProgressMarkup(){
+  const keys=h119LessonKeys(),done=keys.filter(([i,j])=>h119LessonDone(i,j)).length,percent=Math.round(done*100/keys.length);
+  return '<div class="h119-progress-line"><b>رحلة التعلّم</b><span>'+done+' / '+keys.length+' درس</span></div><div class="h119-progress-track" role="progressbar" aria-label="تقدم الأكاديمية" aria-valuenow="'+percent+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+percent+'%"></i></div>';
+}
+function h119AcRows(keys){
+  return keys.map(([i,j])=>{const g=hdGuides[i],l=g[2][j],done=h119LessonDone(i,j);return '<button class="h119-lesson-row" data-h119-lesson="'+i+':'+j+'"><span class="h119-lesson-icon '+(done?'done':'')+'">'+(done?'✓':String(j+1).padStart(2,'0'))+'</span><div><b>'+h119E(l[0])+'</b><small>'+h119E(g[0])+'</small></div><span>'+(done?'اتراجع ‹':'ابدأ ‹')+'</span></button>'}).join('');
+}
+function h119LevelCards(){
+  const keys=h119LessonKeys();return h119LevelNames.map((n,l)=>{const all=keys.filter(([i,j])=>h119Levels[i][j]===l),done=all.filter(([i,j])=>h119LessonDone(i,j)).length;return '<button class="h119-level" data-h119-ac-level="'+l+'" aria-pressed="'+(h119AcLevel===l)+'"><small>'+String(l+1).padStart(2,'0')+'</small><b>'+n+'</b><span>'+done+' / '+all.length+'</span><small>'+h119LevelSub[l]+'</small></button>'}).join('');
+}
+function h119AcademyHub(){
+  const keys=h119LessonKeys().filter(([i,j])=>h119Levels[i][j]===h119AcLevel);
+  return '<div class="h119-academy-hub">'+hnBanner('academy','أكاديمية الأناقة')+'<div class="h119-pagehead"><div><h2>أكاديمية الأناقة</h2><p>اتعلّم، اختبر نفسك، وطبّق على لبسك.</p></div><span class="h119-tag">41 درس</span></div><section class="hd-card h119-ac-progress">'+h119ProgressMarkup()+'<div class="h119-ac-actions"><button class="hd-gold" data-h119-ac-next>كمّل التعلّم ‹</button><button data-h119-ac-review>راجع أخطائي</button></div></section><div class="h119-levels">'+h119LevelCards()+'</div><div class="h119-section-head"><h3>'+h119LevelNames[h119AcLevel]+'</h3><small>'+keys.length+' درس</small></div><div class="h119-ac-list">'+h119AcRows(keys)+'</div><details class="h119-editorial-lessons"><summary>الأدلة المصوّرة · 5</summary><div class="he-grid">'+heLessons.slice(0,5).map(l=>heCard('data-h119-ac-article="'+l[0]+'"',l[1],'دليل عملي',l[4])).join('')+'</div></details></div><div id="academyPanel" hidden></div>';
+}
+academy=h119AcademyHub;
+function h119ApplyBtn(i,j){
+  const targets=[
+    ['fragrance:families','fragrance:learn','fragrance:finder','fragrance:learn'],
+    ['article:texture','article:texture','article:texture','article:texture','article:texture','article:texture'],
+    ['colors','colors','colors','colors','colors'],
+    ['article:fit','article:fit','article:fit','article:fit','article:fit'],
+    ['school:classic','school:old-money','school:minimalist','school:streetwear','school:workwear-denim'],
+    ['school:casual','school:smart-casual','school:business-casual','school:formal','school:formal'],
+    ['library:item:6','library:item:15','library:item:8','library:item:310','library:item:601'],
+    ['guide:7','article:fit','guide:21'],
+    ['socks:301','article:watch','article:belt']
+  ];
+  return '<button class="hd-gold h119-apply" data-h119-apply="'+targets[i][j]+'">طبّق اللي اتعلمته ‹</button>';
+}
+function h119LessonMarkup(i,j){
+  const g=hdGuides[i],l=g[2][j],question=h119Question(i,j),done=h119LessonDone(i,j);
+  return '<section class="h119-lesson-detail"><div class="h119-pagehead"><div><h2>'+h119E(l[0])+'</h2><p>'+h119E(g[0])+' · '+h119LevelNames[h119Levels[i][j]]+'</p></div><button data-h119-ac-back>‹ الدروس</button></div><section class="hd-card h119-lesson-text"><span class="h119-tag">'+(done?'✓ درس مكتمل':'القاعدة')+'</span><p>'+h119E(l[1])+'</p></section><section class="hd-card h119-quiz"><h3>جرّب تطبّق</h3><p>'+h119E(question.prompt)+'</p><div class="h119-quiz-options">'+question.choices.map((x,k)=>'<button data-h119-answer="'+i+':'+j+':'+k+'" aria-pressed="false">'+h119QuizVisual(x.visual)+'<span>'+h119E(x.text)+'</span></button>').join('')+'</div><p class="h119-quiz-status" role="status" aria-live="polite"></p></section>'+h119ApplyBtn(i,j)+'<button class="h119-ac-next-in" data-h119-lesson-next="'+i+':'+j+'">الدرس اللي بعده ‹</button></section>';
+}
+function h119AcademyPanel(){
+  const panel=app.querySelector('#academyPanel'),hub=app.querySelector('.h119-academy-hub');if(!panel||!hub)return null;
+  hub.hidden=true;panel.hidden=false;return panel;
+}
+function h119OpenLesson(i,j){
+  if(!hdGuides[i]?.[2]?.[j]||!h119Question(i,j))return;
+  if(page!==3){page=3;render()}
+  const p=h119AcademyPanel();if(!p)return;
+  h119AcCurrent=i+':'+j;h119AcLevel=h119Levels[i][j];p.innerHTML=h119LessonMarkup(i,j);window.scrollTo(0,0);
+}
+function h119AcBack(){h119AcCurrent=null;if(page!==3)page=3;render();window.scrollTo(0,0)}
+function h119Review(){
+  const p=h119AcademyPanel();if(!p)return;
+  const prog=hdProgress(),wrong=h119LessonKeys().filter(([i,j])=>prog[i+':'+j]?.wrong>0&&!prog[i+':'+j]?.lastCorrect);
+  p.innerHTML='<section class="h119-review"><div class="h119-pagehead"><h2>راجع أخطائي</h2><button data-h119-ac-back>‹ الدروس</button></div>'+(wrong.length?h119AcRows(wrong):'<p class="h119-empty">مفيش أخطاء محتاجة مراجعة دلوقتي.</p>')+'</section>';window.scrollTo(0,0);
+}
+// Legacy shortcuts from lessons or other parts of Hendam lead to the same route.
+openGuide=function(i){
+  if(!hdGuides[i])return;if(page!==3){page=3;render()}
+  const p=h119AcademyPanel();if(!p)return;
+  p.innerHTML='<div class="h119-pagehead"><h2>'+h119E(hdGuides[i][0])+'</h2><button data-h119-ac-back>‹ الدروس</button></div>'+h119AcRows(hdGuides[i][2].map((_,j)=>[i,j]));window.scrollTo(0,0);
+};
+const h119ColorBase=hwOpen;
+hwOpen=function(){
+  h119ColorBase();const p=hePanel(),shell=p?.querySelector('.hp-shell');if(!shell||!shell.parentElement)return;
+  const siblings=[...shell.parentElement.children],start=siblings.indexOf(shell);
+  const following=siblings.slice(start+1).filter(el=>el.tagName!=='BUTTON');
+  if(following.length){const fold=document.createElement('details');fold.className='h119-advanced-colors';fold.innerHTML='<summary>القواعد والأمثلة المتقدمة</summary>';shell.after(fold);following.forEach(el=>fold.append(el))}
+};
+
+/* Global routes use the existing navigation and modal stack. No observer and
+ * no synthetic looping clicks. Original personal gallery and tools remain. */
+function h119GoToStudio(){
+  if(page!==2){document.querySelector('#itemDialog')?.close();page=2;topsOpen=false;render()}
+}
+function h119Go(target){
+  const [action,a,b]=target.split(':');
+  if(action==='guide'){h119GoToStudio();h119Guide(Number(a));return}
+  if(action==='school'){h119GoToStudio();h119SchoolOpen(a);return}
+  if(action==='socks'){h119GoToStudio();h119Socks(Number(a));return}
+  if(action==='article'){if(a==='texture'){page=6;render();heArticle(a)}else{h119GoToStudio();heArticle(a)}return}
+  if(action==='colors'){page=6;topsOpen=false;render();hwOpen();return}
+  if(action==='fragrance'){page=5;topsOpen=false;scentTab=a||'home';catalogOpen='';render();window.scrollTo(0,0);return}
+  if(action==='library'){page=1;topsOpen=false;render();if(a==='item'&&h119Item(b))hdOpenItem(h119Item(b).key);return}
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const d=b.dataset;
+  if(!Object.keys(d).some(k=>/^h119(?:Item|GuideItem|School|Schools|PersonalAlbum|Socks|Finishing|AcLevel|AcNext|AcReview|AcBack|AcArticle|Lesson|Answer|Apply)$/.test(k)||k==='h119LessonNext'))return;
+  e.stopImmediatePropagation();
+  if('h119Item'in d){const t=h119Item(d.h119Item);if(t)hdOpenItem(t.key);return}
+  if('h119GuideItem'in d){document.querySelector('#itemDialog')?.close();h119GoToStudio();h119Guide(Number(d.h119GuideItem),d.h119GuideTone);return}
+  if('h119School'in d){h119GoToStudio();h119SchoolOpen(d.h119School);return}
+  if('h119Schools'in d){h119GoToStudio();heSchools();return}
+  if('h119PersonalAlbum'in d){
+    h119GoToStudio();const school=d.h119PersonalAlbum;h119PersonalAlbum(school);const gallery=hePanel()?.querySelector('.h109-gallery');
+    if(gallery)gallery.insertAdjacentHTML('afterbegin',school?'<button data-h119-school="'+h119E(h119Schools.find(s=>s.name===school)?.slug||'')+'">‹ أمثلة المدرسة</button>':'<button data-h119-inspiration-back>‹ الإطلالات التعليمية</button>');
+    gallery?.querySelector('[data-h119-inspiration-back]')?.addEventListener('click',h119Inspiration);return;
+  }
+  if('h119Socks'in d){document.querySelector('#itemDialog')?.close();h119GoToStudio();h119Socks(Number(d.h119Socks));return}
+  if('h119Finishing'in d){h119GoToStudio();heAccessories();return}
+  if('h119AcLevel'in d){h119AcLevel=Number(d.h119AcLevel);h119AcBack();return}
+  if('h119AcNext'in d){const keys=h119LessonKeys();const next=keys.find(([i,j])=>!h119LessonDone(i,j))||keys[0];h119OpenLesson(...next);return}
+  if('h119AcReview'in d){h119Review();return}
+  if('h119AcBack'in d){h119AcBack();return}
+  if('h119AcArticle'in d){h119Go('article:'+d.h119AcArticle);return}
+  if('h119Lesson'in d){h119OpenLesson(...d.h119Lesson.split(':').map(Number));return}
+  if('h119LessonNext'in d){
+    const keys=h119LessonKeys(),i=keys.findIndex(x=>x.join(':')===d.h119LessonNext);if(i>=0&&i+1<keys.length)h119OpenLesson(...keys[i+1]);else h119AcBack();return
+  }
+  if('h119Answer'in d){
+    const [i,j,k]=d.h119Answer.split(':').map(Number),q=h119Question(i,j),option=q?.choices[k];if(!option)return;
+    const section=b.closest('.h119-quiz');if(!section)return;
+    if(hdAcadSave(i+':'+j,!!option.ok)){
+      section.querySelectorAll('[data-h119-answer]').forEach(x=>{x.classList.remove('h119-correct','h119-wrong');x.setAttribute('aria-pressed','false')});
+      b.classList.add(option.ok?'h119-correct':'h119-wrong');b.setAttribute('aria-pressed','true');
+      section.querySelector('[role=status]').textContent=(option.ok?'إجابة صح! ':'جرّب تاني. ')+q.explain;
+      const badge=app.querySelector('.h119-lesson-text .h119-tag');if(option.ok&&badge)badge.textContent='✓ درس مكتمل';
+    }
+    return
+  }
+  if('h119Apply'in d){h119Go(d.h119Apply);return}
+},true);
+
+/* The outfit menu uses actual educational cover images; no extra tabs. */
+const h119StudioBase=studio;
+studio=function(){
+  return h119StudioBase().replace(heBoard([601,301,401]),'<div class="h119-menu-look"><img src="assets/schools/old-money-1.webp" alt="" width="500" height="625" loading="lazy"><img src="assets/schools/formal-1.webp" alt="" width="500" height="625" loading="lazy"><img src="assets/schools/streetwear-1.webp" alt="" width="500" height="625" loading="lazy"></div>').replace(heBoard([3,211,318]),'<div class="h119-menu-look"><img src="assets/schools/casual-1.webp" alt="" width="500" height="625" loading="lazy"><img src="assets/schools/smart-casual-1.webp" alt="" width="500" height="625" loading="lazy"><img src="assets/schools/beach-resort-1.webp" alt="" width="500" height="625" loading="lazy"></div>');
+};
+
+/* A unified compact catalogue on all discovery routes; preserve exact
+ * concentration, existing source links, notes, alternatives and price evidence. */
+const h119FrTabs={
+ all2:'كل العطور',global:'العطور العالمية',local:'العطور العربية والمحلية',affordable:'العالمية الاقتصادية والمتوسطة',luxury2:'العطور الفاخرة'
+};
+const h119FrBlank=()=>({q:'',brand:'',family:'',subfamily:'',tier:'',season:'',strength:'',occasion:'',note:'',category:'',country:'',sort:'match',limit:24,opened:false,scroll:0});
+const h119FrStates={};
+const h119FrState=tab=>h119FrStates[tab]||(h119FrStates[tab]=h119FrBlank());
+function h119FrBaseList(tab){
+  if(tab==='all2')return scentAll();
+  if(tab==='luxury2')return scentAll().filter(x=>smartTier(x)==='فاخرة');
+  return catalogList(tab);
+}
+const h119Norm=s=>hdNorm(String(s||'')).replace(/[-_ـ/–—]+/g,' ').replace(/ى/g,'ي').replace(/\s+/g,' ').trim();
+function h119FrMatches(x,f){
+  const q=h119Norm(f.q),hay=h119Norm(x.slice(1,8).join(' ')),brand=h119Norm(f.brand);
+  return (!q||q.split(' ').every(w=>hay.includes(w)))&&(!brand||h119Norm(x[1]).includes(brand))&&
+    h119FamilyMatch(x[4],f.family)&&(!f.subfamily||x[4]===f.subfamily)&&(!f.tier||smartTier(x)===f.tier)&&(!f.season||x[6]===f.season)&&(!f.strength||x[3]===f.strength)&&
+    (!f.occasion||hdTerms(x[7]).includes(f.occasion))&&(!f.note||hpAllIds(x).includes(f.note))&&(!f.category||smartCats(x).includes(f.category))&&(!f.country||x[9]===f.country);
+}
+function h119FrResults(tab){
+  const f=h119FrState(tab),rows=h119FrBaseList(tab).filter(x=>h119FrMatches(x,f));
+  if(f.sort!=='match')rows.sort((a,b)=>{const p=smartUnitPrice(a),q=smartUnitPrice(b);return p===null?q===null?0:1:q===null?-1:f.sort==='high'?q-p:p-q});
+  return '<div class="h119-fr-result-head"><b>'+rows.length+' إصدار</b><small>عرض '+Math.min(rows.length,f.limit)+' من '+rows.length+'</small></div><div class="fc-grid h119-fr-grid">'+rows.slice(0,f.limit).map(x=>'<button class="fc-card" data-h119-fr-id="'+h119E(x[0])+'">'+catalogPhoto(x)+'<div class="fc-card-copy"><small>'+h119E(x[1])+'</small><b dir="auto">'+h119E(x[2])+'</b><span>'+h119E(x[3]+' · '+x[4])+'</span><span class="h119-fr-tier">'+h119E(smartTier(x)==='غير محددة'?'السعر أو الحجم غير موثق':smartTier(x))+'</span><small>'+h119E(scentPrice(x).replace(/ \(نطاق من سعر مرجعي.*\)$/,''))+'</small></div></button>').join('')+'</div>'+(rows.length?'':'<p class="h119-empty">مفيش عطور مطابقة. جرّب فلتر أوسع.</p>')+(rows.length>f.limit?'<button class="h119-more" data-h119-fr-more>عرض '+Math.min(24,rows.length-f.limit)+' عطر كمان ‹</button>':'');
+}
+function h119Options(label,values,key,value){
+  const arr=values.map(v=>Array.isArray(v)?v:[v,v]);
+  return '<label>'+h119E(label)+'<select data-h119-fr-filter="'+key+'" aria-label="'+h119E(label)+'"><option value="">الكل</option>'+arr.map(([v,l])=>'<option value="'+h119E(v)+'" '+(v===value?'selected':'')+'>'+h119E(l)+'</option>').join('')+'</select></label>';
+}
+function h119FrSubOptions(base,f){
+  if(!f.family)return '<label hidden></label>';
+  const sub=[...new Set(base.filter(x=>h119FamilyMatch(x[4],f.family)).map(x=>x[4]).filter(Boolean))].sort();
+  return h119Options('الطابع الفرعي (اختياري)',sub,'subfamily',f.subfamily);
+}
+function h119FrCatalog(tab){
+  const base=h119FrBaseList(tab),f=h119FrState(tab),uniq=i=>[...new Set(base.map(x=>x[i]).filter(Boolean))].sort();
+  const documented=base.filter(x=>smartUnitPrice(x)!==null).length,unknown=base.length-documented;
+  const details=catalogOpen&&scentAll().find(x=>x[0]===catalogOpen);
+  if(details){
+    return '<div class="h119-fr-detail"><button class="scent-back" data-scent="home">‹ عالم العطور</button><div class="h119-fr-detail-caption">'+h119E(h119FrTabs[tab])+'</div>'+catalogDetail(details).replace('data-fc-back','data-h119-fr-back').replace('← الموسوعة','‹ رجوع لنتائج البحث')+'</div>';
+  }
+  return '<section class="h119-fr-catalog"><button class="scent-back" data-scent="home">‹ عالم العطور</button><h2>'+h119E(h119FrTabs[tab])+'</h2><div class="h119-fr-stats"><span>'+base.length+' إصدار</span><span>'+documented+' سعر وحجم موثق</span><span>'+unknown+' بدون تصنيف سعري</span></div><details class="h119-price-info"><summary>إزاي بنحدد الفئة السعرية؟</summary><p>التصنيف بسعر مرجعي محسوب لكل 100 مل للمقارنة: اقتصادية أقل من 150، متوسطة من 150 لأقل من 350، راقية من 350 إلى 700، وفاخرة فوق 700 ريال. ده مش سعر زجاجة 100 مل الفعلي. لو السعر أو الحجم مش موثق مش بنخمّن التصنيف.</p></details><div class="h119-fr-search"><input type="search" id="h119FrSearch" placeholder="ابحث عن العطر أو الدار أو النوتة" value="'+h119E(f.q)+'" aria-label="ابحث في العطور"><button data-h119-fr-reset aria-label="مسح الفلاتر">إعادة ضبط</button></div><div class="h119-fr-primary">'+h119Options('العيلة العطرية',h119FrFamilies.map(x=>x.slice(0,2)).concat([['unknown','غير موثقة']]),'family',f.family)+h119Options('الفئة السعرية',smartTiers.map(t=>[t,t==='غير محددة'?'سعر أو حجم غير موثق':t]),'tier',f.tier)+'</div><div id="h119FrSub">'+h119FrSubOptions(base,f)+'</div><details class="h119-fr-morefilters" '+(f.opened?'open':'')+'><summary>فلاتر إضافية</summary><div class="h119-fr-fields"><label>الدار<input type="search" data-h119-fr-filter="brand" list="h119Brands" placeholder="اكتب اسم الدار" value="'+h119E(f.brand)+'"><datalist id="h119Brands">'+uniq(1).map(v=>'<option value="'+h119E(v)+'"></option>').join('')+'</datalist></label>'+h119Options('الجو',uniq(6),'season',f.season)+h119Options('التركيز',uniq(3),'strength',f.strength)+h119Options('المناسبة',[...new Set(base.flatMap(x=>hdTerms(x[7])))].sort(),'occasion',f.occasion)+h119Options('النوتة',scentNotes.map(n=>[hpId(n[0]),n[0]+' · '+n[1]]),'note',f.note)+h119Options('نوع الدار',smartCategories,'category',f.category)+(tab==='local'?h119Options('الدولة',uniq(9),'country',f.country):'')+h119Options('الترتيب',[['low','السعر الأقل / 100 مل'],['high','السعر الأعلى / 100 مل']],'sort',f.sort)+'</div></details><div id="h119FrResults">'+h119FrResults(tab)+'</div></section>';
+}
+const h119ScentPageBase=scentPage;
+scentPage=function(){return h119FrTabs[scentTab]?h119FrCatalog(scentTab):h119ScentPageBase()};
+const h119ScentBindBase=scentBind;
+scentBind=function(){
+  h119ScentBindBase();
+  if(page!==5||!h119FrTabs[scentTab])return;
+  const root=app.querySelector('.h119-fr-catalog'),q=root?.querySelector('#h119FrSearch');if(!root||!q)return;
+  const tab=scentTab,f=h119FrState(tab),paint=()=>{if(root.isConnected)root.querySelector('#h119FrResults').innerHTML=h119FrResults(tab)};
+  q.oninput=()=>{f.q=q.value;f.limit=24;paint()};
+  root.addEventListener('input',e=>{if(e.target.dataset.h119FrFilter==='brand'){f.brand=e.target.value;f.limit=24;paint()}});
+  root.addEventListener('change',e=>{
+    const k=e.target.dataset.h119FrFilter;if(!k||k==='brand')return;f[k]=e.target.value;f.limit=24;
+    if(k==='family'){f.subfamily='';root.querySelector('#h119FrSub').innerHTML=h119FrSubOptions(h119FrBaseList(tab),f)}
+    paint();
+  });
+  const fold=root.querySelector('.h119-fr-morefilters');fold?.addEventListener('toggle',()=>{f.opened=fold.open});
+};
+scentHome=function(){
+  const list=scentAll(),count=list.filter(x=>smartUnitPrice(x)!==null).length;
+  const groups=[['اتعلّم',['learn','culture','notes','families']],['اكتشف العطور',['all2','global','local','affordable','luxury2']],['قارن واختار',['compare','alternatives','explorer','finder']],['عالمي العطري',['collection','profile','journal2','analyze','yearwardrobe']]];
+  const names={all2:'كل العطور',luxury2:'الفاخرة · سعر موثق',journal2:'سجل تجاربي',affordable:'العالمية الاقتصادية والمتوسطة',global:'العالمية',local:'العربية والمحلية'};
+  return '<section class="hd-card h119-scent-hero"><div class="fragrance-home">'+scentIcon()+'<div><h2>عالم العطور</h2><p>'+list.length+' إصدار · '+count+' سعر وحجم موثق</p></div></div><div class="h119-progress-line"><small>أكاديمية العطور</small><span>'+scentDone.length+' / '+scentLessons.length+' درس</span></div><div class="h119-progress-track"><i style="width:'+Math.min(100,100*scentDone.length/scentLessons.length)+'%"></i></div></section>'+groups.map(([title,keys])=>'<section class="h119-scent-group"><h3>'+title+'</h3><div class="h119-scent-grid">'+keys.map(k=>{const original=hdScentExtra[k]||scentSections.find(x=>x[0]===k)?.slice(1,3)||[k,''];const count=hdCountScent(k);return '<button data-scent="'+k+'"><div><b>'+h119E(names[k]||original[0])+'</b><small>'+h119E(original[1]||'')+'</small></div><span>'+(count===''?'‹':h119E(count)+' ‹')+'</span></button>'}).join('')+'</div></section>').join('');
+};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||!h119FrTabs[scentTab]||page!==5)return;const d=b.dataset;
+  if(!Object.keys(d).some(k=>['h119FrId','h119FrBack','h119FrReset','h119FrMore'].includes(k)))return;
+  e.stopImmediatePropagation();const f=h119FrState(scentTab);
+  if('h119FrId'in d){f.scroll=window.scrollY;catalogOpen=d.h119FrId;render();window.scrollTo(0,0);return}
+  if('h119FrBack'in d){catalogOpen='';render();requestAnimationFrame(()=>window.scrollTo(0,f.scroll||0));return}
+  if('h119FrReset'in d){h119FrStates[scentTab]=h119FrBlank();catalogOpen='';render();window.scrollTo(0,0);return}
+  if('h119FrMore'in d){f.limit+=24;const p=app.querySelector('#h119FrResults');if(p)p.innerHTML=h119FrResults(scentTab)}
+},true);
+
+// One final render after all the educational enhancements have been registered.
+render();
