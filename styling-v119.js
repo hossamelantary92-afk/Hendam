@@ -863,5 +863,17 @@ hdGarmentCard=function(t){
  return h.innerHTML;
 };
 
+/* v139: six additional Signature trousers. */
+const hSig139Map=Object.freeze({"207":"signature-bottoms-207-corduroy.webp","208":"signature-bottoms-208-moleskin.webp","209":"signature-bottoms-209-five-pocket.webp","210":"signature-bottoms-210-drawstring.webp","211":"signature-bottoms-211-dark-wash.webp","212":"signature-bottoms-212-light-wash.webp"});
+const hSig139Garment=hdGarmentCard;
+hdGarmentCard=function(t){
+ const html=hSig139Garment(t),file=hSig139Map[Number(t.id)];
+ if(!file)return html;
+ const h=document.createElement('div');h.innerHTML=html;
+ const art=h.querySelector('.hd-garment-photo');
+ if(art){art.replaceChildren(hSigImage(file+'?v=139',t.ar));art.classList.add('hsig-cover','hsig-product-cover','hsig-clean-top')}
+ return h.innerHTML;
+};
+
 // One final render after all the educational enhancements have been registered.
 render();
