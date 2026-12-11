@@ -815,5 +815,17 @@ hdGarmentCard=function(t){
  return h.innerHTML;
 };
 
+/* v135: five individual outerwear images. */
+const hSig135Map=Object.freeze({"107":"signature-outerwear-107-peacoat.webp","110":"signature-outerwear-110-duffle.webp","117":"signature-outerwear-117-leather-biker.webp","121":"signature-outerwear-121-puffer.webp","122":"signature-outerwear-122-parka.webp"});
+const hSig135Garment=hdGarmentCard;
+hdGarmentCard=function(t){
+ const html=hSig135Garment(t),file=hSig135Map[Number(t.id)];
+ if(!file)return html;
+ const h=document.createElement('div');h.innerHTML=html;
+ const art=h.querySelector('.hd-garment-photo');
+ if(art){art.replaceChildren(hSigImage(file+'?v=135',t.ar));art.classList.add('hsig-cover','hsig-product-cover','hsig-clean-top')}
+ return h.innerHTML;
+};
+
 // One final render after all the educational enhancements have been registered.
 render();
