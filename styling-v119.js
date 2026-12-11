@@ -652,5 +652,24 @@ hSigFitStyle.textContent=`
 #app .hq-tile:has(.hsig-cover),#app .hd-category:has(.hsig-cover){align-self:stretch}
 `;document.head.append(hSigFitStyle);
 
+/* v124 Signature banners and compact editorial cards */
+for(const key of ['library','outfits','colors','academy'])hnCovers[key]='signature-banner-'+key+'.webp';
+hnBanner=function(key,title){return '<figure class="hn-banner hsig-wide" aria-label="'+heEsc(title)+'"><img class="hn-cover" src="./signature-banner-'+key+'.webp" alt="" width="1440" height="810" decoding="async"></figure>'};
+const hSig124Home=home;
+home=function(){const h=document.createElement('div');h.innerHTML=hSig124Home();const existing=h.querySelector('.hn-banner');if(existing)existing.outerHTML=hnBanner('home','هندام');else h.insertAdjacentHTML('afterbegin',hnBanner('home','هندام'));return h.innerHTML};
+const hSig124Academy=academy;
+academy=function(){const h=document.createElement('div');h.innerHTML=hSig124Academy();const existing=h.querySelector('.hn-banner');if(existing)existing.outerHTML=hnBanner('academy','أكاديمية الأناقة');else h.insertAdjacentHTML('afterbegin',hnBanner('academy','أكاديمية الأناقة'));return h.innerHTML};
+const hSig124Style=document.createElement('style');
+hSig124Style.textContent=`
+#app .hn-banner.hsig-wide{aspect-ratio:16/9!important;width:100%!important;height:auto!important;margin:0 0 10px!important;overflow:hidden;border-radius:12px!important}
+#app .hn-banner.hsig-wide>img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important}
+#app .hd-cat-visual.hsig-cover,#app .hq-art.hsig-cover,#app .h119-school-pics.hsig-cover,#app .hsig-product-cover,#itemDialog .hsig-product-cover{aspect-ratio:3/4!important}
+#app .hsig-cover>.hsig-image,#itemDialog .hsig-cover>.hsig-image{object-fit:contain!important;background:#111b29!important}
+#app .hd-category:has(.hsig-cover),#app .hq-tile:has(.hsig-cover),#app .h119-school-card:has(.hsig-cover){border-color:rgba(197,160,89,.28)!important;border-radius:12px!important}
+#app .hd-cat-count.ho-count{font-size:10px!important;padding:2px 5px!important;top:5px!important;left:5px!important}
+#app .hd-cat-caption,#app .hq-copy{padding:7px 9px!important;min-height:48px!important}
+#app .hd-category-copy b,#app .hq-copy b{font-size:14px!important;font-weight:600!important}
+`;document.head.append(hSig124Style);
+
 // One final render after all the educational enhancements have been registered.
 render();
