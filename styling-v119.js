@@ -803,5 +803,17 @@ hdGarmentCard=function(t){
  return h.innerHTML;
 };
 
+/* v134: complete tops and begin outerwear. */
+const hSig134Map=Object.freeze({"23":"signature-tops-23-sweatshirt.webp","24":"signature-tops-24-hoodie.webp","25":"signature-tops-25-zip-hoodie.webp","106":"signature-outerwear-106-overcoat.webp","108":"signature-outerwear-108-trench.webp","111":"signature-outerwear-111-bomber.webp","113":"signature-outerwear-113-denim-trucker.webp","118":"signature-outerwear-118-cafe-racer.webp","119":"signature-outerwear-119-suede.webp","124":"signature-outerwear-124-field.webp"});
+const hSig134Garment=hdGarmentCard;
+hdGarmentCard=function(t){
+ const html=hSig134Garment(t),file=hSig134Map[Number(t.id)];
+ if(!file)return html;
+ const h=document.createElement('div');h.innerHTML=html;
+ const art=h.querySelector('.hd-garment-photo');
+ if(art){art.replaceChildren(hSigImage(file+'?v=134',t.ar));art.classList.add('hsig-cover','hsig-product-cover','hsig-clean-top')}
+ return h.innerHTML;
+};
+
 // One final render after all the educational enhancements have been registered.
 render();
