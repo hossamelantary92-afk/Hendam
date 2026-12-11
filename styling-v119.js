@@ -752,5 +752,16 @@ hSig129Style.textContent=`
 #app .hq-grid>.hq-tile{border-radius:11px!important;overflow:hidden!important}
 `;document.head.append(hSig129Style);
 
+/* v130: clean library category artwork, native 3:4 aspect ratio. */
+const hSig130Image=hSigImage;
+hSigImage=function(src,alt=''){return hSig130Image(/^category-(accessories|bottoms|footwear|fragrance|outerwear|suits|tops|watches)\.webp$/.test(src)?src+'?v=130':src,alt)};
+const hSig130Style=document.createElement('style');
+hSig130Style.textContent=`
+#app .hd-category .hd-cat-visual.hsig-cover{aspect-ratio:3/4!important;width:100%!important;height:auto!important;max-height:none!important;border-radius:0!important;padding:0!important}
+#app .hd-category .hd-cat-visual.hsig-cover>.hsig-image{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;transform:none!important;border-radius:0!important;padding:0!important}
+#app .hd-category:has(.hsig-cover){border-radius:11px!important;overflow:hidden!important;border:1px solid rgba(197,160,89,.28)!important}
+#app .hd-category .hd-cat-count{z-index:2!important}
+`;document.head.append(hSig130Style);
+
 // One final render after all the educational enhancements have been registered.
 render();
