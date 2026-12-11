@@ -701,5 +701,22 @@ hSig126Style.textContent=`
 #app .hq-art.hsig-finishing-art>img{position:absolute!important;inset:0!important}
 `;document.head.append(hSig126Style);
 
+/* v127: improve existing artwork presentation without replacing image files. */
+const hSig127Style=document.createElement('style');
+hSig127Style.textContent=`
+#app .hd-cat-visual.hsig-cover,#app .hq-art.hsig-cover{aspect-ratio:3/4!important;border-radius:10px 10px 0 0!important}
+#app .hd-cat-visual.hsig-cover>.hsig-image,#app .hq-art.hsig-cover>.hsig-image{object-fit:cover!important;object-position:center 43%!important}
+#app .hd-cat-visual.hsig-cover>.hsig-image[src$="category-tops.webp"],#app .hd-cat-visual.hsig-cover>.hsig-image[src$="category-outerwear.webp"],#app .hd-cat-visual.hsig-cover>.hsig-image[src$="category-bottoms.webp"],#app .hsig-product-cover>.hsig-image[src$="tops-tshirt.webp"],#app .hsig-product-cover>.hsig-image[src$="tops-polo.webp"],#app .hsig-product-cover>.hsig-image[src$="tops-shirt.webp"]{object-fit:cover!important;object-position:center 30%!important}
+#app .hq-grid>.hq-tile[data-he="accessories"]{grid-column:1/-1!important}
+#app .hq-grid>.hq-tile[data-h109-inspiration]{grid-column:1/-1!important}
+#app .hq-grid>.hq-tile[data-he="accessories"] .hsig-finishing-art{aspect-ratio:3/2!important;width:100%!important;height:auto!important;max-height:none!important}
+#app .hq-grid>.hq-tile[data-he="accessories"] .hsig-finishing-art>img{object-fit:contain!important}
+#app .hq-grid>.hq-tile[data-h109-inspiration]{display:grid!important;grid-template-columns:38% minmax(0,1fr)!important;grid-template-rows:auto!important;align-items:center!important}
+#app .hq-grid>.hq-tile[data-h109-inspiration] .hq-art{aspect-ratio:4/3!important;border-radius:0!important}
+#app .hq-grid>.hq-tile[data-h109-inspiration] .hq-art>img{object-position:center 25%!important}
+#app .hd-category,#app .hq-tile{border-color:rgba(197,160,89,.25)!important;overflow:hidden}
+#app .hd-cat-caption,#app .hq-copy{min-height:46px!important;padding:7px 9px!important}
+`;document.head.append(hSig127Style);
+
 // One final render after all the educational enhancements have been registered.
 render();
