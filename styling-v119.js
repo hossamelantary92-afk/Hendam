@@ -875,5 +875,17 @@ hdGarmentCard=function(t){
  return h.innerHTML;
 };
 
+/* v140: complete Signature trousers. */
+const hSig140Map=Object.freeze({"213":"signature-bottoms-213-black-jeans.webp","214":"signature-bottoms-214-cargo.webp","215":"signature-bottoms-215-joggers.webp","216":"signature-bottoms-216-linen.webp","217":"signature-bottoms-217-seersucker.webp","218":"signature-bottoms-218-chino-shorts.webp","219":"signature-bottoms-219-linen-shorts.webp","220":"signature-bottoms-220-swim-shorts.webp"});
+const hSig140Garment=hdGarmentCard;
+hdGarmentCard=function(t){
+ const html=hSig140Garment(t),file=hSig140Map[Number(t.id)];
+ if(!file)return html;
+ const h=document.createElement('div');h.innerHTML=html;
+ const art=h.querySelector('.hd-garment-photo');
+ if(art){art.replaceChildren(hSigImage(file+'?v=140',t.ar));art.classList.add('hsig-cover','hsig-product-cover','hsig-clean-top')}
+ return h.innerHTML;
+};
+
 // One final render after all the educational enhancements have been registered.
 render();
