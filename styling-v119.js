@@ -620,5 +620,26 @@ const hSigStyle=document.createElement('style');hSigStyle.textContent=`
 #app .hd-category:has(.hsig-cover),#app .h119-school-card:has(.hsig-cover),#app .hq-tile:has(.hsig-cover){border-radius:12px!important;box-shadow:0 4px 14px #0002;overflow:hidden}
 `;document.head.append(hSigStyle);
 
+/* Signature product-card previews. Exact catalogue IDs; original detail and outfit photos retained. */
+const hSigGarmentMap=Object.freeze({"1":"tops-tshirt","3":"tops-polo","6":"tops-shirt","20":"tops-knitwear","23":"tops-sweatshirt","24":"tops-hoodie","101":"outerwear-blazer","106":"outerwear-overcoat","108":"outerwear-trench-coat","111":"outerwear-bomber","113":"outerwear-denim-jacket","117":"outerwear-leather-jacket","201":"bottoms-dress-trousers","206":"bottoms-chinos","211":"bottoms-jeans","214":"bottoms-cargo","215":"bottoms-joggers","220":"bottoms-swim-shorts","301":"footwear-oxford","302":"footwear-derby","305":"footwear-double-monk","309":"footwear-horsebit-loafer","312":"footwear-chelsea","318":"footwear-sneakers","401":"watch-dress","402":"watch-chronograph","403":"watch-diver","405":"watch-pilot","407":"watch-minimalist","409":"watch-sport","501":"accessory-belts","507":"accessory-ties","510":"accessory-pocket-squares","514":"accessory-sunglasses","518":"accessory-wallets","520":"accessory-bags","601":"suit-single-breasted","602":"suit-double-breasted","603":"suit-three-piece","604":"suit-linen","605":"suit-business","606":"suit-tuxedo"});
+const hSigGarmentBase=hdGarmentCard;
+hdGarmentCard=function(t){
+ const h=document.createElement('div');h.innerHTML=hSigGarmentBase(t);
+ const card=h.firstElementChild,art=card?.querySelector('.hd-garment-photo');
+ if(!card||!art)return h.innerHTML;
+ card.classList.add('hsig-garment');
+ const file=hSigGarmentMap[Number(t.id)];
+ if(file){art.replaceChildren(hSigImage(file+'.webp',t.ar));art.classList.add('hsig-cover','hsig-product-cover')}
+ return h.innerHTML;
+};
+const hSigProductStyle=document.createElement('style');
+hSigProductStyle.textContent=`
+#app .hsig-garment,#itemDialog .hsig-garment{border-radius:12px!important;overflow:hidden;border:1px solid rgba(197,160,89,.38)!important;padding:0!important;min-width:0;box-shadow:0 3px 12px #0002}
+#app .hsig-garment .hd-garment-photo,#itemDialog .hsig-garment .hd-garment-photo{width:100%;aspect-ratio:1;min-height:0!important;height:auto!important;overflow:hidden}
+#app .hsig-product-cover>img,#itemDialog .hsig-product-cover>img{display:block;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;transform:none!important;max-height:none!important;margin:0!important;border-radius:0!important;background:#162334}
+#app .hsig-garment .hd-garment-caption,#itemDialog .hsig-garment .hd-garment-caption{padding:8px!important;min-width:0;overflow-wrap:anywhere;gap:3px}
+#app .hsig-garment:focus-visible,#itemDialog .hsig-garment:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+`;document.head.append(hSigProductStyle);
+
 // One final render after all the educational enhancements have been registered.
 render();
