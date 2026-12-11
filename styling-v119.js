@@ -763,5 +763,21 @@ hSig130Style.textContent=`
 #app .hd-category .hd-cat-count{z-index:2!important}
 `;document.head.append(hSig130Style);
 
+/* v131: first six individual tops, exact catalogue ID mapping. */
+const hSig131Tops=Object.freeze({"1":"luxury_white_t_shirt_studio_display.png","2":"premium_navy_t_shirt_with_gold_halo.png","3":"فخامة_القميص_البحري_الداكن.png","4":"luxury_beige_henley_on_marble_podium.png","5":"navy_and_cream_rugby_shirt_display.png","6":"luxury_blue_shirt_display.png"});
+const hSig131Garment=hdGarmentCard;
+hdGarmentCard=function(t){
+ const html=hSig131Garment(t),file=hSig131Tops[Number(t.id)];
+ if(!file)return html;
+ const h=document.createElement('div');h.innerHTML=html;
+ const art=h.querySelector('.hd-garment-photo');
+ if(art){art.replaceChildren(hSigImage(encodeURIComponent(file)+'?v=131',t.ar));art.classList.add('hsig-cover','hsig-product-cover','hsig-clean-top')}
+ return h.innerHTML;
+};
+const hSig131Style=document.createElement('style');hSig131Style.textContent=`
+#app .hsig-garment .hsig-clean-top,#itemDialog .hsig-garment .hsig-clean-top{position:relative!important;aspect-ratio:3/4!important;width:100%!important;height:auto!important;overflow:hidden!important;border-radius:0!important}
+#app .hsig-garment .hsig-clean-top>.hsig-image,#itemDialog .hsig-garment .hsig-clean-top>.hsig-image{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;padding:0!important;transform:none!important}
+`;document.head.append(hSig131Style);
+
 // One final render after all the educational enhancements have been registered.
 render();
