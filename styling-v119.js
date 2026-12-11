@@ -827,5 +827,17 @@ hdGarmentCard=function(t){
  return h.innerHTML;
 };
 
+/* v136: six classic outerwear images. */
+const hSig136Map=Object.freeze({"101":"signature-outerwear-101-blazer.webp","102":"signature-outerwear-102-sport-coat.webp","103":"signature-outerwear-103-boucle.webp","104":"signature-outerwear-104-double-breasted-blazer.webp","105":"signature-outerwear-105-tweed.webp","109":"signature-outerwear-109-chesterfield.webp"});
+const hSig136Garment=hdGarmentCard;
+hdGarmentCard=function(t){
+ const html=hSig136Garment(t),file=hSig136Map[Number(t.id)];
+ if(!file)return html;
+ const h=document.createElement('div');h.innerHTML=html;
+ const art=h.querySelector('.hd-garment-photo');
+ if(art){art.replaceChildren(hSigImage(file+'?v=136',t.ar));art.classList.add('hsig-cover','hsig-product-cover','hsig-clean-top')}
+ return h.innerHTML;
+};
+
 // One final render after all the educational enhancements have been registered.
 render();
