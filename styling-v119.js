@@ -671,5 +671,21 @@ hSig124Style.textContent=`
 #app .hd-category-copy b,#app .hq-copy b{font-size:14px!important;font-weight:600!important}
 `;document.head.append(hSig124Style);
 
+/* v125: consistent library cards and reliable editorial lesson image. */
+const hSig125Home=home;
+home=function(){const h=document.createElement('div');h.innerHTML=hSig125Home();const art=h.querySelector('.hk-example-art');if(art){art.replaceChildren(hSigImage('signature-banner-colors.webp','خامات وألوان محايدة دافئة'));art.classList.add('hsig-lesson-art')}return h.innerHTML};
+const hSig125Style=document.createElement('style');
+hSig125Style.textContent=`
+#app .hd-library-grid .hsig-garment,.hd-item-related .hsig-garment{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;gap:0!important}
+#app .hd-library-grid .hsig-garment .hd-garment-photo,.hd-item-related .hsig-garment .hd-garment-photo{position:relative!important;aspect-ratio:3/4!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;flex:none!important;overflow:hidden!important;border-radius:0!important}
+#app .hd-library-grid .hsig-garment .hd-garment-photo:not(.hsig-cover),.hd-item-related .hsig-garment .hd-garment-photo:not(.hsig-cover){background:#f8f2e6!important}
+#app .hd-library-grid .hsig-garment .hd-garment-photo:not(.hsig-cover) img,.hd-item-related .hsig-garment .hd-garment-photo:not(.hsig-cover) img{width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important;transform:none!important;aspect-ratio:auto!important}
+#app .hd-library-grid .hsig-garment .hd-garment-caption,.hd-item-related .hsig-garment .hd-garment-caption{flex:1;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;gap:4px!important;min-height:88px!important;box-sizing:border-box!important}
+#app .hsig-lesson-art{position:relative;min-height:130px;overflow:hidden;background:#162334!important}
+#app .hsig-lesson-art>img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover!important;aspect-ratio:auto!important}
+#app .hk-intro h2,#app .hk-cover-copy b,#app .hk-example-copy b{color:var(--gold)!important}
+#app .hk-home{gap:9px!important}
+`;document.head.append(hSig125Style);
+
 // One final render after all the educational enhancements have been registered.
 render();
