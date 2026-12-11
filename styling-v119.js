@@ -687,5 +687,19 @@ hSig125Style.textContent=`
 #app .hk-home{gap:9px!important}
 `;document.head.append(hSig125Style);
 
+/* v126: dedicated Signature educational imagery */
+const hSig126Colors=hdEducationColors;
+hdEducationColors=function(){const h=document.createElement('div');h.innerHTML=hSig126Colors();for(const [sel,file] of [['[data-hw-guide]','signature-color-basics.webp'],['[data-h116-shades]','signature-color-shades.webp'],['[data-h116-texture]','signature-fabric-mixing.webp']]){const art=h.querySelector(sel+' .h116-art');if(art){art.replaceChildren(hSigImage(file));art.classList.add('hsig-education-art')}}return h.innerHTML};
+const hSig126Studio=studio;
+studio=function(){const h=document.createElement('div');h.innerHTML=hSig126Studio();const art=h.querySelector('[data-he="accessories"] .hq-art');if(art){art.replaceChildren(hSigImage('signature-finishing-touches.webp'));art.classList.remove('hsig-cover');art.classList.add('hsig-finishing-art')}return h.innerHTML};
+const hSig126Style=document.createElement('style');
+hSig126Style.textContent=`
+#app .h116-art.hsig-education-art,#app .hq-art.hsig-finishing-art{position:relative!important;overflow:hidden!important;padding:0!important;background:#111b29!important;min-width:0!important}
+#app .h116-art.hsig-education-art>img,#app .hq-art.hsig-finishing-art>img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;max-height:none!important;transform:none!important;margin:0!important}
+#app .h116-art.hsig-education-art{aspect-ratio:3/2!important;height:auto!important;align-self:center!important}
+#app .hq-art.hsig-finishing-art{aspect-ratio:3/4!important;height:auto!important;max-height:none!important;display:grid!important;place-items:center}
+#app .hq-art.hsig-finishing-art>img{position:absolute!important;inset:0!important}
+`;document.head.append(hSig126Style);
+
 // One final render after all the educational enhancements have been registered.
 render();
