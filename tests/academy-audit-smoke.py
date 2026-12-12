@@ -49,7 +49,7 @@ with sync_playwright() as pw:
        const errors=[];
        if(!r.body||!r.example||!r.tip||!r.note||!r.items.length||!r.refs.length)errors.push(key+' incomplete');
        for (const item of r.items) if(!h119Item(item))errors.push(key+' unknown item '+item);
-       for (const [id,scope] of r.refs) if(!HENDAM_ACADEMY_AUDIT.sources[id]?.url.startsWith('https://')||!scope)errors.push(key+' bad source '+id);
+       for (const [id,scope] of r.refs) if(!HENDAM_ACADEMY_AUDIT.sources[id]?.url.startsWith('https://')||HENDAM_ACADEMY_AUDIT.sources[id]?.http!==200||!HENDAM_ACADEMY_AUDIT.sources[id]?.read||!scope)errors.push(key+' bad source '+id);
        return errors;
     })''')
     assert not integrity,integrity
@@ -57,6 +57,7 @@ with sync_playwright() as pw:
     sentinel={'7:0':{'completed':True,'date':'2026-12-01T00:00:00Z','wrong':2},'2:7':{'completed':True,'lastCorrect':True}}
     page.evaluate('(p)=>localStorage.setItem("hendam-academy-v2",JSON.stringify(p))',sentinel)
     page.evaluate('() => localStorage.setItem("hendam-wardrobe-v1",JSON.stringify({owned:[hdItems[0].key],favorites:[hdItems[1].key],wishlist:[]}))')
+    page.evaluate('() => localStorage.setItem("hendam-looks-v1", JSON.stringify([looks[0].id]))')
     page.reload(wait_until='domcontentloaded')
     assert page.evaluate('() => hdProgress()')==sentinel
     stored=page.evaluate('() => Object.fromEntries(Object.keys(localStorage).map(k=>[k,localStorage.getItem(k)]))')
@@ -130,6 +131,12 @@ with sync_playwright() as pw:
         page.locator(f'nav [data-page="{dest}"]').click()
         assert page.locator('#app').inner_text().strip()
         assert page.evaluate('()=>document.documentElement.scrollWidth<=innerWidth+2'),dest
+    if '0:4' in current:
+        page.evaluate('()=>h119OpenLesson(0,4)')
+        page.locator('.h-audit-lesson > summary').click()
+        page.locator('.h-audit-fragrance').click()
+        assert page.evaluate('()=>page===5&&scentTab==="finder"'), 'Fragrance finder shortcut failed'
+        page.locator('nav [data-page="3"]').click()
     # Verify persistence through reload; unrelated localStorage unchanged.
     page.reload(wait_until='domcontentloaded')
     assert page.evaluate('(key)=>hdProgress()[key]?.completed',key)

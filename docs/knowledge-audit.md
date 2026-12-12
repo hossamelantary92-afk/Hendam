@@ -28,3 +28,10 @@
 - 20 additional lessons (60 since v158), 80/120 Academy, 315/355 editorial coverage (88.7%); 60 additional source-supported lessons since v159.
 - Corrected body vs garment measurements; distinguished fit labels and vents, Casual/Smart Casual/Business Casual; clarified denim washes, cargo, joggers vs sweatpants, shorts vs swim trunks, rain protection, care-label compatibility, drying, ironing and leather/suede care.
 - 23 additional distinct direct sources opened and relevant passages read, all successfully returned HTTP 200. Inaccessible FashionBeans, Whirlpool/LG/AEG links were replaced rather than treated as validated. Separate clothing care instructions and manufacturer guidance from HENDAM's styling advice.
+
+## v162 — Batch 5: finishing details, care and fragrance
+
+- 20 additional lessons (80 since v158), 100/120 Academy, 335/355 editorial coverage (94.4%). 80 new source-supported lessons in the central registry.
+- Corrected leather vs suede care, shoe formality, watch/strap selection, weather and water-resistance caveats, sock length/colour, tie proportions, cufflinks and tie bars, belts vs braces, sunglasses UV protection, bags, and fragrance family/concentration/testing/usage distinctions.
+- 19 additional directly checked article/PDF links were read for their specified claims (including Hodinkee, Seiko, He Spoke Style, Put This On, FDA and The Perfume Society). Excluded a blocked perfume-storage article and two nominally successful HTTP responses that did not deliver the referenced PDF content.
+- Preserved the fragrance lessons' original learning shortcuts; the extended outfit/fragrance lesson now opens the existing fragrance finder.

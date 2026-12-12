@@ -72,6 +72,12 @@
       }
       details.append(chips);
     }
+    if (record.action === 'fragrance:finder') {
+      const shortcut=element('button','h-audit-fragrance','طبّق في دليل العطور ‹');
+      shortcut.type='button';
+      shortcut.dataset.h119Apply=record.action;
+      details.append(shortcut);
+    }
     if (record.refs.length) {
       const refs=element('details','h146-refs');
       refs.append(element('summary','','المراجع والمصادر'));
