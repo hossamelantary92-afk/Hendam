@@ -927,12 +927,18 @@ for(const [level,title,body,example,warning] of h142Lessons){
  const i=level===0?7:level===1?1:2,j=hdGuides[i][2].length;
  hdGuides[i][2].push([title,body]);h119Levels[i].push(level);h142Details[i+':'+j]=[example,warning];
 }
+const h169FabricVisuals=Object.freeze({"Cotton":"signature-academy-fabric-01-cotton.webp","Linen":"signature-academy-fabric-02-linen.webp","Wool":"signature-academy-fabric-03-wool.webp","Cashmere":"signature-academy-fabric-04-cashmere.webp","Silk":"signature-academy-fabric-05-silk.webp","Polyester":"signature-academy-fabric-06-polyester.webp","Nylon":"signature-academy-fabric-07-nylon.webp","Viscose":"signature-academy-fabric-08-viscose.webp","Lyocell":"signature-academy-fabric-09-lyocell.webp","Elastane":"signature-academy-fabric-10-elastane.webp"});
+function h169FabricFigure(x,type){
+ const file=type==='fabric'&&h169FabricVisuals[x[1]];
+ if(!file)return '';
+ return '<figure class="h169-fabric-figure" style="margin:12px auto;max-width:260px;text-align:center"><img src="'+h119E('./'+file+'?v=169')+'" alt="'+h119E('مثال توضيحي لملمس '+x[0])+'" width="750" height="1000" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;border-radius:10px"><figcaption class="hd-muted" style="font-size:12px;margin-top:6px">'+(x[1]==='Elastane'?'مثال لنسيج مرن مخلوط بالإيلاستين، مش ليف منفرد.':'مثال تعليمي للملمس والنسيج؛ نوع الليف مش بيتحدد من الشكل وحده.')+'</figcaption></figure>';
+}
 const h142OldTexture=h117Show;
 h117Show=function(kind){
  h142OldTexture(kind);if(kind!=='texture')return;
  const p=hePanel(),a=p?.querySelector('.h117');if(!a)return;
  a.querySelector('h2').textContent='الخامات والنقشات';
- const entries=(list,type)=>list.map(x=>'<details class="h142-entry"><summary><b>'+h119E(x[0])+'</b><small dir="ltr">'+h119E(x[1])+'</small></summary><p>'+h119E(x[2])+'</p>'+(type==='fabric'?'<p><b>استخدامها:</b> '+h119E(x[3])+'</p><p><b>تتنسيق مع:</b> '+h119E(x[4])+'</p><p><b>العناية:</b> '+h119E(x[5])+'</p>':'<p><b>جرّب:</b> '+h119E(x[3])+'</p>')+'</details>').join('');
+ const entries=(list,type)=>list.map(x=>'<details class="h142-entry"><summary><b>'+h119E(x[0])+'</b><small dir="ltr">'+h119E(x[1])+'</small></summary>'+h169FabricFigure(x,type)+'<p>'+h119E(x[2])+'</p>'+(type==='fabric'?'<p><b>استخدامها:</b> '+h119E(x[3])+'</p><p><b>تتنسيق مع:</b> '+h119E(x[4])+'</p><p><b>العناية:</b> '+h119E(x[5])+'</p>':'<p><b>جرّب:</b> '+h119E(x[3])+'</p>')+'</details>').join('');
  a.insertAdjacentHTML('beforeend','<section><h3>دليل الخامات · '+h142Fabrics.length+'</h3><p>فرّق بين الألياف وطريقة النسج والتشطيب؛ الوزن والبطانة بيغيروا الاستخدام.</p><input class="h142-search" type="search" placeholder="ابحث عن خامة أو نقشة" aria-label="ابحث عن خامة أو نقشة">'+entries(h142Fabrics,'fabric')+'<h3>دليل النقشات · '+h142Patterns.length+'</h3><p>ابدأ بنقشة واحدة، أو اجمع نقشَتين مختلفتين في الحجم مع لون مشترك وقطعة سادة.</p>'+entries(h142Patterns,'pattern')+'</section>');
  a.querySelector('.h142-search').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();a.querySelectorAll('.h142-entry').forEach(el=>el.hidden=!el.textContent.toLowerCase().includes(q))});
 };
