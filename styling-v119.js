@@ -1104,5 +1104,23 @@ for(const [title,note,refs] of h158Notes){const matches=hdGuides.flatMap((g,i)=>
 const h158Markup=h119LessonMarkup;
 h119LessonMarkup=function(i,j){const html=h158Markup(i,j),r=h158Map[i+':'+j];if(!r)return html;const extra='<details class="hd-item-section h150-audit"><summary>مراجعة معرفية · توضيح إضافي</summary><p>'+h119E(r[0])+'</p>'+(r[1].length?'<details class="h146-refs"><summary>المراجع والمصادر</summary>'+r[1].map(k=>'<a href="'+h119E(h158Refs[k][1])+'" target="_blank" rel="noopener noreferrer">'+h119E(h158Refs[k][0])+'</a>').join('')+'<small>مرجع أولي؛ التطبيقات من هندام.</small></details>':'<p class="hd-muted">مراجعة تحريرية؛ المرجع المباشر قيد التدقيق.</p>')+'</details>';return html.replace('<button class="hd-gold" data-h142-complete=',extra+'<button class="hd-gold" data-h142-complete=')};
 
+
+const h174ColorVisuals=Object.freeze(["signature-academy-color-01-all-neutrals.webp","signature-academy-color-02-monochromatic.webp","signature-academy-color-03-neutral-one-color.webp","signature-academy-color-04-analogous.webp","signature-academy-color-05-complementary.webp","signature-academy-color-06-neutral-two-colors.webp","signature-academy-color-07-split-complementary.webp","signature-academy-color-08-triadic.webp","signature-academy-color-09-tetradic.webp","signature-academy-color-10-square.webp","signature-academy-color-11-free-coordination.webp"]);
+function h174ColorFigure(i){
+ const file=h174ColorVisuals[i],example=h143Examples[i];if(!file||!example)return '';
+ return '<figure class="h174-color-figure" style="margin:12px auto;max-width:280px;text-align:center"><img src="'+h119E('./'+file+'?v=174')+'" alt="'+h119E('مثال بصري لتنسيق '+example[0])+'" width="750" height="1000" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;border-radius:10px"><figcaption class="hd-muted" style="font-size:12px;margin-top:6px">مثال بصري: '+h119E(example[2])+' · الدرجات تقريبية.</figcaption></figure>';
+}
+const h174GuideBase=hwOpen;
+hwOpen=function(){
+ h174GuideBase();const p=hePanel();if(!p)return;
+ for(let i=0;i<6;i++){
+  const section=p.querySelector('#hw-pattern-'+i);if(!section||section.querySelector('.h174-color-figure'))continue;
+  const example=[...section.querySelectorAll('p')].find(x=>x.querySelector('b')?.textContent.includes('مثال عملي'));
+  if(example)example.insertAdjacentHTML('afterend',h174ColorFigure(i));
+ }
+ const fold=[...p.querySelectorAll('details')].find(x=>x.querySelector(':scope > summary')?.textContent==='11 طريقة تنسيق · مراجعة مرجعية أولية');
+ if(fold){const sections=[...fold.querySelectorAll(':scope > section')];for(let i=6;i<h174ColorVisuals.length;i++){const section=sections[i];if(!section||section.querySelector('.h174-color-figure'))continue;const example=[...section.querySelectorAll(':scope > p')].find(x=>x.querySelector('b')?.textContent.includes('جرّب'));if(example)example.insertAdjacentHTML('afterend',h174ColorFigure(i))}}
+};
+
 // One final render after all the educational enhancements have been registered.
 render();
