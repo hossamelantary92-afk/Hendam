@@ -458,6 +458,192 @@ const HENDAM_ACADEMY_AUDIT = {
       "title": "first whiffs",
       "read": "2026-12-12",
       "http": 200
+    },
+    "classic": {
+      "url": "https://www.gentlemansgazette.com/what-classic-style-is-isnt/",
+      "title": "What Is Classic Style For Men…and What Isn't? | Gentleman's Gazette",
+      "read": "2026-12-12",
+      "http": 200
+    },
+    "classictrends": {
+      "url": "https://www.gentlemansgazette.com/fashion-trends-classic-style-align/",
+      "title": "When Fashion Trends & Classic Style Align | Gentleman's Gazette",
+      "read": "2026-12-12",
+      "http": 200
+    },
+    "oldmoney": {
+      "url": "https://www.gq.com/story/old-money-style-aesthetic-explainer-1",
+      "title": "What Is ‘Old Money Style’—and Why Is Gen Z So Obsessed With It? | GQ",
+      "read": "2026-12-12",
+      "http": 200
+    },
+    "preppy": {
+      "url": "https://www.gq.com/story/preppy-style-guide",
+      "title": "The GQ Guide to Preppy Style 2025: 26 Ivy-Approved Menswear Essentials | GQ",
+      "read": "2026-12-12",
+      "http": 200
+    },
+    "minimalism": {
+      "url": "https://www.gq.com/story/mens-capsule-wardrobe",
+      "title": "The Ultimate Men's Capsule Wardrobe 2026: 15 Foolproof Pieces | GQ",
+      "read": "2026-12-12",
+      "http": 200
+    },
+    "streetwear": {
+      "url": "https://www.pbs.org/video/the-surprising-origins-of-streetwear-llrzyu/",
+      "title": "Outside the Lyrics | The Surprising Origins of Streetwear | Season 1 | Episode 1 | PBS",
+      "read": "2026-12-12",
+      "http": 200
+    },
+    "hiphop": {
+      "url": "https://www.fitnyc.edu/museum/documents/hip-hop-style-mfit-brochure-acc.pdf#page=2",
+      "title": "MFIT Fresh, Fly, Fabulous: 50 Years of Hip Hop Style Brochure",
+      "read": "2026-12-12",
+      "http": 200
+    },
+    "workwear": {
+      "url": "https://www.putthison.com/buy-workwear-building-on-menswears-easiest-look/",
+      "title": "Buy Workwear: Building on Menswear’s Easiest Look – Put This On",
+      "read": "2026-12-12",
+      "http": 200
+    },
+    "streetvolume": {
+      "url": "https://www.gq.com/story/how-to-style-wide-leg-pants",
+      "title": "How to Style Wide-Leg Pants for Men in 2025: Practical Advice | GQ",
+      "read": "2026-12-12",
+      "http": 200
+    },
+    "cocktail": {
+      "url": "https://www.gentlemansgazette.com/cocktail-attire-for-men/",
+      "title": "Cocktail Attire For Men - Dress Code Guide For Weddings & Events",
+      "read": "2026-12-12",
+      "http": 200
+    },
+    "jackets": {
+      "url": "https://www.gentlemansgazette.com/suit-jackets-sport-coats-and-blazers-whats-the-difference/",
+      "title": "Suit Jackets, Sport Coats, And Blazers: What's The Difference?",
+      "read": "2026-12-12",
+      "http": 200
+    },
+    "doublebreast": {
+      "url": "https://www.gentlemansgazette.com/how-to-button-your-suits/",
+      "title": "How To Button Your Suits, Jackets, Vests, Overcoats, & Tuxedo",
+      "read": "2026-12-12",
+      "http": 200
+    },
+    "dressingDB": {
+      "url": "https://www.gentlemansgazette.com/dressing-down-the-double-breasted-suit-jacket/",
+      "title": "Dressing Down The Double-Breasted Suit/Jacket",
+      "read": "2026-12-12",
+      "http": 200
+    },
+    "threepiece": {
+      "url": "https://www.gentlemansgazette.com/three-piece-suit-style-decline/",
+      "title": "Why Did Men Stop Wearing Three-Piece Suits? | Gentleman's Gazette",
+      "read": "2026-12-12",
+      "http": 200
+    },
+    "waistcoat": {
+      "url": "https://www.gentlemansgazette.com/tuxedo-black-tie-guide/basics-101/tux-style-features-basics/",
+      "title": "Tuxedo Style Basics",
+      "read": "2026-12-12",
+      "http": 200
+    },
+    "summerSuit": {
+      "url": "https://www.gentlemansgazette.com/summer-suits-cool-hot/",
+      "title": "Men’s Summer Outfits & Hot Weather Classic Style Suit Ideas",
+      "read": "2026-12-12",
+      "http": 200
+    },
+    "businessformal": {
+      "url": "https://www.gentlemansgazette.com/dress-code-business-attire/",
+      "title": "Business Attire Dress Code Explained",
+      "read": "2026-12-12",
+      "http": 200
+    },
+    "firstSuit": {
+      "url": "https://www.gentlemansgazette.com/how-wear-blue-gray/",
+      "title": "How To Wear Blue & Gray - Color Combinations For Blues & Greys In Menswear",
+      "read": "2026-12-12",
+      "http": 200
+    },
+    "whiteTie": {
+      "url": "https://www.gentlemansgazette.com/white-tie-do-dont-dress-code-met-ball/",
+      "title": "White Tie DOs & DON'Ts - Guide To Tailcoats & Full Dress",
+      "read": "2026-12-12",
+      "http": 200
+    },
+    "morning": {
+      "url": "https://www.gentlemansgazette.com/morning-dress-dress-code/",
+      "title": "Morning Dress: Dress Code",
+      "read": "2026-12-12",
+      "http": 200
+    },
+    "blacktieOptional": {
+      "url": "https://www.gentlemansgazette.com/tuxedo-black-tie-guide/etiquette/black-tie-optional-dress-code/",
+      "title": "Black Tie Optional Dress Code Explained",
+      "read": "2026-12-12",
+      "http": 200
+    },
+    "classicTux": {
+      "url": "https://www.gentlemansgazette.com/tuxedo-black-tie-guide/classic/tuxedo-dinner-suit/",
+      "title": "Classic Tuxedo",
+      "read": "2026-12-12",
+      "http": 200
+    },
+    "sleeves": {
+      "title": "Sleeve Length Guide For Suits, Jackets And Shirts",
+      "url": "https://www.gentlemansgazette.com/sleeve-length-suits-shirts-jackets/?custom_ref=mQV11P",
+      "read": "2026-12-12",
+      "http": 200
+    },
+    "checks": {
+      "title": "Checks, Grids, Windowpanes & Squares In Menswear",
+      "url": "https://www.gentlemansgazette.com/grids-plaids-windowpanes/",
+      "read": "2026-12-12",
+      "http": 200
+    },
+    "lacing": {
+      "title": "25 Style Terms Every Gentleman Should Know - Gentleman's Gazette",
+      "url": "https://www.gentlemansgazette.com/style-terms-every-gentleman/",
+      "read": "2026-12-12",
+      "http": 200
+    },
+    "lapels": {
+      "title": "The Anatomy Of A Suit Jacket: A Comprehensive Vocabulary",
+      "url": "https://www.gentlemansgazette.com/the-anatomy-suit-jacket/",
+      "read": "2026-12-12",
+      "http": 200
+    },
+    "loafer": {
+      "title": "The Ultimate Loafer Shoes Guide For Men",
+      "url": "https://www.gentlemansgazette.com/loafer-guide-penny-gucci-tassels-weejuns/",
+      "read": "2026-12-12",
+      "http": 200
+    },
+    "derby": {
+      "title": "The Derby Shoe & Blucher Guide",
+      "url": "https://www.gentlemansgazette.com/derby-shoe-blucher-guide/",
+      "read": "2026-12-12",
+      "http": 200
+    },
+    "watchCategories": {
+      "title": "The Guide To Watch Categories",
+      "url": "https://www.hodinkee.com/articles/breaking-down-the-most-popular-watch-categories",
+      "read": "2026-12-12",
+      "http": 200
+    },
+    "fragrancePyramid": {
+      "title": "Top, Heart and Base Notes in Perfume Explained – Fragrance Republic",
+      "url": "https://fragrancerepublic.co.uk/blogs/guides/top-heart-base-notes-perfume",
+      "read": "2026-12-12",
+      "http": 200
+    },
+    "fragranceIngredients": {
+      "title": "Ingredients - The Perfume Society",
+      "url": "https://perfumesociety.org/discover-perfume/an-introduction/ingredients/?amp=&letter=o",
+      "read": "2026-12-12",
+      "http": 200
     }
   },
   "lessons": {
@@ -1257,6 +1443,10 @@ const HENDAM_ACADEMY_AUDIT = {
         [
           "blacktie",
           "خصائص التوكسيدو المسائي"
+        ],
+        [
+          "checks",
+          "أنواع الكاروه والتباين والمقياس"
         ]
       ]
     },
@@ -2040,6 +2230,10 @@ const HENDAM_ACADEMY_AUDIT = {
         [
           "blacktie",
           "خصائص الرسمي المسائي"
+        ],
+        [
+          "derby",
+          "الرباط المفتوح والمغلق وتركيبهما"
         ]
       ]
     },
@@ -2067,6 +2261,10 @@ const HENDAM_ACADEMY_AUDIT = {
         [
           "watchstraps",
           "السوار بحسب النشاط والراحة"
+        ],
+        [
+          "watchCategories",
+          "تمييز أنواع الساعات ووظيفة الكرونوغراف"
         ]
       ]
     },
@@ -2364,6 +2562,14 @@ const HENDAM_ACADEMY_AUDIT = {
         [
           "family",
           "تعريف العائلات بحسب الخصائص الشمية الغالبة واختلاف الذوق"
+        ],
+        [
+          "fragrancePyramid",
+          "الفرق بين الهرم العطري وقائمة المكونات وتغير الرائحة مع الوقت"
+        ],
+        [
+          "fragranceIngredients",
+          "المواد العطرية الطبيعية والمصنّعة"
         ]
       ]
     },
@@ -2430,6 +2636,10 @@ const HENDAM_ACADEMY_AUDIT = {
         [
           "fragrancetest",
           "ترتيب تجربة العطر ومتابعة الانطباع الأولي"
+        ],
+        [
+          "fragrancePyramid",
+          "تطور النوتات من البداية للانطباع اللاحق"
         ]
       ]
     },
@@ -2457,6 +2667,531 @@ const HENDAM_ACADEMY_AUDIT = {
         ]
       ],
       "action": "fragrance:finder"
+    },
+    "4:0": {
+      "title": "Classic",
+      "batch": 163,
+      "body": "Classic Style أسلوب مستوحى من التفصيل التقليدي وملابس الرجال في القرن العشرين، مع تعديلها للحياة المعاصرة. بيهتم بتناسب المقاس واتساق الرسم والخامة والمناسبة بدل تقليد كل تفاصيل موضة قديمة.",
+      "example": "بليزر كحلي مع بنطلون صوف رمادي وقميص Oxford أبيض وديربي بني: كل قطعة مستقلة تشتغل مع باقي الخزانة.",
+      "tip": "مش كل لبس كلاسيكي بدلة وكرافتة؛ ممكن قميص كتان وتشينو ولوفر يحققوا نفس الفكرة في سياق مرن. تقليد فترة تاريخية مش شرط.",
+      "note": "في مصر والخليج اختار القماش والبطانة حسب الجو. القصات الهادية والمحايدات خيارات مرنة، لكن الألوان والنقشات ممكن تدخل بشكل محسوب.",
+      "items": [
+        101,
+        201,
+        7,
+        302,
+        8,
+        206,
+        307
+      ],
+      "refs": [
+        [
+          "classic",
+          "جذور الكلاسيكي وتكييفه مع الحاضر"
+        ],
+        [
+          "classictrends",
+          "إمكان التقاء الكلاسيكي بالاتجاهات الحديثة"
+        ]
+      ]
+    },
+    "4:1": {
+      "title": "Old Money",
+      "batch": 163,
+      "body": "Old Money Aesthetic تسمية معاصرة لطابع بصري مستوحى من بعض الملابس التقليدية والـPreppy: تريكو ناعم، قمصان Oxford، تشينو، بليزر ولوفر. هو أسلوب مظهر، مش دليل على الثروة أو الانتماء الطبقي.",
+      "example": "بولو تريكو كريمي وتشينو بيج ولوفر بني، أو قميص لبني وبليزر كحلي خفيف. التركيز على القصة والملمس والتناسق.",
+      "tip": "المظهر لا يتطلب سعرًا مرتفعًا أو ألوانًا بعينها. مش كل شعار صغير ضد الأسلوب، ولا كل قطعة بيج بتدخل فيه تلقائيًا.",
+      "note": "في حر الخليج اختار تريكو خفيف أو كتان بدل كشمير سميك، وجرّب قطعًا بالفعل تناسب حياتك بدل تقليد صور مواقع التواصل.",
+      "items": [
+        21,
+        206,
+        307,
+        7,
+        101,
+        8
+      ],
+      "refs": [
+        [
+          "oldmoney",
+          "ظهور تسمية Old Money Aesthetic وأمثلتها المعاصرة"
+        ],
+        [
+          "preppy",
+          "قطع وقصات Preppy المرتبطة بالطابع"
+        ]
+      ]
+    },
+    "4:2": {
+      "title": "Minimalism",
+      "batch": 163,
+      "body": "Minimalism بيقلل العناصر البصرية المتنافسة: ألوان محددة وقصات وخطوط بسيطة وتفاصيل هادية. مش معناه خزانة صغيرة بالضرورة؛ عدد القطع مفهوم منفصل عن شكل التنسيق.",
+      "example": "تيشيرت سادة كريمي وبنطلون تشينو فحمي وسنيكرز جلد أبيض، أو قميص كتان أبيض وبنطلون رملي ولوفر.",
+      "tip": "Minimalism مش لازم يكون أسود وأبيض فقط أو Slim؛ فرق الملمس والقصة والدرجة ممكن يضيف شخصية بدون تفاصيل كثيرة.",
+      "note": "في الحر يعتمد على خامات مناسبة والطبقات الضرورية؛ وفي الجو البارد طبقتين بسيطتين ممكن يفضلوا Minimalist. الخزانة المرنة تساعد لكن مش شرط.",
+      "items": [
+        1,
+        206,
+        318,
+        8,
+        216,
+        307
+      ],
+      "refs": [
+        [
+          "minimalism",
+          "المرونة وتبسيط قاعدة الخزانة، لا تعريف ملزم للستايل"
+        ],
+        [
+          "tonal",
+          "التباين في الملمس داخل التنسيق البسيط"
+        ]
+      ]
+    },
+    "4:3": {
+      "title": "Streetwear",
+      "batch": 163,
+      "body": "Streetwear مظلة واسعة لتيارات في ملابس الشارع، تأثرت بثقافات مثل الهيب هوب والتزلج والفن والملابس الرياضية. القصات والأحذية والشعارات تختلف عبر الزمن والمجموعات.",
+      "example": "هودي واسع نسبيًا وكارغو زيتي وسنيكرز Retro؛ أو تيشيرت مطبوع وقصة جينز مستقيمة وحذاء كاجوال.",
+      "tip": "مش كل لبس واسع Streetwear، والشعار أو السعر مش شرط. بعض التنسيقات تمزج التفصيل مع ملابس الشارع بشكل مقصود، بشرط طبيعة المناسبة.",
+      "note": "في نهار حر استخدم تيشيرتًا خفيفًا أو Overshirt بدل هودي ثقيل. خلي التوازن بين الحذاء وحجم البنطلون حسب الشكل اللي تقصده.",
+      "items": [
+        24,
+        214,
+        319,
+        1,
+        211,
+        115
+      ],
+      "refs": [
+        [
+          "hiphop",
+          "أثر الهيب هوب في انتشار Streetwear وAthleisure"
+        ],
+        [
+          "streetwear",
+          "جذور وتداخل الثقافات في ملابس الشارع"
+        ]
+      ]
+    },
+    "4:4": {
+      "title": "Workwear",
+      "batch": 163,
+      "body": "Workwear في الأناقة أسلوب متأثر بملابس العمل والاستخدام العملي: تويل ودنيم وجيوب وظيفية وقصات تتحمل الحركة. مش هو نفسه زي الوقاية المهني المعتمد.",
+      "example": "Chore Jacket مع قميص Chambray أو تيشيرت، جينز غامق وبوت Service. في الحر ممكن تحتفظ بالفكرة بقميص خفيف وتشينو Twill.",
+      "tip": "الملابس العملية مش لازم ثقيلة أو كلها بجيوب كثيرة. لا تفترض إن أي بوت أو جاكيت مستوحى من العمل يصلح لمهمة تتطلب معدات حماية.",
+      "note": "اختار خامة متينة لكن مناسبة للحر والرطوبة، وخلي قطعة أو اثنتين تمثل الطابع بدل تحويل الطقم كله لزي عمل.",
+      "items": [
+        114,
+        10,
+        1,
+        211,
+        316,
+        206
+      ],
+      "refs": [
+        [
+          "workwear",
+          "تكوين مجموعة Workwear وأمثلة القطع العملية"
+        ],
+        [
+          "jeans",
+          "الدنيم في التنسيق الكاجوال"
+        ]
+      ]
+    },
+    "4:5": {
+      "title": "الفرق بين Classic وOld Money",
+      "batch": 163,
+      "body": "Classic مدرسة أوسع تركز على التقاليد المتطورة للتفصيل والتناسق، بينما Old Money تسمية جمالية معاصرة تتقاطع مع Classic وPreppy والملابس الرياضية التقليدية. الاتنين يشاركوا بعض القطع، لكن مش مترادفين.",
+      "example": "بليزر كحلي وبنطلون صوف رمادي مع ديربي أقرب للكلاسيكي التقليدي؛ بولو تريكو كريمي وتشينو ولوفر يعطي طابعًا هاديًا مستوحى من Preppy.",
+      "tip": "لا تربط أي أسلوب بقيمة الشخص أو ماركة معينة. بدلة مخططة كلاسيكية ممكن لا تتفق مع الصور المعاصرة الشائعة لـOld Money.",
+      "note": "ابدأ من المناسبات وخزانتك الموجودة. في الخليج بدّل الخامة الثقيلة بنسيج صيفي مناسب من غير ما تفقد فكرة الستايل.",
+      "items": [
+        101,
+        201,
+        302,
+        21,
+        206,
+        307
+      ],
+      "refs": [
+        [
+          "classic",
+          "تعريف وطبيعة Classic Style"
+        ],
+        [
+          "oldmoney",
+          "الطابع الإعلامي المعاصر وأمثلة Old Money"
+        ],
+        [
+          "preppy",
+          "عناصر Preppy المشتركة"
+        ]
+      ]
+    },
+    "4:6": {
+      "title": "Smart Casual وBusiness Casual",
+      "batch": 163,
+      "body": "Smart Casual يصف تنسيقًا اجتماعيًا مرتبًا بين اليومي والرسمي؛ Business Casual يصف مستوى اللبس المهني اللي تسمح به مؤسسة معينة. مش درجة واحدة يمكن تحويلها تلقائيًا للثانية.",
+      "example": "بولو تريكو وتشينو ولوفر لعشاء مرن؛ Oxford وبنطلون صوف وديربي لاجتماع عمل في مكتب لا يطلب بدلة كاملة.",
+      "tip": "في شركات تسمح ببولو وجينز غامق، وأخرى لا. تقييم المكان أهم من التسمية، والسنيكرز النظيف مش مقبول تلقائيًا في المكتب.",
+      "note": "لو الجاكيت مطلوب للاجتماع ومش مطلوب بعده، خليه طبقة قابلة للخلع. مراعاة الحرارة والزي المهني المحلي جزء من القرار.",
+      "items": [
+        21,
+        206,
+        307,
+        7,
+        201,
+        302,
+        101
+      ],
+      "refs": [
+        [
+          "smart",
+          "سياقات Smart Casual"
+        ],
+        [
+          "businesscasual",
+          "توقعات المؤسسة والاختلاف بين بيئات العمل"
+        ]
+      ]
+    },
+    "4:7": {
+      "title": "Minimalism من غير ملل",
+      "batch": 163,
+      "body": "Minimalism يشتغل لما التفاصيل القليلة تكون مقصودة: تفاوت درجة اللون، سطح القماش، شكل القصة، وطول القطعة. البساطة هنا في عدد العناصر المتنافسة، مش في إلغاء كل الاختلافات.",
+      "example": "تيشيرت كريمي وبنطلون فحمي وسنيكرز أبيض؛ أو تريكو كحلي وتشينو رملي ولوفر سويد بني، حيث الملمس يضيف فرقًا.",
+      "tip": "لون واحد ليس هدفًا إلزاميًا، والقطع السادة ذات المقاس غير المريح لا تتحول لأناقة بمجرد بساطتها.",
+      "note": "للحر استخدم قماشًا خفيفًا وقارن الألوان في ضوء النهار. في المكتب يمكن نفس الطابع بقميص وبنطلون مفصل بدل تيشيرت.",
+      "items": [
+        1,
+        204,
+        318,
+        21,
+        206,
+        310,
+        6
+      ],
+      "refs": [
+        [
+          "tonal",
+          "المظهر اللوني المبسط مع اختلاف السطح والملمس"
+        ],
+        [
+          "minimalism",
+          "القطع الأساسية المتبادلة كأساس مرن"
+        ]
+      ]
+    },
+    "4:8": {
+      "title": "Streetwear وتوازن الحجم",
+      "batch": 163,
+      "body": "توازن الحجم في Streetwear يعتمد على الـSilhouette: مجموع عرض وطول القطعة العلوية والبنطلون والحذاء. Oversized قصة مصممة، مش شراء أي مقاس أكبر من المطلوب.",
+      "example": "هودي واسع نسبيًا فوق كارغو مستقيم وسنيكرز Retro بحجم متناسب؛ أو تيشيرت أقصر مع جينز Wide لتحويل التركيز للساقين.",
+      "tip": "الجمع بين واسع فوق وواسع تحت خيار متعمد في اتجاهات كثيرة، لكن راجع طول القطعة وتجمع حافة البنطلون. لا تفرض قاعدة تضييق جزء من الجسم.",
+      "note": "في الصيف القصات المريحة قد تسمح بحركة وهواء أفضل، لكن القماش مهم كذلك. جرّب الطقم كامل أثناء المشي مش صورة الموديل فقط.",
+      "items": [
+        24,
+        214,
+        319,
+        1,
+        211,
+        320
+      ],
+      "refs": [
+        [
+          "streetvolume",
+          "تنسيق القصات الواسعة مع باقي الملابس"
+        ],
+        [
+          "casualfit",
+          "ملاءمة عرض الرجل والحافة والحركة"
+        ]
+      ]
+    },
+    "4:9": {
+      "title": "Workwear والدنيم",
+      "batch": 163,
+      "body": "الدنيم أحد خامات Workwear، وهو نسيج Twill غالبًا بنمط خيوط معين؛ الأسلوب نفسه أوسع ويشمل Chambray وCanvas وتويل وجواكت جيوب عملية. مش لازم كل قطع الطقم دنيم.",
+      "example": "Chore Jacket بني فوق تيشيرت كريمي وجينز Dark Wash وبوت Service. لو استخدمت جاكيت دنيم مع جينز اختار فرقًا مقصودًا في الدرجات أو طقمًا متناسقًا.",
+      "tip": "الـDouble Denim مش ممنوع، والمتانة تختلف بالوزن والبناء. لا تستعمل خامة شديدة الثقل للصيف لمجرد الطابع العملي.",
+      "note": "في حر مصر والخليج جرّب Chore Jacket أو Overshirt أخف وفتحة رجل مريحة؛ احتفظ بالملامح الوظيفية دون طبقات غير ضرورية.",
+      "items": [
+        114,
+        1,
+        211,
+        316,
+        113,
+        10,
+        115
+      ],
+      "refs": [
+        [
+          "workwear",
+          "عناصر الدنيم والتشامبراي والجواكت الوظيفية"
+        ],
+        [
+          "jeans",
+          "الدنيم وأنواع التنسيق والقصات"
+        ]
+      ]
+    },
+    "5:3": {
+      "title": "Business Formal",
+      "batch": 163,
+      "body": "Business Formal في سياق العمل التقليدي بدلة كاملة متناسقة وقميص رسمي وربطة عنق محافظة وحذاء جلدي مناسب. درجة التشدد تتغير حسب جهة العمل ونوع المناسبة.",
+      "example": "بدلة كحلية أو فحمية سادة، قميص أبيض، كرافتة كحلية أو خمري هادية، Oxford أسود وجورب طويل.",
+      "tip": "Business Formal مش Black Tie، والتوكسيدو ليس بدلة المكتب. لون بني داكن للحذاء قد يكون مقبولًا في بعض الثقافات، لكن التزم بطلب الجهة.",
+      "note": "في السعودية ومصر لو العمل له زي محدد أو تقاليد محلية مختلفة اتبعها؛ في الحر اختار صوفًا صيفيًا مناسبًا مع الحفاظ على مستوى الرسمية.",
+      "items": [
+        605,
+        601,
+        6,
+        507,
+        301,
+        302
+      ],
+      "refs": [
+        [
+          "businessformal",
+          "عناصر لباس العمل التقليدي والبدلة الداكنة"
+        ],
+        [
+          "dresscodes",
+          "مقارنة قواعد اللبس المهنية والاجتماعية"
+        ]
+      ]
+    },
+    "5:4": {
+      "title": "Black Tie",
+      "batch": 163,
+      "body": "Black Tie اسم Dress Code مسائي رسمي، وليس مجرد كرافتة سوداء. اللبس التقليدي توكسيدو أسود أو Midnight Blue بتفاصيل مسائية، بنطلون متوافق، قميص مساء أبيض وبابيون أسود.",
+      "example": "Tuxedo مع قميص مناسب للمساء، بابيون أسود، حذاء مسائي مثل Patent Leather Oxford؛ غطِّ وسط البنطلون بالحل المناسب للتفصيل.",
+      "tip": "لو الدعوة Black Tie Optional فبدلة داكنة محافظة بديل ممكن. أما Black Tie نفسه فلا تستبدله تلقائيًا ببدلة سوداء أو كرافتة طويلة.",
+      "note": "لو الحدث في مناخ حار يوجد تفصيل مناسب للصيف، لكن لا تغير قواعد الدعوة بناء على درجة الحرارة وحدها. استفسر من المنظم لو الصيغة غير واضحة.",
+      "items": [
+        606,
+        205,
+        509,
+        306,
+        607
+      ],
+      "refs": [
+        [
+          "blacktie",
+          "بنية اللباس المسائي التقليدي"
+        ],
+        [
+          "classicTux",
+          "تفاصيل الجاكيت والبنطلون وتغطية الوسط"
+        ],
+        [
+          "blacktieOptional",
+          "الفرق بين Black Tie وBlack Tie Optional"
+        ]
+      ]
+    },
+    "5:15": {
+      "title": "إطلالة المساء من غير بدلة كاملة",
+      "batch": 163,
+      "body": "إطلالة المساء بدون بدلة كاملة مناسبة للدعوات الاجتماعية المرنة، وليست بديلًا لكل Dress Code مسائي. اختار جاكيت مستقل وبنطلونًا متوازنًا في اللون والملمس والحذاء.",
+      "example": "بليزر كحلي وقميص أبيض وبنطلون صوف رمادي وديربي، أو هاي كول خفيف في جو معتدل. اللون الداكن والتفاصيل الهادية يساعدوا على المظهر المسائي.",
+      "tip": "Cocktail Attire التقليدي غالبًا يتطلب بدلة؛ قد تقبل بعض الدعوات المرنة جاكيتًا مستقلًا. Black Tie وBusiness Formal لهم متطلبات مختلفة.",
+      "note": "في مساء الخليج الحار اختر قميصًا خفيفًا بدل هاي كول ثقيل، وراجع مكان الحفلة قبل اختيار السنيكرز أو ملابس مفتوحة.",
+      "items": [
+        101,
+        13,
+        6,
+        201,
+        302
+      ],
+      "refs": [
+        [
+          "cocktail",
+          "البدلة في Cocktail Attire واستثناءات الدعوات المرنة"
+        ],
+        [
+          "smart",
+          "التنسيق الاجتماعي المرتب"
+        ]
+      ]
+    },
+    "5:16": {
+      "title": "البدلة والبليزر والسبورت كوت",
+      "batch": 163,
+      "body": "Suit Jacket جزء من طقم تفصيل مصنوع من نفس القماش مع بنطلون، وقد يشمل صديريًا. Blazer وSport Coat جاكيتان مستقلان؛ البليزر له تصاميم كلاسيكية مميزة، والسبورت كوت غالبًا أكثر تنوعًا في النقش والملمس.",
+      "example": "بدلة كحلي كاملة لاجتماع؛ بليزر كحلي وبنطلون صوف رمادي لخروج مرتب؛ سبورت كوت تويد وبنطلون منفصل في البرد.",
+      "tip": "وصف البليزر والسبورت كوت قد يتداخل في المتاجر. فصل جاكيت البدلة (Spezzato) ممكن في تصاميم معينة، لكنه مش تلقائيًا جاكيتًا مستقلاً.",
+      "note": "في الحر اختار بليزر غير مبطن أو تفصيل صوف مفتوح، وشوف خامة الجاكيت بجانب البنطلون وليس اللون وحده.",
+      "items": [
+        601,
+        101,
+        102,
+        105,
+        201
+      ],
+      "refs": [
+        [
+          "jackets",
+          "الفرق البنيوي بين البدلة والبليزر والسبورت كوت"
+        ],
+        [
+          "suitpattern",
+          "فصل قطع بدلة عند مناسبة الخامة والتصميم"
+        ]
+      ]
+    },
+    "5:17": {
+      "title": "البدلة السنجل والدبل",
+      "batch": 163,
+      "body": "Single-Breasted تصميم بإغلاق أمامي وصف واحد من الأزرار في المعتاد، وDouble-Breasted بتداخل أمامي أكبر وصفين. عدد الأزرار الظاهرة لا يحدد وحده طريقة الإغلاق.",
+      "example": "سنجل بريستد كحلي بزرارين للشغل، أو دبل بريستد رمادي بقصة متوازنة لمناسبة مرتبة. قارن مساحة الصدر وخط الياقة.",
+      "tip": "الدبل ليس أكثر رسمية دائمًا؛ لون الأزرار والقماش والتفصيل والمناسبة تغير الطابع. اتبع بناء الجاكيت عند التزرير.",
+      "note": "في الحر قد يكون تداخل القماش والتبطين عاملين في الراحة. جرب جاكيتًا مناسبًا أثناء القعدة والحركة بدل الاختيار بعدد الأزرار فقط.",
+      "items": [
+        601,
+        602,
+        104
+      ],
+      "refs": [
+        [
+          "doublebreast",
+          "الصفان وتصاميم الإغلاق المختلفة"
+        ],
+        [
+          "dressingDB",
+          "إمكان تخفيف رسمية الجاكيت الدبل بالتفاصيل والتنسيق"
+        ]
+      ]
+    },
+    "5:18": {
+      "title": "البدلة الثلاث قطع",
+      "batch": 163,
+      "body": "البدلة Three-Piece تجمع جاكيت وبنطلون وWaistcoat من نفس القماش. الصديري المنفصل مع بدلة ممكن يكوّن تنسيقًا أنيقًا لكن ليس طقم ثلاث قطع متطابقًا بالمعنى التقليدي.",
+      "example": "بدلة ثلاث قطع فحمية وقميص أبيض وكرافتة خمري وأوكسفورد أسود. الصديري يغطي وسط البنطلون في الوقوف الطبيعي.",
+      "tip": "مفيش شرط تضييق الصديري لإظهار الخصر. لو البنطلون منخفض أو الصديري قصير قد يظهر القميص بينهما، فراجع الأطوال والجلوس.",
+      "note": "في الجو الحار الصديري طبقة إضافية؛ استخدمه عند الحاجة وطبيعة الدعوة، واختار وزنًا وقصة يسمحوا بالحركة بدل فرض ثلاث قطع على كل اجتماع.",
+      "items": [
+        603,
+        6,
+        507,
+        301
+      ],
+      "refs": [
+        [
+          "threepiece",
+          "تعريف الثلاث قطع وتمييز الصديري المنفصل"
+        ],
+        [
+          "waistcoat",
+          "تغطية الخصر وتوازن طول الصديري"
+        ]
+      ]
+    },
+    "5:19": {
+      "title": "البدلة الصيفية",
+      "batch": 163,
+      "body": "البدلة الصيفية تحددها نفاذية الهواء والوزن والبطانة والبناء والقصة. Wool مفتوح النسيج أو كتان أو خليط مناسب ممكن يحقق الراحة بدرجات مختلفة حسب الرسمية والجو.",
+      "example": "بدلة كتان بيج بقصة مريحة لمناسبة نهارية مرنة، أو بدلة صوف صيفية كحلي خفيفة للاجتماع التقليدي.",
+      "tip": "مش كل قماش فاتح خفيف ولا كل صوف تقيل. الكتان يتجعد بطبيعته، والبطانة الكاملة قد تقلل تدفق الهواء حتى مع قماش خفيف.",
+      "note": "في حر الرياض الشديد أو الرطوبة الساحلية راجع استخدامك بين الشارع والمكيف، وقارن البدلتين بالقماش الفعلي والبطانة وطبيعة الدعوة.",
+      "items": [
+        604,
+        605,
+        601,
+        307,
+        6
+      ],
+      "refs": [
+        [
+          "summerSuit",
+          "أهمية النسيج المفتوح والبطانة في البدلة الصيفية"
+        ],
+        [
+          "summer",
+          "تنوع خيارات الخامة حسب المناخ والتفصيل"
+        ]
+      ]
+    },
+    "5:20": {
+      "title": "اختيار لون البدلة الأولى",
+      "batch": 163,
+      "body": "لون البدلة الأولى اختيار وظيفي مرتبط بالمناسبات الأكثر تكرارًا. الكحلي والفحمي السادة مرنان في كثير من سياقات العمل والتفصيل التقليدي، لكنهما ليسا الخيار الصحيح الوحيد.",
+      "example": "بدلة كحلي مع قميص أبيض وكرافتة خمري لمقابلة، وقميص لبني وكرافتة كحلي لاجتماع. الفحمي يشتغل مع معظم المحايدات.",
+      "tip": "الأسود مقبول في بعض المناسبات، لكن مش الأفضل تلقائيًا كأول بدلة نهارية. لو أغلب المناسبات صيفية غير رسمية قد تحتاج لونًا أو خامة مختلفة.",
+      "note": "قبل شراء بدلة إضافية راجع الجو ومتطلبات المكان والمقاس. نقش أو لون خاص ممكن يكون اختيارًا ممتازًا بعد تغطية احتياجاتك الأساسية.",
+      "items": [
+        601,
+        605,
+        6,
+        507,
+        301
+      ],
+      "refs": [
+        [
+          "firstSuit",
+          "مرونة الكحلي والرمادي كبداية للتفصيل"
+        ],
+        [
+          "businessformal",
+          "درجات البدلة المهنية التقليدية"
+        ],
+        [
+          "capsule",
+          "شراء القطع وفق احتياجات الخزانة"
+        ]
+      ]
+    },
+    "5:21": {
+      "title": "التوكسيدو وBlack Tie",
+      "batch": 163,
+      "body": "Tuxedo أو Dinner Suit يختلف عن Business Suit: تفاصيل مثل مواجهة الياقة بساتان أو Grosgrain، بنطلون مساء بلمسات متوافقة، قميص وبابيون وتغطية الوسط وفق تصميم الطقم. اللون الأسود وحده لا يصنع توكسيدو.",
+      "example": "توكسيدو أسود بياقة Peak أو Shawl Facing، بنطلون مساء، بابيون أسود وقميص مناسب وحذاء Patent Leather أو بديل مسائي تقليدي.",
+      "tip": "في Black Tie Optional بدلة داكنة مع قميص وربطة محافظة ممكنة، بينما توكسيدو Black Tie لُبس محدد. لا تخلط بين تجهيز مساء وبدلة عمل.",
+      "note": "تغطية الوسط تختلف بين السنجل والدبل وبعض التصاميم. في الحدث الحار راجع بدائل التفصيل المسائي التي تسمح بها الدعوة بدل إسقاط التفاصيل.",
+      "items": [
+        606,
+        607,
+        205,
+        509,
+        306,
+        614,
+        615
+      ],
+      "refs": [
+        [
+          "classicTux",
+          "تفاصيل التوكسيدو والياقة والبنطلون والوسط"
+        ],
+        [
+          "blacktieOptional",
+          "بديل البدلة الداكنة عند السماح"
+        ]
+      ]
+    },
+    "5:22": {
+      "title": "White Tie والملابس الاحتفالية",
+      "batch": 163,
+      "body": "White Tie أعلى درجات اللبس المسائي الغربي التقليدي: Evening Tailcoat داكن، بنطلون مساء مخصص، قميص مساء رسمي، صديري وبابيون أبيضان. Morning Dress نظام نهاري مختلف بقطع وتفاصيل محددة.",
+      "example": "في دعوة White Tie استخدم فراك مسائي مع الصديري والبابيون الأبيضين والحذاء المسائي؛ في دعوة Morning Dress استخدم Morning Coat والملابس النهارية المطلوبة.",
+      "tip": "فراك المساء ليس Morning Coat، ولا توكسيدو Black Tie بديلًا عنه تلقائيًا. ممنوع اعتبار أي جاكيت بذيل أو ربطة بيضاء دليلاً على الالتزام بالتفصيل.",
+      "note": "المناسبات دي نادرة ومحددة؛ اقرأ صيغة الدعوة بدقة وتواصل مع المنظم إذا لم تكن التفاصيل واضحة، بدل شراء قطع لسه مش محتاجها.",
+      "items": [
+        608,
+        609,
+        509,
+        306
+      ],
+      "refs": [
+        [
+          "whiteTie",
+          "عناصر وملاءمة White Tie وتفصيل الفراك"
+        ],
+        [
+          "morning",
+          "Morning Dress كملابس نهارية رسمية"
+        ]
+      ]
     }
   }
 };

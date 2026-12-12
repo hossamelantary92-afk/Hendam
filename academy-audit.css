@@ -5,3 +5,19 @@
 .h-audit-lesson .h-audit-scope{display:block;line-height:1.55;margin:0 0 7px;overflow-wrap:anywhere}
 .h-audit-lesson .h146-refs a{white-space:normal;overflow-wrap:anywhere}
 .h-audit-fragrance{min-height:38px;margin:4px 0 8px;color:var(--gold)}
+
+/* Reading-first lesson hierarchy: all essential teaching remains visible. */
+.h-full-lesson{padding:14px!important;overflow:hidden;min-width:0}
+.h-full-lesson p{font-size:14px;line-height:1.85;margin:6px 0 0;overflow-wrap:anywhere}
+.h-full-lesson h3{font-size:16px;line-height:1.5;margin:0 0 5px!important;color:var(--gold)}
+.h-lesson-goal,.h-lesson-summary{border:1px solid #c5a05952;border-inline-start:3px solid var(--gold);border-radius:10px;padding:10px 12px;background:rgba(197,160,89,.065)}
+.h-lesson-label{font-size:12px;line-height:1.4;font-weight:700;color:var(--gold);display:block}
+.h-lesson-goal p,.h-lesson-summary p{margin:4px 0 0!important}
+.h-full-lesson .h-lesson-section{margin-top:15px;padding-top:11px;border-top:1px solid #c5a05929}
+.h-full-lesson .h-lesson-worked{margin-top:15px;border:1px solid #c5a05940;border-radius:10px;padding:11px;background:rgba(197,160,89,.045)}
+.h-full-lesson .h-lesson-worked h4{font-size:13px;line-height:1.5;color:var(--gold);margin:12px 0 3px}
+.h-full-lesson .h-lesson-worked p.hd-muted{font-size:12px;line-height:1.6}
+.h-full-lesson .h-lesson-worked img{max-width:100%}
+.h-full-lesson .h-lesson-summary{margin-top:15px}
+.h-full-lesson .h-lesson-exceptions p+p{margin-top:9px}
+@media(min-width:680px){.h-full-lesson{padding:18px!important}.h-full-lesson p{font-size:15px}.h-full-lesson h3{font-size:17px}}

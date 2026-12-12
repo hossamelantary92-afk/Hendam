@@ -53,6 +53,16 @@ with sync_playwright() as pw:
        return errors;
     })''')
     assert not integrity,integrity
+    teaching=page.evaluate('() => HENDAM_LESSON_DEPTH')
+    assert set(teaching)==set(BASELINE['lessons']), 'Missing or duplicated detailed lesson IDs'
+    assert all(len(x['sections'])==2 and x['goal'] and x['analysis'] and x['summary'] for x in teaching.values())
+    assert set(k for k,r in teaching.items() if r.get('legacyRefs'))==set(old), 'Legacy documentation mismatch'
+    assert not page.evaluate("""() => Object.entries(HENDAM_LESSON_DEPTH).flatMap(([key,r])=>{
+      const errs=[];
+      for(const id of r.legacyItems||[])if(!h119Item(id))errs.push(key+' bad legacy item');
+      for(const [id,scope] of r.legacyRefs||[])if(HENDAM_ACADEMY_AUDIT.sources[id]?.http!==200||!scope)errs.push(key+' bad legacy source');
+      return errs;
+    })""")
     # Seed existing progress and saved wardrobe in a fresh isolated profile.
     sentinel={'7:0':{'completed':True,'date':'2026-12-01T00:00:00Z','wrong':2},'2:7':{'completed':True,'lastCorrect':True}}
     page.evaluate('(p)=>localStorage.setItem("hendam-academy-v2",JSON.stringify(p))',sentinel)
@@ -66,46 +76,63 @@ with sync_playwright() as pw:
     assert '120' in page.locator('.h119-academy-hub').inner_text()
     # Render and open EVERY lesson through the existing academy route.
     # Preserve every original educational image, not merely the number of images.
-    result=page.evaluate('''() => {
-       const keys=h119LessonKeys(), errors=[], counts={seen:0,new:0,old:0,links:0}, imgSources=html=>{
+    result=page.evaluate(r'''() => {
+       const keys=h119LessonKeys(), errors=[], counts={seen:0,new:0,old:0,links:0,words:[]}, imgSources=html=>{
          const tmp=document.createElement('div');tmp.innerHTML=html;
          return [...tmp.querySelectorAll('.h119-lesson-text img')].map(x=>x.getAttribute('src')).sort().join('|');
        };
        for(const [i,j] of keys){
-         const key=i+':'+j, record=HENDAM_ACADEMY_AUDIT.lessons[key];
+         const key=i+':'+j, record=HENDAM_ACADEMY_AUDIT.lessons[key], teaching=HENDAM_LESSON_DEPTH[key];
          h119OpenLesson(i,j);
          const panel=document.querySelector('#academyPanel'), article=panel?.querySelector('.h119-lesson-detail');
          if(!article||panel.hidden||article.querySelector('h2')?.textContent!==hdGuides[i][2][j][0])errors.push(key+' route');
          else counts.seen++;
          if(!article?.querySelector('[data-h142-complete]')||article.querySelector('.h119-quiz'))errors.push(key+' reading-first');
          if(imgSources(h158Markup(i,j))!==imgSources(article?.outerHTML||''))errors.push(key+' visual changed');
+         const lesson=article?.querySelector('.h-full-lesson');
          const audit=article?.querySelector('.h-audit-lesson'), olds=article?.querySelectorAll('.h150-audit')||[];
-         if(record){
-           counts.new++;
-           if(!audit||olds.length!==1||audit.dataset.auditKey!==key||Number(audit.dataset.auditBatch)!==record.batch)errors.push(key+' new audit');
-           else{
-             audit.querySelector('summary').click();
-             if(!audit.open||!audit.textContent.includes(record.note))errors.push(key+' audit not expanded');
-             const references=audit.querySelector('.h146-refs');
-             references?.querySelector('summary').click();
-             if(!references?.open)errors.push(key+' reference not expanded');
-             const renderedRefs=[...references.querySelectorAll('a')];
-             if(renderedRefs.length!==record.refs.length)errors.push(key+' refs count');
-             if(renderedRefs.some((a,n)=>a.href!==HENDAM_ACADEMY_AUDIT.sources[record.refs[n][0]].url))errors.push(key+' reference url');
-             counts.links+=renderedRefs.length;
-             if(article.querySelector('.h119-lesson-text')?.textContent.indexOf(record.body)<0 ||
-               article.querySelector('.h119-lesson-text')?.textContent.indexOf(record.example)<0 ||
-               article.querySelector('.h119-lesson-text')?.textContent.indexOf(record.tip)<0)errors.push(key+' core not updated');
-             if([...audit.querySelectorAll('[data-h119-item]')].map(b=>Number(b.dataset.h119Item)).join(',')!==record.items.join(','))errors.push(key+' catalogue links');
-           }
-         }else if(h158Map[key]){counts.old++;if(olds.length!==1||audit)errors.push(key+' v158 changed')}
-         else if(olds.length)errors.push(key+' unexpected audit');
+         if(record)counts.new++;else if(h158Map[key])counts.old++;
+         const refs=record?.refs||teaching.legacyRefs,items=record?.items||teaching.legacyItems;
+         if(!lesson||!teaching||lesson.dataset.lessonKey!==key){errors.push(key+' detailed lesson missing');continue;}
+         const essential=[teaching.goal,...teaching.sections.flat(),teaching.analysis,teaching.summary];
+         if(essential.some(x=>!lesson.textContent.includes(x)))errors.push(key+' teaching content missing');
+         if(lesson.querySelectorAll('.h-lesson-explanation').length!==2||
+            !lesson.querySelector('.h-lesson-goal')||
+            !lesson.querySelector('.h-lesson-worked .h-lesson-analysis')||
+            !lesson.querySelector('.h-lesson-exceptions')||
+            !lesson.querySelector('.h-lesson-summary')||
+            lesson.querySelectorAll('details').length)errors.push(key+' teaching not visible');
+         if(record&&[record.body,record.example,record.tip,record.note].some(x=>!lesson.textContent.includes(x)))errors.push(key+' core not updated');
+         if(!record&&!lesson.textContent.includes(h158Map[key][0]))errors.push(key+' legacy note lost');
+         counts.words.push(lesson.innerText.trim().split(/\s+/).length);
+         if(!audit||olds.length!==1||audit.dataset.auditKey!==key||Number(audit.dataset.auditBatch)!==(record?.batch||158))errors.push(key+' audit');
+         else{
+           audit.querySelector('summary').click();
+           if(!audit.open)errors.push(key+' sources fold not expanded');
+           const references=audit.querySelector('.h146-refs');
+           references?.querySelector('summary').click();
+           if(!references?.open)errors.push(key+' reference not expanded');
+           const renderedRefs=[...references.querySelectorAll('a')];
+           if(renderedRefs.length!==refs.length)errors.push(key+' refs count');
+           if(renderedRefs.some((a,n)=>a.href!==HENDAM_ACADEMY_AUDIT.sources[refs[n][0]].url))errors.push(key+' reference url');
+           counts.links+=renderedRefs.length;
+           if([...audit.querySelectorAll('[data-h119-item]')].map(b=>Number(b.dataset.h119Item)).join(',')!==items.join(','))errors.push(key+' catalogue links');
+         }
          if(document.documentElement.scrollWidth>window.innerWidth+2)errors.push(key+' horizontal overflow');
        }
        return {counts,errors};
     }''')
     assert not result['errors'],result['errors']
     assert result['counts']['seen']==120 and result['counts']['new']==expected and result['counts']['old']==20,result
+    assert min(result['counts']['words'])>=140, 'One or more lessons still too short'
+    page.set_viewport_size({'width':375,'height':812})
+    narrow=page.evaluate("""() => h119LessonKeys().flatMap(([i,j])=>{
+      h119OpenLesson(i,j);
+      const lesson=document.querySelector('.h-full-lesson');
+      return lesson&&lesson.scrollWidth<=lesson.clientWidth+2&&document.documentElement.scrollWidth<=innerWidth+2?[]:[i+':'+j];
+    })""")
+    assert not narrow,('375px layout overflow',narrow)
+    page.set_viewport_size({'width':414,'height':896})
     # Actual UI clicks: back, level selection, lesson, completion; linked garment modal.
     page.locator('[data-h119-ac-back]').click()
     key=next(k for k,v in current.items() if v['batch']==min(args.version,163) and k not in sentinel)
@@ -151,7 +178,7 @@ with sync_playwright() as pw:
       return {active,paths:c?(await c.keys()).map(r=>new URL(r.url).pathname.split('/').pop()+new URL(r.url).search):[]};
     }''')
     assert cache_info['active'],cache_info
-    for asset in ('academy-audit-data.js','academy-audit.js','academy-audit.css','styling-v119.js'):
+    for asset in ('academy-audit-data.js','academy-lesson-depth.js','academy-audit.js','academy-audit.css','styling-v119.js'):
       assert f'{asset}?v={args.version}' in cache_info['paths'],asset
     context.set_offline(True)
     page.reload(wait_until='domcontentloaded')
@@ -162,8 +189,8 @@ with sync_playwright() as pw:
     assert not errors,errors
     browser.close()
     print(json.dumps({'version':args.version,'lesson_count':120,'prior_v158_preserved':20,
-        'new_reviewed':expected,'links_rendered':result['counts']['links'],'runtime_errors':len(errors),
-        'device':'414×896 iPhone-sized Chromium viewport','route_navigation':'passed',
+        'new_reviewed':expected,'detailed_lessons':len(teaching),'lesson_words_min':min(result['counts']['words']),'lesson_words_avg':round(sum(result['counts']['words'])/120),'lesson_words_max':max(result['counts']['words']),'links_rendered':result['counts']['links'],'runtime_errors':len(errors),
+        'device':'414×896 and 375×812 iPhone-sized Chromium viewports','route_navigation':'passed',
         'progress_persistence':'passed','catalogue_links':'passed','original_images':'passed',
         'primary_destinations':'passed','cache':cache_info['active'],'offline':'passed'},ensure_ascii=False,indent=2))
 if server:server.shutdown()
