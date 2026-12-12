@@ -887,15 +887,16 @@ hdGarmentCard=function(t){
  return h.innerHTML;
 };
 
-/* v141: thirteen Signature footwear images. */
+/* v141 + v164: all 25 Signature footwear images; keep the earlier image cache keys. */
 const hSig141Map=Object.freeze({"301":"signature-footwear-301-oxford.webp","302":"signature-footwear-302-derby.webp","303":"signature-footwear-303-brogues.webp","304":"signature-footwear-304-single-monk.webp","305":"signature-footwear-305-double-monk.webp","307":"signature-footwear-307-penny-loafer.webp","308":"signature-footwear-308-tassel-loafer.webp","309":"signature-footwear-309-horsebit-loafer.webp","311":"signature-footwear-311-driving-moccasin.webp","312":"signature-footwear-312-chelsea.webp","314":"signature-footwear-314-desert.webp","318":"signature-footwear-318-leather-sneakers.webp","322":"signature-footwear-322-boat-shoes.webp"});
+const hSig164FootwearMap=Object.freeze({"306":"signature-footwear-306-patent-oxford.webp","310":"signature-footwear-310-suede-loafer.webp","313":"signature-footwear-313-chukka.webp","315":"signature-footwear-315-dress-boots.webp","316":"signature-footwear-316-service-boots.webp","317":"signature-footwear-317-combat-boots.webp","319":"signature-footwear-319-retro-sneakers.webp","320":"signature-footwear-320-canvas-sneakers.webp","321":"signature-footwear-321-running-shoes.webp","323":"signature-footwear-323-espadrilles.webp","324":"signature-footwear-324-leather-sandals.webp","325":"signature-footwear-325-fisherman-sandals.webp"});
 const hSig141Garment=hdGarmentCard;
 hdGarmentCard=function(t){
- const html=hSig141Garment(t),file=hSig141Map[Number(t.id)];
+ const html=hSig141Garment(t),id=Number(t.id),newFile=hSig164FootwearMap[id],file=newFile||hSig141Map[id];
  if(!file)return html;
  const h=document.createElement('div');h.innerHTML=html;
  const art=h.querySelector('.hd-garment-photo');
- if(art){art.replaceChildren(hSigImage(file+'?v=141',t.ar));art.classList.add('hsig-cover','hsig-product-cover','hsig-clean-top')}
+ if(art){art.replaceChildren(hSigImage(file+(newFile?'?v=164':'?v=141'),t.ar));art.classList.add('hsig-cover','hsig-product-cover','hsig-clean-top')}
  return h.innerHTML;
 };
 
