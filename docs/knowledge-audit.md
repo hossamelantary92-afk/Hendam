@@ -16,3 +16,9 @@
 - Corrected rigid style rules, separated air permeability from fibre content and fabric weight, distinguished care instructions from styling advice, and supplied Egyptian/Gulf examples with direct catalogue item links.
 - Each source in the new registry was read for its specified scope; 20 distinct article/PDF URLs returned HTTP 200 on 2026-12-12 (the Saudi Loro Piana page returned 403 and was replaced with the accessible cashmere guide).
 - Local browser test: all 120 lessons rendered, zero runtime errors, 414×896 mobile viewport, progress and images preserved, catalogue dialog, navigation, all five destinations and offline audit passed. Direct checks and deployment verification are tracked separately at release time.
+
+## v160 — Batch 3: colour, texture, seasonal coordination and fit
+
+- 20 additional lessons (40 since v158), 60/120 academy, 295/355 editorial coverage (83.1%); 20 new source-supported lessons (40 cumulative since v159).
+- Clarified sock length and colour as context-dependent, trouser break and rise, seersucker construction, seasonal layers, monochrome vs neutrals, complementary colours, pattern scale, non-mandatory 60–30–10, Black Tie facing, garment fit and brand-specific cut labels.
+- 14 additional distinct directly retrieved and read article URLs returned HTTP 200, plus reused verified sources; specific supported points are attached to each lesson in the central registry.
