@@ -892,12 +892,21 @@ const hSig141Map=Object.freeze({"301":"signature-footwear-301-oxford.webp","302"
 const hSig164FootwearMap=Object.freeze({"306":"signature-footwear-306-patent-oxford.webp","310":"signature-footwear-310-suede-loafer.webp","313":"signature-footwear-313-chukka.webp","315":"signature-footwear-315-dress-boots.webp","316":"signature-footwear-316-service-boots.webp","317":"signature-footwear-317-combat-boots.webp","319":"signature-footwear-319-retro-sneakers.webp","320":"signature-footwear-320-canvas-sneakers.webp","321":"signature-footwear-321-running-shoes.webp","323":"signature-footwear-323-espadrilles.webp","324":"signature-footwear-324-leather-sandals.webp","325":"signature-footwear-325-fisherman-sandals.webp"});
 const hSig165WatchMap=Object.freeze({"401":"signature-watches-401-dress-watch.webp","402":"signature-watches-402-chronograph.webp","403":"signature-watches-403-diver-watch.webp","404":"signature-watches-404-field-watch.webp","405":"signature-watches-405-pilot-watch.webp","406":"signature-watches-406-gmt-watch.webp","407":"signature-watches-407-minimalist-watch.webp","408":"signature-watches-408-digital-watch.webp","409":"signature-watches-409-sports-watch.webp","410":"signature-watches-410-smartwatch.webp","411":"signature-watches-411-leather-strap.webp","412":"signature-watches-412-metal-bracelet.webp","413":"signature-watches-413-nato-strap.webp","414":"signature-watches-414-rubber-strap.webp","415":"signature-watches-415-mesh-bracelet.webp"});
 const hSig166AccessoryTailoringMap=Object.freeze({"501":"signature-accessories-501-dress-belt.webp","502":"signature-accessories-502-casual-leather-belt.webp","503":"signature-accessories-503-suede-belt.webp","504":"signature-accessories-504-braided-belt.webp","505":"signature-accessories-505-reversible-belt.webp","506":"signature-accessories-506-webbing-belt.webp","507":"signature-accessories-507-silk-tie.webp","508":"signature-accessories-508-knit-tie.webp","509":"signature-accessories-509-bow-tie.webp","510":"signature-accessories-510-pocket-square.webp","511":"signature-accessories-511-cufflinks.webp","512":"signature-accessories-512-tie-bar.webp","513":"signature-accessories-513-suspenders.webp","514":"signature-accessories-514-aviator-sunglasses.webp","515":"signature-accessories-515-wayfarer-sunglasses.webp","516":"signature-accessories-516-clubmaster-sunglasses.webp","517":"signature-accessories-517-round-sunglasses.webp","518":"signature-accessories-518-bifold-wallet.webp","519":"signature-accessories-519-cardholder.webp","520":"signature-accessories-520-leather-briefcase.webp","521":"signature-accessories-521-leather-weekender.webp","522":"signature-accessories-522-wool-scarf.webp","523":"signature-accessories-523-leather-gloves.webp","524":"signature-accessories-524-baseball-cap.webp","525":"signature-accessories-525-beanie.webp","601":"signature-tailoring-601-single-breasted-suit.webp","602":"signature-tailoring-602-double-breasted-suit.webp","603":"signature-tailoring-603-three-piece-suit.webp","604":"signature-tailoring-604-linen-suit.webp","605":"signature-tailoring-605-business-suit.webp","606":"signature-tailoring-606-tuxedo.webp","607":"signature-tailoring-607-dinner-jacket.webp","608":"signature-tailoring-608-tailcoat.webp","609":"signature-tailoring-609-morning-coat.webp","610":"signature-tailoring-610-classic-fit.webp","611":"signature-tailoring-611-slim-fit.webp","612":"signature-tailoring-612-modern-fit.webp","613":"signature-tailoring-613-notch-lapel.webp","614":"signature-tailoring-614-peak-lapel.webp","615":"signature-tailoring-615-shawl-lapel.webp"});
-// Keep the new product card and its own detail photo consistent (other references unchanged).
+// v168: resolve detail photos from the same versioned maps as the 150 product cards.
+const hSig168DetailBatches=[[131,hSig131Tops],[132,hSig132Tops],[133,hSig133Tops],[134,hSig134Map],[135,hSig135Map],[136,hSig136Map],[137,hSig137Map],[138,hSig138Map],[139,hSig139Map],[140,hSig140Map],[141,hSig141Map],[164,hSig164FootwearMap],[165,hSig165WatchMap],[166,hSig166AccessoryTailoringMap]];
 const hSig167DetailPhoto=hdPhoto;
 hdPhoto=function(t,detail=false){
- const file=detail&&hSig166AccessoryTailoringMap[Number(t.id)];
- if(!file)return hSig167DetailPhoto(t,detail);
- return '<img class="product-photo detail-photo" src="'+hdEsc('./'+file+'?v=166')+'" alt="'+hdEsc(t.en)+' — صورة تعليمية مرجعية" loading="lazy" decoding="async">';
+ if(detail){
+  const id=Number(t.id);
+  for(const [version,map] of hSig168DetailBatches){
+   const file=map[id];
+   if(file){
+    const src='./'+(version===131?encodeURIComponent(file):file)+'?v='+version;
+    return '<img class="product-photo detail-photo" style="transform:none" src="'+hdEsc(src)+'" alt="'+hdEsc(t.en)+' — صورة تعليمية مرجعية" loading="lazy" decoding="async">';
+   }
+  }
+ }
+ return hSig167DetailPhoto(t,detail);
 };
 const hSig141Garment=hdGarmentCard;
 hdGarmentCard=function(t){
