@@ -22,3 +22,9 @@
 - 20 additional lessons (40 since v158), 60/120 academy, 295/355 editorial coverage (83.1%); 20 new source-supported lessons (40 cumulative since v159).
 - Clarified sock length and colour as context-dependent, trouser break and rise, seersucker construction, seasonal layers, monochrome vs neutrals, complementary colours, pattern scale, non-mandatory 60–30–10, Black Tie facing, garment fit and brand-specific cut labels.
 - 14 additional distinct directly retrieved and read article URLs returned HTTP 200, plus reused verified sources; specific supported points are attached to each lesson in the central registry.
+
+## v161 — Batch 4: measurements, casual clothing and care
+
+- 20 additional lessons (60 since v158), 80/120 Academy, 315/355 editorial coverage (88.7%); 60 additional source-supported lessons since v159.
+- Corrected body vs garment measurements; distinguished fit labels and vents, Casual/Smart Casual/Business Casual; clarified denim washes, cargo, joggers vs sweatpants, shorts vs swim trunks, rain protection, care-label compatibility, drying, ironing and leather/suede care.
+- 23 additional distinct direct sources opened and relevant passages read, all successfully returned HTTP 200. Inaccessible FashionBeans, Whirlpool/LG/AEG links were replaced rather than treated as validated. Separate clothing care instructions and manufacturer guidance from HENDAM's styling advice.
