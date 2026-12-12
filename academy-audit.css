@@ -1,0 +1,6 @@
+/* Compact, RTL academy audit; uses the existing navy/gold design tokens. */
+.h-audit-lesson .h-audit-subtitle{font-size:13px;margin:12px 0 5px;color:var(--gold)}
+.h-audit-pieces{display:flex;gap:6px;flex-wrap:wrap;margin:5px 0 10px}
+.h-audit-pieces button{width:auto!important;min-height:36px;padding:6px 10px!important;font-size:12px;border:1px solid #c5a05966!important;border-radius:8px;background:transparent;color:inherit;max-width:100%;white-space:normal}
+.h-audit-lesson .h-audit-scope{display:block;line-height:1.55;margin:0 0 7px;overflow-wrap:anywhere}
+.h-audit-lesson .h146-refs a{white-space:normal;overflow-wrap:anywhere}

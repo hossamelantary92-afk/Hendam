@@ -1,0 +1,18 @@
+# HENDAM — Knowledge audit
+
+## Method and boundaries
+
+- Baseline: v158 (`0fee76a55b58cec155375b5b3673ff7b51067fba`), 120 stable Academy lessons; the 20 v158 entries are not counted again.
+- The 100 remaining lessons are grouped into five 20-lesson releases. `academy-audit-data.js` is the single registry of source articles, source scopes and lesson corrections. The base renderer is enhanced once in `academy-audit.js`; no new navigation, lessons, quiz, image replacements or storage migrations.
+- A lesson is **source-supported** when the linked source has been opened, relevant passages read and its direct URL successfully retrieved on the recorded date. This describes support for the identified claims only; HENDAM's examples, local weather adaptations and preferences are editorial. Source-supported does **not** mean independently validated in every respect.
+- We track editorial coverage separately from source support and from final quality audit. Prior 255/355 editorial coverage is the user's confirmed baseline, not a claim of 255 fully documented items.
+- `tests/academy-audit-smoke.py` checks actual rendering of all 120 lesson keys, exact educational image sources, collapsible reviews and references, 150 catalogue objects, linked catalogue dialogs, saved progress, main destinations, mobile-width overflow, service worker install/core assets and offline reload with isolated synthetic storage.
+- Sources with inaccessible direct links are replaced with relevant accessible articles, or clearly marked for follow-up; do not count link availability alone as evidence.
+
+## v159 — Batch 2: foundations and fabrics
+
+- 20 additional lessons, 40/120 academy editorial reviews, 275/355 editorial coverage (77.5%). 20 new source-supported lessons; v158's partial source coverage is not counted as newly verified.
+- Topics: flexible wardrobe, fit, balance, pattern scale, neutrals, garment labels, cotton, linen, wool, cashmere, polyester blends, leather/suede, fibre vs fabric construction, fabric weight, texture and saturation.
+- Corrected rigid style rules, separated air permeability from fibre content and fabric weight, distinguished care instructions from styling advice, and supplied Egyptian/Gulf examples with direct catalogue item links.
+- Each source in the new registry was read for its specified scope; 20 distinct article/PDF URLs returned HTTP 200 on 2026-12-12 (the Saudi Loro Piana page returned 403 and was replaced with the accessible cashmere guide).
+- Local browser test: all 120 lessons rendered, zero runtime errors, 414×896 mobile viewport, progress and images preserved, catalogue dialog, navigation, all five destinations and offline audit passed. Direct checks and deployment verification are tracked separately at release time.
