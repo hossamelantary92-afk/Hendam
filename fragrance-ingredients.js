@@ -96,6 +96,15 @@ function hpId(n){const known=hpLookup.get(hpNorm(n));if(known)return known;const
 function hpEntry(id){return hpAtlas.get(id)||{id,ar:hpRawLabels.get(id)||id.replace(/^raw:/,''),en:'غير متاح',family:'غير مصنفة',description:'لا يتوفر وصف موثق في موسوعة النوتات بعد.',effect:'لا يُستنتج تأثيرها من الاسم وحده.'}}
 /* source, x, y, width, height percentages. Use crops only where the ingredient is clearly visible. */
 const hpImages={
+ /* v201: eight original illustrative botanical portraits, batch 2. */
+ 'coriander':['ingredient-coriander',0,0,100,100,true],
+ 'clove':['ingredient-clove',0,0,100,100,true],
+ 'star-anise':['ingredient-star-anise',0,0,100,100,true],
+ 'basil':['ingredient-basil',0,0,100,100,true],
+ 'clary-sage':['ingredient-clary-sage',0,0,100,100,true],
+ 'cypress':['ingredient-cypress',0,0,100,100,true],
+ 'wormwood':['ingredient-wormwood',0,0,100,100,true],
+ 'pine':['ingredient-pine',0,0,100,100,true],
  /* v200: original Hendam illustrative ingredient portraits, full-frame images. */
  'neroli':['ingredient-neroli',0,0,100,100,true],
  'tobacco-accord':['ingredient-tobacco-accord',0,0,100,100,true],
