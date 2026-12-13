@@ -96,6 +96,15 @@ function hpId(n){const known=hpLookup.get(hpNorm(n));if(known)return known;const
 function hpEntry(id){return hpAtlas.get(id)||{id,ar:hpRawLabels.get(id)||id.replace(/^raw:/,''),en:'غير متاح',family:'غير مصنفة',description:'لا يتوفر وصف موثق في موسوعة النوتات بعد.',effect:'لا يُستنتج تأثيرها من الاسم وحده.'}}
 /* source, x, y, width, height percentages. Use crops only where the ingredient is clearly visible. */
 const hpImages={
+ /* v205: final eight original illustrative accord portraits, batch 6. */
+ 'ambroxan':['ingredient-ambroxan',0,0,100,100,true],
+ 'ambergris-accord':['ingredient-ambergris-accord',0,0,100,100,true],
+ 'amber-woods':['ingredient-amber-woods',0,0,100,100,true],
+ 'cashmeran':['ingredient-cashmeran',0,0,100,100,true],
+ 'rum-accord':['ingredient-rum-accord',0,0,100,100,true],
+ 'cognac-accord':['ingredient-cognac-accord',0,0,100,100,true],
+ 'white-flowers-accord':['ingredient-white-flowers-accord',0,0,100,100,true],
+ 'ozonic-accord':['ingredient-ozonic-accord',0,0,100,100,true],
  /* v204: eight original illustrative gourmand, tea and spice portraits, batch 5. */
  'praline-accord':['ingredient-praline-accord',0,0,100,100,true],
  'tea-accord':['ingredient-tea-accord',0,0,100,100,true],
