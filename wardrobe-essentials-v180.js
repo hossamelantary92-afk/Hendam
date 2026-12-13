@@ -92,4 +92,11 @@ const h190CSS=document.createElement('style');h190CSS.textContent=`
 #app .h182-product .h180-photo:has(.h190-swatch){display:grid;place-items:center;background:var(--surface)}
 #app .h182-product .h181-variant:has(.h185-variant-photo){grid-template-rows:auto auto}
 `;document.head.append(h190CSS);
+const h191CSS=document.createElement('style');h191CSS.textContent=`
+#app .h182-product .h182-title{display:inline-block!important;background:#c5a059!important;color:#111827!important;border-radius:8px!important;padding:5px 8px!important;line-height:1.5!important;font-size:13px!important;max-width:100%;white-space:normal!important;text-align:right}
+#app .h182-product .h182-title bdi{color:inherit!important;font-size:12px!important;font-weight:600!important}
+#app .h182-product .h190-separator{color:#111827!important;opacity:.65}
+#app .h182-product .h182-season{margin-top:5px!important}
+#app .h182-product .h182-title:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+`;document.head.append(h191CSS);
 render();
