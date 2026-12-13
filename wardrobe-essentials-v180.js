@@ -64,7 +64,7 @@ const h187CSS=document.createElement('style');h187CSS.textContent=`
 #app .h182-product .h182-season{font-size:11px!important;margin:2px 0!important}
 #app .h182-product .h181-variant{margin-top:5px!important;padding-top:5px!important}
 #app .h182-product .h181-variant>small{margin:2px 0!important;line-height:1.3!important}
-#app .h182-counter{justify-content:flex-start!important;gap:6px!important;min-height:34px;margin:3px 0 0!important}
+#app .h182-counter{display:flex!important;direction:rtl!important;justify-content:flex-end!important;align-items:center!important;width:100%!important;gap:6px!important;min-height:34px;margin:3px 0 0!important}
 #app .h182-counter button{display:inline-flex!important;align-items:center;justify-content:center;width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;padding:0!important;margin:0!important;border-radius:9px!important}
 #app .h182-counter .h186-needed{display:inline-flex!important;align-items:center;gap:3px;color:var(--gold);font-size:12px!important;letter-spacing:0!important}
 #app .h182-counter .h180-done{display:inline-flex!important;align-items:center;justify-content:center;width:26px;height:26px;color:#70b895;font-size:18px!important}
