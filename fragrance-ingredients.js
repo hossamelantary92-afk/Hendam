@@ -96,6 +96,15 @@ function hpId(n){const known=hpLookup.get(hpNorm(n));if(known)return known;const
 function hpEntry(id){return hpAtlas.get(id)||{id,ar:hpRawLabels.get(id)||id.replace(/^raw:/,''),en:'غير متاح',family:'غير مصنفة',description:'لا يتوفر وصف موثق في موسوعة النوتات بعد.',effect:'لا يُستنتج تأثيرها من الاسم وحده.'}}
 /* source, x, y, width, height percentages. Use crops only where the ingredient is clearly visible. */
 const hpImages={
+ /* v200: original Hendam illustrative ingredient portraits, full-frame images. */
+ 'neroli':['ingredient-neroli',0,0,100,100,true],
+ 'tobacco-accord':['ingredient-tobacco-accord',0,0,100,100,true],
+ 'benzoin':['ingredient-benzoin',0,0,100,100,true],
+ 'labdanum':['ingredient-labdanum',0,0,100,100,true],
+ 'birch':['ingredient-birch',0,0,100,100,true],
+ 'guaiac-wood':['ingredient-guaiac-wood',0,0,100,100,true],
+ 'juniper':['ingredient-juniper',0,0,100,100,true],
+ 'violet-leaf':['ingredient-violet-leaf',0,0,100,100,true],
  bergamot:['citrus',10,25,16,31,true],
  lemon:['citrus',22,46,20,35],
  grapefruit:['citrus',32,12,27,47],
@@ -159,6 +168,6 @@ const hpImages={
 function hpImage(n,large=false){
  const id=hpId(n),r=hpImages[id];if(!r)return '';
  const [file,x,y,w,h,representative]=r;
- const style='background-image:url(./'+file+'.webp);background-size:'+10000/w+'% '+10000/h+'%;background-position:'+100*x/(100-w)+'% '+100*y/(100-h)+'%';
+ const style='background-image:url(./'+file+'.webp);'+(w===100&&h===100?'background-size:cover;background-position:center':'background-size:'+10000/w+'% '+10000/h+'%;background-position:'+100*x/(100-w)+'% '+100*y/(100-h)+'%');
  return '<span role="img" title="'+(representative?'صورة تمثيلية للانطباع العطري':'صورة توضيحية للنوتة')+'" aria-label="'+hpEsc(n)+(representative?' · تمثيلية':' · توضيحية')+'" class="hp-ingredient'+(large?' hp-large':'')+(representative?' hp-representative':'')+'" style="'+style+'"></span>';
 }
