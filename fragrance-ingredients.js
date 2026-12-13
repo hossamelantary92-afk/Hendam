@@ -96,6 +96,15 @@ function hpId(n){const known=hpLookup.get(hpNorm(n));if(known)return known;const
 function hpEntry(id){return hpAtlas.get(id)||{id,ar:hpRawLabels.get(id)||id.replace(/^raw:/,''),en:'غير متاح',family:'غير مصنفة',description:'لا يتوفر وصف موثق في موسوعة النوتات بعد.',effect:'لا يُستنتج تأثيرها من الاسم وحده.'}}
 /* source, x, y, width, height percentages. Use crops only where the ingredient is clearly visible. */
 const hpImages={
+ /* v204: eight original illustrative gourmand, tea and spice portraits, batch 5. */
+ 'praline-accord':['ingredient-praline-accord',0,0,100,100,true],
+ 'tea-accord':['ingredient-tea-accord',0,0,100,100,true],
+ 'coconut-accord':['ingredient-coconut-accord',0,0,100,100,true],
+ 'chestnut-accord':['ingredient-chestnut-accord',0,0,100,100,true],
+ 'black-tea-accord':['ingredient-black-tea-accord',0,0,100,100,true],
+ 'green-tea-accord':['ingredient-green-tea-accord',0,0,100,100,true],
+ 'rhubarb-accord':['ingredient-rhubarb-accord',0,0,100,100,true],
+ 'pepper':['ingredient-pepper',0,0,100,100,true],
  /* v203: eight original illustrative resin and botanical portraits, batch 4. */
  'elemi':['ingredient-elemi',0,0,100,100,true],
  'galbanum':['ingredient-galbanum',0,0,100,100,true],
