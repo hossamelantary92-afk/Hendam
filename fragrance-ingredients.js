@@ -96,6 +96,15 @@ function hpId(n){const known=hpLookup.get(hpNorm(n));if(known)return known;const
 function hpEntry(id){return hpAtlas.get(id)||{id,ar:hpRawLabels.get(id)||id.replace(/^raw:/,''),en:'غير متاح',family:'غير مصنفة',description:'لا يتوفر وصف موثق في موسوعة النوتات بعد.',effect:'لا يُستنتج تأثيرها من الاسم وحده.'}}
 /* source, x, y, width, height percentages. Use crops only where the ingredient is clearly visible. */
 const hpImages={
+ /* v203: eight original illustrative resin and botanical portraits, batch 4. */
+ 'elemi':['ingredient-elemi',0,0,100,100,true],
+ 'galbanum':['ingredient-galbanum',0,0,100,100,true],
+ 'mastic':['ingredient-mastic',0,0,100,100,true],
+ 'myrrh':['ingredient-myrrh',0,0,100,100,true],
+ 'davana':['ingredient-davana',0,0,100,100,true],
+ 'fig-leaf':['ingredient-fig-leaf',0,0,100,100,true],
+ 'papyrus':['ingredient-papyrus',0,0,100,100,true],
+ 'bitter-orange':['ingredient-bitter-orange',0,0,100,100,true],
  /* v202: eight original illustrative flower and fruit portraits, batch 3. */
  'lily-of-the-valley':['ingredient-lily-of-the-valley',0,0,100,100,true],
  'lily':['ingredient-lily',0,0,100,100,true],
