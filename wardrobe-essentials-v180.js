@@ -32,19 +32,32 @@ const h180Essentials=[
 ["الشرابات",702,"أبيض وأسود",3,0,"قطن مخلوط مرن؛ أزواج متنوعة"],
 ["الشرابات",703,"كحلي ورمادي وأسود",4,1,"قطن ناعم أو صوف خفيف؛ أزواج متنوعة"],
 ["الشرابات",704,"أبيض",3,1,"خامة رياضية ماصة للرطوبة؛ أزواج"]
+,
+["البناطيل",206,"زيتي",1,0,"قطن تويل"],
+["القطع العلوية",7,"وردي فاتح",1,1,"قطن أوكسفورد"],
+["القطع العلوية",8,"لبني",1,1,"كتان خفيف"],
+["القطع العلوية",8,"سيج",1,1,"كتان خفيف"],
+["القطع العلوية",3,"نبيتي",1,1,"قطن بيكيه"],
+["القطع العلوية",3,"أخضر غامق",1,1,"قطن بيكيه"],
+["القطع العلوية",1,"زيتي",1,1,"قطن جيرسي"],
+["القطع العلوية",1,"نبيتي",1,1,"قطن جيرسي"],
+["القطع العلوية",15,"نبيتي",1,1,"صوف خفيف أو قطن"],
+["القطع العلوية",15,"أخضر غامق",1,1,"صوف خفيف أو قطن"],
+["القطع العلوية",24,"سيج",1,1,"قطن متوسط أو مبطن"],
+["البناطيل",218,"زيتي",1,1,"قطن تويل"]
 ].map(([category,id,color,qty,priority,material])=>({category,id,color,qty,priority,material,key:category+':'+id}));
 const h180Priority=['أساسي','مكمّل','اختياري'];
 const h180Season=t=>['صيفي','شتوي'].includes(t?.season)?t.season:'صيفي & شتوي';
 const h180Color=s=>hdNorm(s||'').replace(/\s+/g,' ').trim();
 const h194Matches=(r,x)=>(x.key===r.key||x.legacyKey===r.key)&&(h180Color(x.color)===h180Color(r.color)||(r.category==='الشرابات'&&r.color.split(/\s+و\s*/).map(h180Color).includes(h180Color(x.color))));
 const h180Count=(r,owned)=>owned.filter(x=>h194Matches(r,x)).length;
-const h182Colors={'أزرق فاتح':'#a0b9d0','بني فاتح':'#b68b61','أبيض × لبني':'linear-gradient(90deg,#fff 50%,#a9c8df 50%)','بيج وأسود':'linear-gradient(90deg,#c9b28e 50%,#171717 50%)','أبيض وأسود':'linear-gradient(90deg,#fff 50%,#171717 50%)','كحلي ورمادي وأسود':'linear-gradient(90deg,#172a48 33%,#92969c 33%,#92969c 66%,#171717 66%)','أبيض':'#fff','أسود':'#171717','كحلي':'#172a48','لبني':'#a9c8df','كريمي':'#f1e6cf','رمادي':'#92969c','بيج':'#c9b28e','نيلي غامق':'#233650','فحمي':'#41454d','زيتي':'#626745','بني':'#795139','فضي':'#bcc2cb'};
+const h182Colors={'وردي فاتح':'#dec0c5','سيج':'#a5b29c','نبيتي':'#722f42','أخضر غامق':'#304d3c','أزرق فاتح':'#a0b9d0','بني فاتح':'#b68b61','أبيض × لبني':'linear-gradient(90deg,#fff 50%,#a9c8df 50%)','بيج وأسود':'linear-gradient(90deg,#c9b28e 50%,#171717 50%)','أبيض وأسود':'linear-gradient(90deg,#fff 50%,#171717 50%)','كحلي ورمادي وأسود':'linear-gradient(90deg,#172a48 33%,#92969c 33%,#92969c 66%,#171717 66%)','أبيض':'#fff','أسود':'#171717','كحلي':'#172a48','لبني':'#a9c8df','كريمي':'#f1e6cf','رمادي':'#92969c','بيج':'#c9b28e','نيلي غامق':'#233650','فحمي':'#41454d','زيتي':'#626745','بني':'#795139','فضي':'#bcc2cb'};
 const h184Key='hendam-essentials-excluded-v1';
 let h184Edit=false;
 const h184Id=r=>r.key+'|'+r.color;
 function h184Excluded(){try{const a=JSON.parse(localStorage.getItem(h184Key)||'[]');return new Set(Array.isArray(a)?a:[])}catch{return new Set()}}
 function h184Save(a){try{localStorage.setItem(h184Key,JSON.stringify([...a]));return true}catch{alert('تعذر حفظ التعديل');return false}}
-const h185Photos={"1|أسود":"essential-001-black.webp","3|كحلي":"essential-003-navy.webp","21|كريمي":"essential-021-cream.webp","206|كحلي":"essential-206-navy.webp","323|بيج":"essential-323-beige.webp","8|أبيض":"essential-008-white.webp","15|رمادي":"essential-015-gray.webp","24|رمادي":"essential-024-gray.webp","101|كحلي":"essential-101-navy.webp","106|فحمي":"essential-106-charcoal.webp","204|فحمي":"essential-204-charcoal.webp","211|نيلي غامق":"essential-211-indigo.webp","215|رمادي":"essential-215-gray.webp","216|كريمي":"essential-216-cream.webp","218|بيج":"essential-218-beige.webp","401|فضي":"essential-401-silver.webp","501|أسود":"essential-501-black.webp","502|بني":"essential-502-brown.webp","515|أسود":"essential-515-black.webp","601|كحلي":"essential-601-navy.webp","111|زيتي":"essential-111-olive.webp","202|رمادي":"essential-202-gray.webp"};
+const h185Photos={"206|زيتي":"essential-206-olive.webp","7|وردي فاتح":"essential-007-pale-pink.webp","8|لبني":"essential-008-light-blue.webp","8|سيج":"essential-008-sage.webp","3|نبيتي":"essential-003-burgundy.webp","3|أخضر غامق":"essential-003-forest-green.webp","1|زيتي":"essential-001-olive.webp","1|نبيتي":"essential-001-burgundy.webp","15|نبيتي":"essential-015-burgundy.webp","15|أخضر غامق":"essential-015-forest-green.webp","24|سيج":"essential-024-sage.webp","218|زيتي":"essential-218-olive.webp","1|أسود":"essential-001-black.webp","3|كحلي":"essential-003-navy.webp","21|كريمي":"essential-021-cream.webp","206|كحلي":"essential-206-navy.webp","323|بيج":"essential-323-beige.webp","8|أبيض":"essential-008-white.webp","15|رمادي":"essential-015-gray.webp","24|رمادي":"essential-024-gray.webp","101|كحلي":"essential-101-navy.webp","106|فحمي":"essential-106-charcoal.webp","204|فحمي":"essential-204-charcoal.webp","211|نيلي غامق":"essential-211-indigo.webp","215|رمادي":"essential-215-gray.webp","216|كريمي":"essential-216-cream.webp","218|بيج":"essential-218-beige.webp","401|فضي":"essential-401-silver.webp","501|أسود":"essential-501-black.webp","502|بني":"essential-502-brown.webp","515|أسود":"essential-515-black.webp","601|كحلي":"essential-601-navy.webp","111|زيتي":"essential-111-olive.webp","202|رمادي":"essential-202-gray.webp"};
 const h190Verified={"1|أبيض":"001-crew-neck-tshirt.webp","6|أبيض":"006-dress-shirt.webp","7|لبني":"007-oxford-shirt.webp","206|بيج":"206-chinos.webp","318|أبيض":"318-minimalist-leather-sneakers.webp","307|بني":"307-penny-loafer.webp","301|أسود":"301-oxford.webp","312|بني":"312-chelsea-boots.webp"};
 const h195Photos={"112|بيج":"112-harrington-jacket.webp","207|بني":"207-corduroy-trousers.webp","212|أزرق فاتح":"212-light-wash-jeans.webp","220|كحلي":"220-swim-shorts.webp","302|بني":"302-derby.webp","518|بني":"518-bifold-wallet.webp","324|بني":"324-leather-sandals.webp","322|كحلي":"322-boat-shoes.webp","507|كحلي":"507-silk-tie.webp","510|أبيض":"510-pocket-square.webp","313|بني فاتح":"essential-313-light-brown.webp","321|رمادي":"essential-321-gray.webp","524|بيج":"essential-524-beige.webp","701|بيج وأسود":"essential-701-beige-black.webp","702|أبيض وأسود":"essential-702-white-black.webp","704|أبيض":"essential-704-white.webp","1|كحلي":"essential-001-navy.webp","3|أبيض":"essential-003-white.webp","7|أبيض":"essential-007-white.webp","6|أبيض × لبني":"essential-006-white-light-blue-striped.webp","17|كحلي":"essential-017-navy.webp","13|أسود":"essential-013-black.webp","115|زيتي":"essential-115-olive.webp","601|فحمي":"essential-601-charcoal.webp","703|كحلي ورمادي وأسود":"essential-703-navy-gray-black.webp"};
 const h185Photo=r=>h195Photos[r.id+'|'+r.color]||h185Photos[r.id+'|'+r.color]||h190Verified[r.id+'|'+r.color]||'';
@@ -158,4 +171,12 @@ const h191CSS=document.createElement('style');h191CSS.textContent=`
 #app .h182-product .h182-season{margin-top:5px!important}
 #app .h182-product .h182-title:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 `;document.head.append(h191CSS);
+
+/* v206: expose curated colors and exact variant photos to the wardrobe and outfit builder. */
+for(const r of h180Essentials){const t=hdGet(r.key);if(t&&!hdTerms(t.colors).includes(r.color)&&r.category!=='الشرابات')t.colors=[...hdTerms(t.colors),r.color].join('، ')}
+const h206PersonalPhoto=hdPersonalPhoto;
+hdPersonalPhoto=function(r){const v=h180Essentials.find(x=>x.key===r.key&&h180Color(x.color)===h180Color(r.color)),src=v&&h185Photo(v);return !hdPhotoData(r.photo)&&src?'<img class="hd-image" src="'+hdEsc(src)+'" loading="lazy" alt="'+hdEsc(r.name+' · '+r.color)+'">':h206PersonalPhoto(r)};
+const h206Candidates=hdCandidates;
+hdCandidates=function(slot,cfg=hdOutCfg){const a=h206Candidates(slot,cfg);if(slot==='scent'||cfg.only==='owned')return a;const category=hdOutSlots.find(s=>s[0]===slot)?.[2];for(const v of h180Essentials){if(v.category!==category||v.priority===2||!h185Photo(v)||h184Excluded().has(h184Id(v)))continue;const t=hdGet(v.key);if(!t||!a.some(r=>r.key===v.key)||a.some(r=>r.key===v.key&&r.color===v.color))continue;const base=a.find(r=>r.key===v.key);a.push({...base,id:v.key+'|'+v.color,owned:false,photo:'',color:v.color,score:(t.code===cfg.formal?4:0)+(hdSeasonOK(t,cfg)?3:0)+(cfg.color===v.color?2:0)})}return a.sort((x,y)=>y.score-x.score)};
+
 render();
