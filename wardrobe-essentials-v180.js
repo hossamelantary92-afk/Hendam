@@ -36,7 +36,7 @@ const h180Essentials=[
 const h180Priority=['أساسي','مكمّل','اختياري'];
 const h180Season=t=>['صيفي','شتوي'].includes(t?.season)?t.season:'صيفي & شتوي';
 const h180Color=s=>hdNorm(s||'').replace(/\s+/g,' ').trim();
-const h194Matches=(r,x)=>(x.key===r.key||x.legacyKey===r.key)&&(h180Color(x.color)===h180Color(r.color)||(r.category==='الشرابات'&&r.color.split(' و').flatMap(c=>c.split('و')).map(h180Color).includes(h180Color(x.color))));
+const h194Matches=(r,x)=>(x.key===r.key||x.legacyKey===r.key)&&(h180Color(x.color)===h180Color(r.color)||(r.category==='الشرابات'&&r.color.split(/\s+و\s*/).map(h180Color).includes(h180Color(x.color))));
 const h180Count=(r,owned)=>owned.filter(x=>h194Matches(r,x)).length;
 const h182Colors={'أزرق فاتح':'#a0b9d0','بني فاتح':'#b68b61','أبيض × لبني':'linear-gradient(90deg,#fff 50%,#a9c8df 50%)','بيج وأسود':'linear-gradient(90deg,#c9b28e 50%,#171717 50%)','أبيض وأسود':'linear-gradient(90deg,#fff 50%,#171717 50%)','كحلي ورمادي وأسود':'linear-gradient(90deg,#172a48 33%,#92969c 33%,#92969c 66%,#171717 66%)','أبيض':'#fff','أسود':'#171717','كحلي':'#172a48','لبني':'#a9c8df','كريمي':'#f1e6cf','رمادي':'#92969c','بيج':'#c9b28e','نيلي غامق':'#233650','فحمي':'#41454d','زيتي':'#626745','بني':'#795139','فضي':'#bcc2cb'};
 const h184Key='hendam-essentials-excluded-v1';
