@@ -46,6 +46,12 @@ function h119RawPairs(id,fit='straight'){
   const result=[...new Set(ids)].filter(n=>n!==id&&h119Item(n)&&!(own&&n>=own[0]&&n<=own[1]&&own[0]!==401));
   h119PairCache.set(cacheKey,result);return result;
 }
+/* v229: conservative material and pattern preferences; never infer a pattern from a color alone. */
+function h229Traits(id,color,t){const v=h227Exact(id,color);const m=String(v?.material||t?.material||'');const name=String(t?.ar||'')+' '+String(t?.en||'');const pattern=/مخطط|striped|stripe/i.test(String(color))?'stripe':/كاروه|مربعات|check|plaid|gingham/i.test(name)?'check':/مخطط|striped|stripe/i.test(name)?'stripe':'plain';
+const heavy=/صوف ثقيل|كشمير|فلانيل|كوردروي|فرو|flannel|corduroy|cashmere/i.test(m+' '+name)||[106,107,109,110,120].includes(Number(id));
+const linen=/كتان|linen|seersucker/i.test(m+' '+name);const knit=/تريكو|knit|sweater|cardigan/i.test(m+' '+name);const sport=[215,321,408,409,410].includes(Number(id));return {pattern,heavy,linen,knit,sport}}
+function h229Pair(a,b){let n=0;if(a.pattern!=='plain'&&b.pattern!=='plain')n-=7;else if(a.pattern!==b.pattern)n+=2;if(a.heavy&&b.linen||b.heavy&&a.linen)n-=6;if(a.linen&&b.linen)n+=2;if(a.knit&&b.heavy||b.knit&&a.heavy)n+=2;if(a.sport&&b.sport)n+=2;return n}
+function h229Look(parts){const traits=parts.map(([id,c])=>h229Traits(id,c,h119Item(id)));let score=0;for(let i=0;i<traits.length;i++)for(let j=i+1;j<traits.length;j++)score+=h229Pair(traits[i],traits[j]);const notes=[];if(traits.some(x=>x.pattern!=='plain'))notes.push(traits.filter(x=>x.pattern!=='plain').length>1?'لو هتجمع نقشات، خليك مع مقاسات مختلفة وألوان هادية.':'خلّي باقي القطع السادة توازن النقشة.');if(traits.some(x=>x.heavy)&&traits.some(x=>x.linen))notes.push('راجع توافق وزن الخامات والجو قبل اللبس.');else if(traits.some(x=>x.linen))notes.push('الكتان الخفيف مناسب للجو الدافي.');else if(traits.some(x=>x.knit)&&traits.some(x=>x.heavy))notes.push('التريكو مع الخامات الأثقل مناسب للطبقات في البرد.');return {score,notes}}
 function h119TypeScore(anchor,id,fit='straight'){
   const a=h119Item(anchor),b=h119Item(id);
   if(!a||!b)return 0;
@@ -69,7 +75,7 @@ function h119Ranked(anchor,ids,tone,fit='straight'){
   return ids.map(id=>{
     const matches=h227Matches(tone,id),exact=matches.filter(c=>h227Exact(id,c));
     const colors=exact.length?[...exact,...matches.filter(c=>!h227Exact(id,c))]:matches;
-    const type=h119TypeScore(anchor,id,fit),rank=colors.length?Math.max(...colors.map(c=>h227Rank(tone,c))):0;
+    const anchorTraits=h229Traits(anchor,tone,h119Item(anchor));const type=h119TypeScore(anchor,id,fit)+(colors.length?Math.max(...colors.map(c=>h229Pair(anchorTraits,h229Traits(id,c,h119Item(id))))):0),rank=colors.length?Math.max(...colors.map(c=>h227Rank(tone,c))):0;
     return {id,colors,type,rank,score:type+rank*2+(exact.length?3:0)};
   }).sort((a,b)=>b.score-a.score||a.id-b.id);
 }
@@ -124,7 +130,7 @@ function h119ChooseColor(id,tone,previous=[],option=0){
   const photographed=candidates.filter(c=>h227Exact(id,c));
   const list=photographed.length?photographed:candidates.length?candidates:colors;
   if(!list.length)return ref||'';
-  const score=c=>h227Rank(tone,c)*4+previous.reduce((n,p)=>n+h227Rank(p,c),0)*1.2+(h227Exact(id,c)?5:c===ref?2:0)+(c!==tone?1:0);
+  const score=c=>h227Rank(tone,c)*4+previous.reduce((n,p)=>n+h227Rank(p,c),0)*1.2-(/مخطط/.test(c)&&[tone,...previous].some(p=>/مخطط/.test(p))?8:0)+(h227Exact(id,c)?5:c===ref?2:0)+(c!==tone?1:0);
   const ordered=list.slice().sort((a,b)=>score(b)-score(a));
   const color=ordered[Math.min(option,ordered.length-1)]||ordered[0];
   if(h119ColorChoiceCache.size>2000)h119ColorChoiceCache.clear();
@@ -140,7 +146,7 @@ function h119Outfits(anchor,tone,fit='straight'){
     const ids=parts.map(x=>x[0]);if(new Set(ids).size!==ids.length)return;
     const key=ids.slice().sort((a,b)=>a-b).join('-');
     if(seen.has(key))return;
-    seen.add(key);out.push({parts,label,reason,score,full});
+    const quality=h229Look(parts);seen.add(key);out.push({parts,label,reason:[reason,...quality.notes].join(' '),score:score+quality.score,full});
   };
   // Exact visual examples: never pretend a differently colored photo matches.
   if(role!=='detail'){
