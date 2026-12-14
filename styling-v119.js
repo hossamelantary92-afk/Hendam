@@ -61,6 +61,10 @@ function h231Code(cfg={}){if(cfg.occasion==='مناسبة رسمية'||cfg.forma
 function h231Piece(id,code){id=Number(id);const casual=[23,24,25,215,218,219,220,319,320,321,324,325,408,409,410,524],dress=[6,201,204,301,302,315,401,501,507],smart=[3,7,21,101,206,307,308,310,313,318];if(code==='formal')return casual.includes(id)?-20:dress.includes(id)?7:0;if(code==='business')return casual.includes(id)?-12:[6,7,101,201,202,204,206,301,302,307,401,501,502].includes(id)?6:0;if(code==='evening')return [220,321,324,325].includes(id)?-14:[6,13,101,204,301,302,401].includes(id)?4:0;if(code==='smart')return smart.includes(id)?5:[220,321,324,325].includes(id)?-8:0;if(code==='casual')return [1,3,23,24,25,206,211,212,215,318,319,320,321].includes(id)?4:0;return 0}
 function h231GuideCode(profile){return ({formal:'formal',smart:'smart',casual:'casual',sport:'casual',summer:'casual',beach:'beach'})[profile]||'smart'}
 function h231Note(code){return ({formal:'لو الدعوة رسمية ببدلة، القميص والحذاء وحدهم مش بديل عنها. راجع كود الدعوة.',business:'راعي سياسة اللبس في الشغل؛ الجينز والسنيكرز مش مناسبين لكل مكان.',evening:'لبس المساء حسب المكان والدعوة، ومش شرط يكون بلاك تاي.',smart:'خلي الإطلالة مرتبة من غير مبالغة في الرسمية.',casual:'الأولوية للراحة مع شكل مرتب.',beach:'اختار خامات خفيفة وحذاء مناسب للمصيف.'})[code]||''}
+/* v232: layering rules favor compatible bulk, weather and occasion. */
+function h232Layer(top,outer){top=Number(top);outer=Number(outer);if(!top||!outer)return 0;const tailored=[101,102,103,104,105],coats=[106,107,109,110,120,121,122],hood=[23,24,25];if(tailored.includes(outer))return hood.includes(top)?-12:[6,7,13,15,21].includes(top)?6:0;if(coats.includes(outer))return [13,15,17,20,23,24,25].includes(top)?5:[8,9].includes(top)?-6:0;if([111,112,113,114,115,116,117,118,119,123,124].includes(outer))return [1,3,7,13,15,21].includes(top)?4:hood.includes(top)?-2:0;return 0}
+function h232Weather(outer,weather,code){outer=Number(outer);if(weather==='حار')return [106,107,109,110,120,121,122].includes(outer)?-30:[101,102,115].includes(outer)?0:-8;if(weather==='بارد')return [106,107,109,110,120,121,122,123].includes(outer)?8:[101,102,112,115,116].includes(outer)?-3:0;if(code==='formal'||code==='business')return [101,102,104,106,109].includes(outer)?5:0;return [111,112,115,113].includes(outer)?3:0}
+function h232Look(parts){const top=parts.find(([id])=>h119Role(id)==='top'),outer=parts.find(([id])=>h119Role(id)==='outer');if(!top||!outer)return {score:0,note:''};const score=h232Layer(top[0],outer[0]);return {score,note:score<0?'راجع مساحة الجاكيت ووزن القطعة تحته عشان الطبقات متبقاش مكتومة.':'خلي الطبقة الخارجية أوسع بالقدر الكافي للحركة، وراجع وزن الخامات حسب الجو.'}}
 function h119TypeScore(anchor,id,fit='straight'){
   const a=h119Item(anchor),b=h119Item(id);
   if(!a||!b)return 0;
@@ -78,7 +82,7 @@ function h119TypeScore(anchor,id,fit='straight'){
   if(anchor===220&&[324,325,323,9,8].includes(id))score+=14;
   if(anchor===215&&[23,24,25,319,321,318].includes(id))score+=8;
   if(h119Denim(anchor)&&fit==='wide'&&[319,316,317,5,23,24].includes(id))score+=4;
-  return score+h230Pair(anchor,id,h119Denim(anchor)?fit:'')+h231Piece(id,h231GuideCode(h119Profile(anchor)));
+  return score+h230Pair(anchor,id,h119Denim(anchor)?fit:'')+h231Piece(id,h231GuideCode(h119Profile(anchor)))+(h119Role(anchor)==='top'&&h119Role(id)==='outer'?h232Layer(anchor,id):h119Role(anchor)==='outer'&&h119Role(id)==='top'?h232Layer(id,anchor):0);
 }
 function h119Ranked(anchor,ids,tone,fit='straight'){
   return ids.map(id=>{
@@ -155,7 +159,7 @@ function h119Outfits(anchor,tone,fit='straight'){
     const ids=parts.map(x=>x[0]);if(new Set(ids).size!==ids.length)return;
     const key=ids.slice().sort((a,b)=>a-b).join('-');
     if(seen.has(key))return;
-    const quality=h229Look(parts),proportion=h230Look(parts,anchor,fit),dress=h231GuideCode(profile);seen.add(key);out.push({parts,label,reason:[reason,...quality.notes,proportion.note,h231Note(dress)].filter(Boolean).join(' '),score:score+quality.score+proportion.score+parts.reduce((n,[id])=>n+(id===anchor?0:h231Piece(id,dress)),0),full});
+    const quality=h229Look(parts),proportion=h230Look(parts,anchor,fit),dress=h231GuideCode(profile),layering=h232Look(parts);seen.add(key);out.push({parts,label,reason:[reason,...quality.notes,proportion.note,layering.note,h231Note(dress)].filter(Boolean).join(' '),score:score+quality.score+proportion.score+layering.score+parts.reduce((n,[id])=>n+(id===anchor?0:h231Piece(id,dress)),0),full});
   };
   // Exact visual examples: never pretend a differently colored photo matches.
   if(role!=='detail'){
@@ -209,6 +213,7 @@ function h119Outfits(anchor,tone,fit='straight'){
           for(const id of ids){const color=id===anchor?tone:h119ChooseColor(id,tone,used);parts.push([id,color]);used.push(color)}
           const score=core.reduce((n,x)=>n+(x===anchor?0:h119TypeScore(anchor,x,fit)),0)+core.reduce((n,x)=>n+(pool[h119Role(x)]?.indexOf(x)>=0?7:0),0);
           add(parts,pool.label,pool.reason,score);
+          if(role==='top'&&!core.includes(220)){const layers=direct.filter(x=>h119Role(x)==='outer'&&h232Layer(top,x)>0&&h119PairOK(top,x,fit)&&h119PairOK(bottom,x,fit)).sort((a,b)=>h232Layer(top,b)-h232Layer(top,a));const layer=layers[0];if(layer){const color=h119ChooseColor(layer,tone,used);add([...parts,[layer,color]],pool.label+' · طبقات','لو الجو يسمح، الطبقة الخارجية تكمل الطقم.',score+1);}}
         }
       }
     }
@@ -216,7 +221,7 @@ function h119Outfits(anchor,tone,fit='straight'){
   // Different core silhouettes first; at most three sound educational suggestions.
   const sorted=out.sort((a,b)=>b.score-a.score);
   const selected=[],cores=new Set();
-  for(const x of sorted){const core=x.parts.filter(([id])=>['top','bottom','shoe','suit'].includes(h119Role(id))).map(([id])=>id).join('-');if(!cores.has(core)){selected.push(x);cores.add(core)}if(selected.length===3)break;}
+  for(const x of sorted){const core=x.parts.filter(([id])=>['top','bottom','shoe','suit','outer'].includes(h119Role(id))).map(([id])=>id).join('-');if(!cores.has(core)){selected.push(x);cores.add(core)}if(selected.length===3)break;}
   return selected;
 }
 const h119PreviewCache=new Map();
