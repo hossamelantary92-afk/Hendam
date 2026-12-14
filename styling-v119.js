@@ -67,9 +67,10 @@ function h119TypeScore(anchor,id,fit='straight'){
 }
 function h119Ranked(anchor,ids,tone,fit='straight'){
   return ids.map(id=>{
-    const colors=h227Matches(tone,id);
+    const matches=h227Matches(tone,id),exact=matches.filter(c=>h227Exact(id,c));
+    const colors=exact.length?[...exact,...matches.filter(c=>!h227Exact(id,c))]:matches;
     const type=h119TypeScore(anchor,id,fit),rank=colors.length?Math.max(...colors.map(c=>h227Rank(tone,c))):0;
-    return {id,colors,type,rank,score:type+rank*2};
+    return {id,colors,type,rank,score:type+rank*2+(exact.length?3:0)};
   }).sort((a,b)=>b.score-a.score||a.id-b.id);
 }
 const h119StylePools={
@@ -120,7 +121,8 @@ function h119ChooseColor(id,tone,previous=[],option=0){
   const ck=id+':'+tone+':'+previous.join(',')+':'+option;
   if(h119ColorChoiceCache.has(ck))return h119ColorChoiceCache.get(ck);
   const ref=h119Ref(id),colors=h119Tones(id),candidates=h227Matches(tone,id);
-  const list=candidates.length?candidates:colors;
+  const photographed=candidates.filter(c=>h227Exact(id,c));
+  const list=photographed.length?photographed:candidates.length?candidates:colors;
   if(!list.length)return ref||'';
   const score=c=>h227Rank(tone,c)*4+previous.reduce((n,p)=>n+h227Rank(p,c),0)*1.2+(h227Exact(id,c)?5:c===ref?2:0)+(c!==tone?1:0);
   const ordered=list.slice().sort((a,b)=>score(b)-score(a));
@@ -344,11 +346,14 @@ function h119Nearest(hex){
 function h119WheelExamples(palette,mode){
   h227PaletteSync();if(!palette.length)return '';
   const tone=h119Nearest(palette[0].hex);
-  const ids=[...new Set(h180Essentials.filter(r=>h227Label(r)===tone&&h185Photo(r)).map(r=>r.id))].slice(0,3);
-  const exact=ids.length?ids:[3,7,21];
   const match=palette.map(x=>h119Nearest(x.hex));
-  const samples=exact.map(id=>{
-    const pal=h119Tones(id),chosen=pal.includes(tone)?tone:h119ChooseColor(id,tone);
+  const rgb=h=>h.slice(1).match(/../g).map(x=>parseInt(x,16));
+  const distance=(a,b)=>rgb(a).reduce((n,x,i)=>n+(x-rgb(b)[i])**2,0);
+  const available=h180Essentials.filter(r=>h185Photo(r)&&/^#[0-9a-f]{6}$/i.test(h224Swatch(r)||'')&&['top','bottom','outer','shoe','suit'].includes(h119Role(r.id)));
+  const chosenRows=[],used=new Set();
+  for(const target of palette.slice(0,4)){if(!/^#[0-9a-f]{6}$/i.test(target.hex||''))continue;const sorted=available.filter(r=>!used.has(r.id)).sort((a,b)=>distance(h224Swatch(a),target.hex)-distance(h224Swatch(b),target.hex));if(sorted.length){chosenRows.push(sorted[0]);used.add(sorted[0].id)}}
+  const samples=chosenRows.map(r=>{
+    const id=r.id,chosen=h227Label(r);
     return '<button data-h119-guide-item="'+id+'" data-h119-guide-tone="'+h119E(chosen)+'">'+h119Preview(id,chosen)+'<b>'+h119E(h119Item(id).ar)+'</b>'+h119Swatch(chosen)+'</button>'
   }).join('');
   const examples=h119LooksFlat.map(x=>({x,score:x.parts.filter(([,c])=>match.includes(c)).length})).filter(x=>x.score>=2).sort((a,b)=>b.score-a.score).slice(0,2);
