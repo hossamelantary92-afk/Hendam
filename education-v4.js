@@ -516,15 +516,15 @@ const h116Css=document.createElement('style');h116Css.textContent='.h116-menu{di
 
 /* v117: illustrated practical fabric and silhouette lessons. */
 const h117Texture=[
-['القطن والتريكو','Cotton & Knitwear',[1,17,206],'تيشيرت أبيض قطني + كارديجان كحلي + تشينو بيج.','القطن الناعم يوازن ملمس التريكو، والتشينو بيدي شكل مرتب من غير رسمية زيادة.','لو التريكو سميك اختار تيشيرت خفيف؛ في الحر استبدل الكارديجان ببولو تريكو خفيف.'],
-['الكتان والسويد','Linen & Suede',[8,206,310],'قميص كتان كريمي + تشينو زيتي + لوفر سويد بني.','الكتان والسويد ملمسهم مطفي وطبيعي، فبيكملوا بعض في طقم صيفي هادي.','بلاش سويد في المطر؛ ممكن تستخدم لوفر جلد مطفي.'],
+['القطن والتريكو','Cotton & Knitwear',[1,17,206],'تيشيرت أبيض قطني + كارديجان بيج + تشينو بيج.','القطن الناعم يوازن ملمس التريكو، والتشينو بيدي شكل مرتب من غير رسمية زيادة.','لو التريكو سميك اختار تيشيرت خفيف؛ في الحر استبدل الكارديجان ببولو تريكو خفيف.'],
+['الكتان والسويد','Linen & Suede',[8,206,310],'قميص كتان أبيض + تشينو زيتي + لوفر سويد بني.','الكتان والسويد ملمسهم مطفي وطبيعي، فبيكملوا بعض في طقم صيفي هادي.','بلاش سويد في المطر؛ ممكن تستخدم لوفر جلد مطفي.'],
 ['الدنيم والقطن','Denim & Cotton',[211,7,318],'جينز نيلي غامق + قميص أكسفورد لبني + سنيكرز أبيض.','الدنيم متماسك والأكسفورد ملمسه واضح لكن أخف؛ الحذاء البسيط بيحافظ على الطابع اليومي.','لو عايز شكل أهدى اختار جينز سادة من غير تقطيع أو غسيل مبالغ فيه.'],
 ['الصوف والتريكو','Wool & Knitwear',[201,13,312],'بنطلون صوف فحمي + هاي كول كريمي + تشيلسي بني غامق.','الصوف المفصل يوازن نعومة التريكو، والجلد يضيف تحديد للطقم.','اختار تريكو رفيع مع البليزر المفصل؛ السميك محتاج جاكيت أوسع.'],
 ['الجلد والدنيم','Leather & Denim',[117,211,1],'جاكيت جلد أسود + جينز غامق + تيشيرت أبيض.','لمعة الجلد البسيطة بتبان أكتر جنب الدنيم والقطن المطفي.','لو الجاكيت فيه تفاصيل كتير خلي التيشيرت والجينز سادة.'],
-['الكوردروي والتريكو','Corduroy & Knitwear',[207,15,310],'بنطلون كوردروي بني + بلوفر كريمي + لوفر سويد.','الخطوط البارزة في الكوردروي مع التريكو الناعم بتدي عمق حتى لو الألوان قريبة.','اختار تريكو بسيط بدل نقشة كبيرة لو البنطلون ملمسه قوي.'],
-['التويد والقطن','Tweed & Cotton',[105,7,206],'جاكيت تويد بني + قميص أكسفورد أبيض + تشينو بيج.','التويد هو القطعة صاحبة الملمس البارز، والقطن الهادي بيوازنها.','التويد التقيل أنسب للبرد؛ في الجو الدافي اختار سبورت كوت أخف.'],
+['الكوردروي والتريكو','Corduroy & Knitwear',[207,15,310],'بنطلون كوردروي بني + بلوفر رمادي + لوفر سويد.','الخطوط البارزة في الكوردروي مع التريكو الناعم بتدي عمق حتى لو الألوان قريبة.','اختار تريكو بسيط بدل نقشة كبيرة لو البنطلون ملمسه قوي.'],
+['التويد والقطن','Tweed & Cotton',[105,7,206],'جاكيت تويد بني + قميص أكسفورد لبني + تشينو بيج.','التويد هو القطعة صاحبة الملمس البارز، والقطن الهادي بيوازنها.','التويد التقيل أنسب للبرد؛ في الجو الدافي اختار سبورت كوت أخف.'],
 ['الصوف والجلد الناعم','Wool & Smooth Leather',[601,6,301],'بدلة كحلي صوف ناعم + قميص أبيض + أوكسفورد أسود.','الخامات الملساء والتفصيل النظيف بيحافظوا على الرسمية.','في المناسبات الرسمية جدًا ابعد عن السنيكرز والسويد الخشن.'],
-['الخامات الرياضية','Sportswear',[25,215,321],'هودي رمادي + جوجرز فحمي + حذاء رياضي أبيض.','الخامات المرنة والمريحة متقاربة في الاستخدام والطابع.','لو عايز Smart Casual بدّل الجوجرز بتشينو والحذاء الرياضي بسنيكرز بسيط، حسب المناسبة.']
+['الخامات الرياضية','Sportswear',[25,215,321],'هودي رمادي + جوجرز رمادي + حذاء رياضي أبيض.','الخامات المرنة والمريحة متقاربة في الاستخدام والطابع.','لو عايز Smart Casual بدّل الجوجرز بتشينو والحذاء الرياضي بسنيكرز بسيط، حسب المناسبة.']
 ];
 const h117Fit=[
 ['قصة مستقيمة مع قصة معتدلة','Regular & Straight',[3,206,308],'بولو Regular Fit + تشينو Straight Fit + لوفر.','ده أساس سهل لمعظم الأطقم: القطعة العلوية مش لازقة والبنطلون نازل بخط متوازن.','اتأكد إن الكتف في مكانه وإن البنطلون مش متجمع فوق الحذاء.'],
@@ -537,10 +537,50 @@ const h117Fit=[
 ['حجم الحذاء بالنسبة للبنطلون','Footwear Proportion',[206,318,316],'تشينو معتدل مع سنيكرز بسيط، أو بنطلون أوسع مع بوت حجمه أكبر.','الحذاء الضخم مع بنطلون ضيق جدًا ممكن يعمل فرق واضح في الحجم.','مش قاعدة منع؛ لو ده ستايل مقصود جرّب الطقم قدام المراية.'],
 ['الطبقات والجاكيت','Layering & Silhouette',[13,101,201],'هاي كول رفيع + بليزر + بنطلون صوف.','الطبقة الداخلية أخف، والخارجية فيها مساحة للحركة؛ خطوط الجاكيت بتفضل واضحة.','لو الجاكيت بيشد عند الصدر أو الكتف مع التريكو، اختار خامة أرفع أو قصة أوسع.']
 ];
-function h117Show(kind){const p=hePanel();if(!p)return;const fit=kind==='fit',list=fit?h117Fit:h117Texture;const intro=fit?'القصة والطول والاتساع بيغيروا شكل الطقم حتى لو الألوان مظبوطة. اتعلّم توازن القطع من غير قواعد جامدة.':'الخامة مش بس اسم القماش؛ الملمس والوزن واللمعان بيفرقوا في شكل الطقم ورسمية المناسبة.';p.innerHTML='<article class="hd-card he-article h117 '+(fit?'h117-fit':'h117-texture')+'"><h2>'+(fit?'فن تنسيق القصّات':'فن مزج الخامات')+'</h2><p class="h117-intro">'+intro+'</p>'+(fit?'<details class="h117-toc"><summary>محتويات الدليل · '+list.length+' أمثلة</summary>'+list.map((x,i)=>'<a href="#h117-'+i+'">'+heEsc(x[0])+'</a>').join('')+'</details>':'')+list.map((x,i)=>'<section id="h117-'+i+'"><small class="h117-en" lang="en" dir="ltr">'+heEsc(x[1])+'</small><h3>'+heEsc(x[0])+'</h3>'+heBoard(x[2])+'<p><b>جرّب:</b> '+heEsc(x[3])+'</p><p><b>ليه ناجح؟</b> '+heEsc(x[4])+'</p><p class="h117-tip"><b>خلي بالك:</b> '+heEsc(x[5])+'</p></section>').join('')+'<p class="hd-muted h117-note">صور القطع مرجعية للأنواع، مش صور فوتوغرافية للأطقم المكتوبة أو تأكيد للقصة والخامة المعروضة.</p></article>';p.querySelectorAll('.h117-toc a').forEach(el=>el.onclick=e=>{e.preventDefault();const dest=p.querySelector(el.getAttribute('href'));el.closest('details').open=false;dest?.scrollIntoView({behavior:'smooth',block:'start'})});window.scrollTo(0,0)}
+function h117Show(kind){const p=hePanel();if(!p)return;const fit=kind==='fit',list=fit?h117Fit:h117Texture;const intro=fit?'القصة والطول والاتساع بيغيروا شكل الطقم حتى لو الألوان مظبوطة. اتعلّم توازن القطع من غير قواعد جامدة.':'الخامة مش بس اسم القماش؛ الملمس والوزن واللمعان بيفرقوا في شكل الطقم ورسمية المناسبة.';p.innerHTML='<article class="hd-card he-article h117 '+(fit?'h117-fit':'h117-texture')+'"><h2>'+(fit?'فن تنسيق القصّات':'فن مزج الخامات')+'</h2><p class="h117-intro">'+intro+'</p>'+(fit?'<details class="h117-toc"><summary>محتويات الدليل · '+list.length+' أمثلة</summary>'+list.map((x,i)=>'<a href="#h117-'+i+'">'+heEsc(x[0])+'</a>').join('')+'</details>':'')+list.map((x,i)=>'<section id="h117-'+i+'"><small class="h117-en" lang="en" dir="ltr">'+heEsc(x[1])+'</small><h3>'+heEsc(x[0])+'</h3>'+(fit?heBoard(x[2]):h238Board(x,i))+'<p><b>جرّب:</b> '+heEsc(x[3])+'</p><p><b>ليه ناجح؟</b> '+heEsc(x[4])+'</p><p class="h117-tip"><b>خلي بالك:</b> '+heEsc(x[5])+'</p></section>').join('')+'<p class="hd-muted h117-note">صور القطع مرجعية للأنواع، مش صور فوتوغرافية للأطقم المكتوبة أو تأكيد للقصة والخامة المعروضة.</p></article>';p.querySelectorAll('.h117-toc a').forEach(el=>el.onclick=e=>{e.preventDefault();const dest=p.querySelector(el.getAttribute('href'));el.closest('details').open=false;dest?.scrollIntoView({behavior:'smooth',block:'start'})});window.scrollTo(0,0)}
 const h117OldArticle=heArticle;heArticle=function(id){if(id==='texture'||id==='fit'){h117Show(id);return}h117OldArticle(id)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-h116-texture],[data-h117-fit]');if(!b)return;e.stopImmediatePropagation();h117Show(b.hasAttribute('data-h117-fit')?'fit':'texture')},true);
 const h117Style=document.createElement('style');h117Style.textContent='.h117>h2{font-size:21px;margin:0 0 6px}.h117-intro{font-size:13px;line-height:1.7;margin:5px 0 9px}.h117-toc{border:1px solid #c5a05955;border-radius:9px;padding:8px}.h117-toc summary{color:var(--gold);font-size:13px;cursor:pointer}.h117-toc a{display:block;color:var(--ink);font-size:12px;padding:6px;border-bottom:1px solid #c5a05922;text-decoration:none}.h117 section{padding:10px 0 3px;margin:8px 0;border-top:1px solid #c5a05944;scroll-margin-top:85px}.h117 section h3{color:var(--gold);font-size:16px;margin:3px 0 7px}.h117-en{display:block;color:var(--gold);font-size:10px;text-align:left;letter-spacing:.6px}.h117 section p{font-size:13px;line-height:1.75;margin:6px 0}.h117 .he-board img{object-fit:contain}.h117-tip{border-inline-start:2px solid #c5a059;padding:5px 8px;background:#c5a0590d;border-radius:5px}.h117-note{font-size:11px!important;line-height:1.5}';document.head.append(h117Style);
 
-/* Fabric examples: consistent cream presentation. */
-const h237FabricStyle=document.createElement('style');h237FabricStyle.textContent='.h117-texture .he-board{background:#f3eadc!important;padding:3px!important;gap:3px!important}.h117-texture .he-board>div{background:#f3eadc!important;border-radius:6px;overflow:hidden;isolation:isolate}.h117-texture .he-board img{background:#f3eadc!important;mix-blend-mode:multiply;aspect-ratio:3/4!important;object-fit:contain!important;border-radius:0!important}';document.head.append(h237FabricStyle);
+
+/* v238: local image normalization; preserve garment RGB, replace connected background only. */
+const h238ExactFiles={'8':'essential-008-white.webp','206:1':'essential-206-olive.webp','15':'essential-015-gray.webp','215':'essential-215-gray.webp','601':'essential-601-navy.webp'};
+const h238Cache=new Map();
+function h238Board(x,i){
+ return '<div class="he-board h238-board">'+x[2].map(id=>{
+ const t=heItem(id),file=h238ExactFiles[id+':'+i]||h238ExactFiles[id];
+ const src=file?'./'+file:(t&&hdImageMap[t.key||t.category+':'+t.id]);
+ return '<div>'+(src?'<img class="h238-photo" src="'+heEsc(src)+'" alt="'+heEsc(t?.ar||'')+'" data-h238-id="'+id+'" decoding="async" loading="lazy">':hePhoto(id))+'</div>';
+ }).join('')+'</div>';
+}
+function h238Normalize(img){
+ if(img.dataset.h238Done||!img.naturalWidth)return;
+ img.dataset.h238Done='1';
+ const key=img.currentSrc||img.src;
+ if(h238Cache.has(key)){img.src=h238Cache.get(key);return}
+ try{
+ const c=document.createElement('canvas'),w=320,h=Math.max(1,Math.round(320*img.naturalHeight/img.naturalWidth));
+ c.width=w;c.height=h;
+ const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,w,h);
+ const im=ctx.getImageData(0,0,w,h),d=im.data,n=w*h,seen=new Uint8Array(n),queue=new Int32Array(n);
+ const corners=[0,w-1,(h-1)*w,n-1].map(p=>Array.from(d.slice(p*4,p*4+3)));
+ const bg=corners.sort((a,b)=>a[0]+a[1]+a[2]-b[0]-b[1]-b[2])[2];
+ let head=0,tail=0;
+ function add(p){if(seen[p])return;const k=p*4,r=d[k],g=d[k+1],b=d[k+2];
+ if(d[k+3]>15&&(Math.max(Math.abs(r-bg[0]),Math.abs(g-bg[1]),Math.abs(b-bg[2]))>27||Math.abs((r-b)-(bg[0]-bg[2]))>17))return;
+ seen[p]=1;queue[tail++]=p;}
+ for(let x=0;x<w;x++){add(x);add((h-1)*w+x)}
+ for(let y=0;y<h;y++){add(y*w);add(y*w+w-1)}
+ while(head<tail){const p=queue[head++],x=p%w;if(x>0)add(p-1);if(x<w-1)add(p+1);if(p>=w)add(p-w);if(p<n-w)add(p+w)}
+ if(tail<n*.08||tail>n*.90)return;
+ let l=w,r=0,t=h,b=0;
+ for(let p=0;p<n;p++){if(seen[p]){d[p*4+3]=0;continue}const x=p%w,y=Math.floor(p/w);if(d[p*4+3]>32){l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y)}}
+ if(r<=l||b<=t)return;ctx.putImageData(im,0,0);
+ const out=document.createElement('canvas');out.width=240;out.height=272;const o=out.getContext('2d');o.fillStyle='#FAF9F6';o.fillRect(0,0,240,272);
+ const bw=r-l+1,bh=b-t+1,scale=Math.min(218/bw,244/bh);
+ o.drawImage(c,l,t,bw,bh,(240-bw*scale)/2,(272-bh*scale)/2,bw*scale,bh*scale);
+ const url=out.toDataURL('image/png');if(h238Cache.size<80)h238Cache.set(key,url);img.src=url;
+ }catch(e){/* Original remains visible if canvas is unavailable. */}
+}
+document.addEventListener('load',e=>{if(e.target?.classList?.contains('h238-photo'))h238Normalize(e.target)},true);
+const h238Css=document.createElement('style');h238Css.textContent='.h117-texture .h238-board{background:#FAF9F6!important;padding:3px!important;gap:3px!important}.h117-texture .h238-board>div{background:#FAF9F6!important;overflow:hidden;border-radius:5px}.h117-texture .h238-board img{display:block;width:100%;height:auto!important;aspect-ratio:15/17!important;object-fit:contain!important;background:#FAF9F6!important;mix-blend-mode:normal!important;border-radius:0!important}.h117-texture section:has(>.h117-en){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:8px}.h117-texture section:has(>.h117-en)>*{grid-column:1/-1}.h117-texture section:has(>.h117-en)>.h117-en{grid-column:2;grid-row:1;margin:0;font-size:10px}.h117-texture section:has(>.h117-en)>h3{grid-column:1;grid-row:1;margin:0 0 7px;font-size:15px}';document.head.append(h238Css);
