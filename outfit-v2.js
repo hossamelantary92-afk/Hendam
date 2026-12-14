@@ -50,7 +50,7 @@ function hdGenerate(cfg=hdOutCfg,old={},locks=new Set(),offset=0){
   if(locks.has(id)&&old[id]&&(cfg.only!=='owned'||old[id].owned)){next[id]=old[id];continue}
   if(id==='outer'&&cfg.weather==='حار'&&cfg.formal!=='رسمي'){next[id]=null;continue}
   const all=hdCandidates(id,cfg);
-  const pool=id==='scent'?all:all.filter(r=>hdSeasonOK(r.t,cfg)&&(!r.t?.code||cfg.formal!=='رسمي'||r.t.code!=='كاجوال'));
+  const pool=id==='scent'?all:all.filter(r=>hdSeasonOK(r.t,cfg)&&(!r.t?.code||cfg.formal!=='رسمي'||r.t.code!=='كاجوال')&&(id!=='outer'||cfg.weather!=='حار'||![106,107,109,110,120,121,122].includes(Number(r.t?.id||String(r.key||'').split(':').pop()))));
   const ranked=pool.map(r=>({...r,rank:hdOutRank(id,r,cfg,next)})).sort((a,b)=>b.rank-a.rank);
   next[id]=ranked.length?ranked[Math.abs(offset)%Math.min(ranked.length,3)]:null;
  }
