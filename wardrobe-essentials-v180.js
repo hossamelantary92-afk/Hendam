@@ -206,6 +206,8 @@ hdOutRank=function(slot,r,cfg,next){let score=h230StudioRank(slot,r,cfg,next);if
 /* Occasion-aware ranking shared with the guide. */
 const h231StudioRank=hdOutRank;
 hdOutRank=function(slot,r,cfg,next){let score=h231StudioRank(slot,r,cfg,next);if(r.scent)return score;const id=Number(r.t?.id||String(r.key||'').split(':').pop());return score+h231Piece(id,h231Code(cfg))};
+const h232StudioRank=hdOutRank;
+hdOutRank=function(slot,r,cfg,next){let score=h232StudioRank(slot,r,cfg,next);if(r.scent||slot!=='outer')return score;const id=Number(r.t?.id||String(r.key||'').split(':').pop()),top=Number(next.top?.t?.id||String(next.top?.key||'').split(':').pop());return score+h232Layer(top,id)+h232Weather(id,cfg.weather,h231Code(cfg))};
 const h207Name=r=>hdGet(r.key).ar+' · '+h224Color(r);
 const h209OriginalMedia=l=>'<div class="h207-board">'+l.pieces.map((r,i)=>'<div class="h207-slot h207-slot-'+i+'"><img src="'+hdEsc(h185Photo(r))+'" alt="'+hdEsc(h207Name(r))+'" loading="lazy" decoding="async"></div>').join('')+'</div>';
 /* v210: integrated flat lays for all curated outfits; optional accessories are not counted as core pieces. */
