@@ -159,7 +159,7 @@ function h119Outfits(anchor,tone,fit='straight'){
     const ids=parts.map(x=>x[0]);if(new Set(ids).size!==ids.length)return;
     const key=ids.slice().sort((a,b)=>a-b).join('-');
     if(seen.has(key))return;
-    const quality=h229Look(parts),proportion=h230Look(parts,anchor,fit),dress=h231GuideCode(profile),layering=h232Look(parts);seen.add(key);out.push({parts,label,reason:[reason,...quality.notes,proportion.note,layering.note,h231Note(dress)].filter(Boolean).join(' '),score:score+quality.score+proportion.score+layering.score+parts.reduce((n,[id])=>n+(id===anchor?0:h231Piece(id,dress)),0),full});
+    const quality=h229Look(parts),proportion=h230Look(parts,anchor,fit),dress=h231GuideCode(profile),layering=h232Look(parts);seen.add(key);out.push({parts,label,reason:[reason,...quality.notes,proportion.note,layering.note,h231Note(dress)].filter(Boolean).join(' '),score:score+quality.score+proportion.score+layering.score+parts.reduce((n,[id,c])=>n+(h227Exact(id,c)?2:0),0)+parts.reduce((n,[id])=>n+(id===anchor?0:h231Piece(id,dress)),0),full});
   };
   // Exact visual examples: never pretend a differently colored photo matches.
   if(role!=='detail'){
