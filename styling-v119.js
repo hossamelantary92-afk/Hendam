@@ -13,8 +13,18 @@ const h119Ref = id => {
   return h114Palette(t).includes(name)?name:({'نبيتي':'خمري','أزرق فاتح':'لبني','بني فاتح':'عسلي'}[name]||name);
 };
 const h119ToneMap=new Map(hdItems.map(t=>[Number(t.id),h114Palette(t)]));
-const h119Tones = id => h119ToneMap.get(Number(id))||[];
-const h119Swatch = name => '<span class="h119-color-pill"><i style="background:'+(hcPalette[name]||'#888')+'"></i>'+h119E(name)+'</span>';
+/* v227: exact catalogue variants take priority over illustrative colors. */
+const h227Aliases={'نبيتي':'خمري','أخضر غامق':'أخضر داكن','بني فاتح':'عسلي','بني غامق':'بني داكن','كحلي غامق':'كحلي داكن','أبيض × لبني':'لبني مخطط'};
+function h227Variants(id){return h180Essentials.filter(r=>r.id===Number(id)&&h185Photo(r))}
+function h227Label(r){return r.color==='أبيض × لبني'?'لبني مخطط':h224Color(r)}
+function h227Exact(id,tone){const v=h227Variants(id);return v.find(r=>h227Label(r)===tone)||v.find(r=>r.color===tone||h227Aliases[r.color]===tone)}
+function h227PaletteSync(){for(const r of h180Essentials){const color=h227Label(r),hex=h224Swatch(r);if(hex)hcPalette[color]=hex}hcPalette['لبني مخطط']='linear-gradient(90deg,#fff 50%,#a9c8df 50%)'}
+function h227Normalize(tone){return h226Family(tone==='لبني مخطط'?'لبني':tone==='أخضر داكن'?'أخضر غامق':tone==='خمري'?'نبيتي':tone)}
+const h119Tones=id=>{h227PaletteSync();const v=h227Variants(id),base=h119ToneMap.get(Number(id))||[];const exact=v.map(h227Label);return [...new Set([...exact,...base.filter(c=>!v.some(r=>r.color===c||h227Aliases[r.color]===c)&&hcPalette[c])])]};
+function h227Tone(id,tone){const v=h227Exact(id,tone);return v?h227Label(v):tone}
+function h227Rank(a,b){if(!a)return 1;const x=h227Normalize(a),y=h227Normalize(b);const original=h114Rank(x==='نبيتي'?'خمري':x==='أخضر غامق'?'أخضر داكن':x,y==='نبيتي'?'خمري':y==='أخضر غامق'?'أخضر داكن':y);const match=h226Pairs.find(([u,v])=>u===a&&v===b||u===b&&v===a);return original+(match?match[2]/2:0)}
+function h227Matches(tone,id){return h119Tones(id).filter(c=>h227Rank(tone,c)>0).sort((x,y)=>h227Rank(tone,y)-h227Rank(tone,x))}
+const h119Swatch=name=>'<span class="h119-color-pill"><i style="background:'+(hcPalette[name]||'#888')+'"></i>'+h119E(name)+'</span>';
 const h119OutfitParts = parts => parts.map(([id,c])=>(h119Item(id)?.ar||'')+' '+c).join(' · ');
 const h119FitOptions=[['straight','Straight'],['slim','Slim'],['regular','Regular'],['relaxed','Relaxed'],['tapered','Tapered'],['wide','Wide Leg']];
 const h119Denim=id=>[211,212,213].includes(id);
@@ -57,8 +67,8 @@ function h119TypeScore(anchor,id,fit='straight'){
 }
 function h119Ranked(anchor,ids,tone,fit='straight'){
   return ids.map(id=>{
-    const colors=h114Matches(tone,h119Item(id));
-    const type=h119TypeScore(anchor,id,fit),rank=colors.length?Math.max(...colors.map(c=>h114Rank(tone,c))):0;
+    const colors=h227Matches(tone,id);
+    const type=h119TypeScore(anchor,id,fit),rank=colors.length?Math.max(...colors.map(c=>h227Rank(tone,c))):0;
     return {id,colors,type,rank,score:type+rank*2};
   }).sort((a,b)=>b.score-a.score||a.id-b.id);
 }
@@ -109,10 +119,10 @@ const h119ColorChoiceCache=new Map();
 function h119ChooseColor(id,tone,previous=[],option=0){
   const ck=id+':'+tone+':'+previous.join(',')+':'+option;
   if(h119ColorChoiceCache.has(ck))return h119ColorChoiceCache.get(ck);
-  const ref=h119Ref(id),colors=h119Tones(id),candidates=h114Matches(tone,h119Item(id));
+  const ref=h119Ref(id),colors=h119Tones(id),candidates=h227Matches(tone,id);
   const list=candidates.length?candidates:colors;
   if(!list.length)return ref||'';
-  const score=c=>h114Rank(tone,c)*4+previous.reduce((n,p)=>n+h114Rank(p,c),0)*1.2+(c===ref?4:0)+(c!==tone?1:0);
+  const score=c=>h227Rank(tone,c)*4+previous.reduce((n,p)=>n+h227Rank(p,c),0)*1.2+(h227Exact(id,c)?5:c===ref?2:0)+(c!==tone?1:0);
   const ordered=list.slice().sort((a,b)=>score(b)-score(a));
   const color=ordered[Math.min(option,ordered.length-1)]||ordered[0];
   if(h119ColorChoiceCache.size>2000)h119ColorChoiceCache.clear();
@@ -193,37 +203,9 @@ function h119Outfits(anchor,tone,fit='straight'){
   return selected;
 }
 const h119PreviewCache=new Map();
-function h119Preview(id,tone){
-  const t=h119Item(id),ref=h119Ref(id);if(!t)return '';
-  const type=hd33Type({t,key:t.key,owned:false}),key=hd90Key(tone);
-  const simulated=!!type&&!!key&&hd33Engine()?.palette(type).includes(key)&&ref!==tone;
-  return '<div class="h119-preview" data-h119-id="'+id+'" data-h119-tone="'+h119E(tone)+'" '+(simulated?'data-h119-sim="'+h119E(type)+'" data-h119-key="'+h119E(key)+'"':'')+'>'+hdPhoto(t)+'<span class="h119-preview-color">'+(ref===tone?'نفس لون الصورة':ref?'الصورة: '+h119E(ref):'صورة مرجعية')+'</span></div>';
-}
-async function h119PaintPreviews(root){
-  for(const el of root.querySelectorAll('[data-h119-sim]')){
-    if(!el.isConnected||!root.isConnected)continue;
-    // Only process a visible expanded board; other boards retain honest photos.
-    if(el.closest('details:not([open])'))continue;
-    const cacheKey=el.dataset.h119Id+':'+el.dataset.h119Key;
-    try{
-      let url=h119PreviewCache.get(cacheKey);
-      if(!url){
-        await new Promise(r=>requestAnimationFrame(r));
-        if(!el.isConnected||!root.isConnected)continue;
-        const cv=document.createElement('canvas');
-        if(!await hd33PaintCanvas(cv,el.dataset.h119Sim,el.dataset.h119Key))continue;
-        const mini=document.createElement('canvas');const scale=Math.min(1,400/Math.max(cv.width,cv.height));mini.width=Math.max(1,Math.round(cv.width*scale));mini.height=Math.max(1,Math.round(cv.height*scale));mini.getContext('2d').drawImage(cv,0,0,mini.width,mini.height);
-        url=mini.toDataURL('image/webp',.86);
-        h119PreviewCache.set(cacheKey,url);
-        if(h119PreviewCache.size>32)h119PreviewCache.delete(h119PreviewCache.keys().next().value);
-      }
-      if(el.isConnected&&root.isConnected){
-        const im=el.querySelector('img');if(im){im.src=url;im.alt=h119Item(el.dataset.h119Id)?.ar+' · محاكاة لون '+el.dataset.h119Tone}
-        el.querySelector('.h119-preview-color').textContent='محاكاة: '+el.dataset.h119Tone;
-      }
-    }catch{/* Reference photo and label are the safe, always available fallback. */}
-  }
-}
+function h227Silhouette(id,tone){const role=h119Role(id),color=hcPalette[tone]||'#888';const fill=/^#[0-9a-f]{6}$/i.test(color)?color:tone==='لبني مخطط'?'#a9c8df':'#888';const shapes={top:'M35 12L21 18 5 40 19 51 28 39V88H72V39L81 51 95 40 79 18 65 12Q50 25 35 12Z',outer:'M35 9L19 17 8 83 24 88 31 48 30 93H70L69 48 76 88 92 83 81 17 65 9 50 29Z',bottom:'M24 8H76L82 92H57L50 39 43 92H18Z',shoe:'M8 58Q27 53 43 28L58 35 66 54 85 48Q94 52 94 76H8Z',watch:'M42 5H58V29H42ZM42 71H58V95H42ZM50 25A25 25 0 1 0 50 75A25 25 0 1 0 50 25',extra:'M20 40H80V60H20Z',suit:'M31 9L13 20 7 78 20 82 26 43V86H54V43L61 82 70 78 64 20 49 9 40 29ZM73 12H95L98 91H89L84 44 80 91H70Z',detail:'M15 28H85V72H15Z'};return '<svg viewBox="0 0 100 100" role="img" aria-label="'+h119E('رسم لوني: '+tone)+'" style="display:block;width:100%;height:auto;aspect-ratio:1;max-height:180px;background:#f1e8da;border-radius:8px"><path d="'+(shapes[role]||shapes.detail)+'" fill="'+fill+'" stroke="#81756a" stroke-width="1.4" stroke-linejoin="round"/></svg>'}
+function h119Preview(id,tone){const t=h119Item(id);if(!t)return '';h227PaletteSync();const v=h227Exact(id,tone),ref=h119Ref(id),same=ref===tone&&!v&&!h227Variants(id).length;const label=v?'صورة مطابقة':same?'صورة مرجعية بنفس اللون':'رسم لوني · الصورة غير متوفرة';return '<div class="h119-preview" data-h119-id="'+id+'" data-h119-tone="'+h119E(tone)+'">'+(v?'<img src="'+h119E(h185Photo(v))+'" alt="'+h119E(t.ar+' · '+h227Label(v))+'" loading="lazy" decoding="async">':same?hdPhoto(t):h227Silhouette(id,tone))+'<span class="h119-preview-color">'+label+'</span></div>'}
+async function h119PaintPreviews(root){/* Exact images and labelled illustrations require no asynchronous recoloring. */}
 function h119OutfitCard(look,index){
   const full=look.full,parts=look.parts;
   return '<details class="h119-outfit-card" '+(index===0?'open':'')+'><summary><span class="h119-num">0'+(index+1)+'</span><div><b>'+h119E(look.label)+'</b><small>'+h119E(parts.slice(0,3).map(([id,c])=>c).join(' × '))+'</small></div><span class="h119-tier">'+(index===0?'اختيار مقترح':'بديل')+'</span></summary><div class="h119-outfit-body">'+(full?'<div class="h119-exact-look"><img src="'+h119SchoolImage(full.school,full.index)+'" alt="'+h119E(full.look[0])+'" width="500" height="625" loading="'+(index===0?'eager':'lazy')+'" decoding="async"><div><b>'+h119E(full.look[0])+'</b><p>'+h119E(full.look[4])+'</p><small>مثال تعليمي كامل</small></div></div>':'')+'<div class="h119-outfit-board">'+parts.map(([id,c])=>'<button type="button" data-h119-item="'+id+'">'+h119Preview(id,c)+'<b>'+h119E(h119Item(id).ar)+'</b>'+h119Swatch(c)+'</button>').join('')+'</div><p class="h119-reason"><b>ليه مناسب؟</b> '+h119E(look.reason)+'</p></div></details>';
@@ -234,7 +216,7 @@ function h119Guide(seed=null,chosenTone=null){
   let id=h119Item(Number(seed))?Number(seed):3,category=Math.max(0,h107Cats.findIndex(([a,b])=>id>=a&&id<=b)),tone='',fit='straight',pickerOpen=!seed;
   function initialTone(){
     const pal=h119Tones(id),ref=h119Ref(id);
-    return pal.includes(chosenTone)?chosenTone:pal.includes(ref)?ref:pal[0]||'';
+    const selected=h227Tone(id,chosenTone),reference=h227Tone(id,ref);return pal.includes(selected)?selected:pal.includes(reference)?reference:pal[0]||'';
   }
   tone=initialTone();chosenTone=null;
   panel.innerHTML='<section class="hd-card he-article h119-guide"><h2>ألبسها مع إيه؟</h2><div id="h119Anchor"></div><section class="h119-picker" '+(pickerOpen?'':'hidden')+'><input type="search" id="h119Query" placeholder="ابحث عن قطعة" aria-label="ابحث عن قطعة"><div class="h119-tabs">'+h107Cats.map((x,i)=>'<button type="button" data-h119-cat="'+i+'" aria-pressed="'+(i===category)+'">'+h119E(x[2])+'</button>').join('')+'</div><p class="h119-count" role="status"></p><div class="h119-pick-grid"></div></section><div id="h119Results"></div></section>';
@@ -250,13 +232,13 @@ function h119Guide(seed=null,chosenTone=null){
   }
   function paintResult(){
     const pal=h119Tones(id),groups=h107Cats.map(([a,b,name])=>({name,items:h119Ranked(id,h119RawPairs(id,fit).filter(x=>x>=a&&x<=b),tone,fit)})).filter(g=>g.items.length),looks=h119Outfits(id,tone,fit);
-    result.innerHTML='<section class="h119-tone-box"><h3>اختار لون القطعة</h3><div class="h119-tones">'+pal.map(c=>'<button type="button" data-h119-tone-pick="'+h119E(c)+'" aria-pressed="'+(c===tone)+'"><i style="background:'+hcPalette[c]+'"></i><small>'+h119E(c)+'</small></button>').join('')+'</div><p class="h119-note">اللون في الدائرة هو المقترح؛ صورة القطعة مرجعية أو محاكاة موضّحة.</p></section>'+
+    result.innerHTML='<section class="h119-tone-box"><h3>اختار لون القطعة</h3><div class="h119-tones">'+pal.map(c=>'<button type="button" data-h119-tone-pick="'+h119E(c)+'" aria-pressed="'+(c===tone)+'"><i style="background:'+hcPalette[c]+'"></i><small>'+h119E(c)+'</small></button>').join('')+'</div><p class="h119-note">الصور المطابقة بتتغير مع اللون؛ الرسم اللوني للدرجات اللي ملهاش صورة.</p></section>'+
       (h119Denim(id)?'<label class="h119-fit-label">قصة الجينز<select id="h119Fit">'+h119FitOptions.map(([k,l])=>'<option value="'+k+'" '+(fit===k?'selected':'')+'>'+l+'</option>').join('')+'</select></label>':'')+
       (id>=301&&id<=325?'<button class="h119-sock-inline" data-h119-socks="'+id+'"><b>الشراب المناسب</b><span>'+h119E(h111Sock(id))+' ‹</span></button>':'')+
       '<div class="h119-section-head"><h3>أطقم مقترحة</h3><small>'+looks.length+' اختيارات</small></div>'+
       (looks.length?looks.map(h119OutfitCard).join(''):'<p class="h119-empty">لسه مفيش طقم كامل موثوق للقطعة دي. اختار من ترشيحات القطع تحت بدل ما نعرض تنسيق مش دقيق.</p>')+
       '<div class="h119-section-head"><h3>قطع تمشي معاها</h3><small>مرتبة حسب النوع واللون</small></div>'+
-      groups.map(g=>{const cs=[...new Set(g.items.flatMap(x=>x.colors))].sort((a,b)=>h114Rank(tone,b)-h114Rank(tone,a));return '<details class="h119-piece-group"><summary><div><b>'+h119E(g.name)+'</b><small>'+g.items.length+' قطعة</small></div><span class="h119-summary-colors">'+cs.slice(0,4).map(c=>'<i title="'+h119E(c)+'" style="background:'+hcPalette[c]+'"></i>').join('')+(cs.length>4?'<small>+'+(cs.length-4)+'</small>':'')+'</span></summary><div class="h119-related-grid">'+g.items.map((r,i)=>{const t=h119Item(r.id);return '<button type="button" data-h119-item="'+r.id+'">'+hdPhoto(t)+'<b>'+h119E(t.ar)+'</b><small class="h119-tier" data-level="'+(i<2?'best':'other')+'">'+(i<2?'اختيار قوي':'ينفع')+'</small><div class="h119-card-tones">'+r.colors.slice(0,4).map(h119Swatch).join('')+(!r.colors.length?'<small>جرّب درجة محايدة</small>':'')+'</div></button>'}).join('')+'</div></details>'}).join('')+
+      groups.map(g=>{const cs=[...new Set(g.items.flatMap(x=>x.colors))].sort((a,b)=>h227Rank(tone,b)-h227Rank(tone,a));return '<details class="h119-piece-group"><summary><div><b>'+h119E(g.name)+'</b><small>'+g.items.length+' قطعة</small></div><span class="h119-summary-colors">'+cs.slice(0,4).map(c=>'<i title="'+h119E(c)+'" style="background:'+hcPalette[c]+'"></i>').join('')+(cs.length>4?'<small>+'+(cs.length-4)+'</small>':'')+'</span></summary><div class="h119-related-grid">'+g.items.map((r,i)=>{const t=h119Item(r.id);return '<button type="button" data-h119-item="'+r.id+'">'+h119Preview(r.id,r.colors[0]||h119Tones(r.id)[0])+'<b>'+h119E(t.ar)+'</b><small class="h119-tier" data-level="'+(i<2?'best':'other')+'">'+(i<2?'اختيار قوي':'ينفع')+'</small><div class="h119-card-tones">'+r.colors.slice(0,4).map(h119Swatch).join('')+(!r.colors.length?'<small>جرّب درجة محايدة</small>':'')+'</div></button>'}).join('')+'</div></details>'}).join('')+
       '<p class="h119-avoid"><b>خلي بالك:</b> '+h119E(h119Item(id)?.avoid||'راجع الخامة والقصة والمناسبة؛ توافق الألوان لوحده مش كفاية.')+'</p>'+
       (hcGuides.some(g=>g[0]===id)?'<button type="button" data-h107-looks="'+id+'">شوف الأنماط اللونية للقطعة ‹</button>':'');
     h119PaintPreviews(root);
@@ -269,7 +251,7 @@ function h119Guide(seed=null,chosenTone=null){
     if('h119Toggle'in d){toggle(!pickerOpen);return}
     if('h119Cat'in d){category=Number(d.h119Cat);q.value='';paintPicker();return}
     if('h119Select'in d){id=Number(d.h119Select);category=Math.max(0,h107Cats.findIndex(([a,b])=>id>=a&&id<=b));tone=initialTone();chosenTone=null;fit='straight';pickerOpen=false;picker.hidden=true;refresh();anchor.querySelector('[data-h119-toggle]')?.focus({preventScroll:true});return}
-    if('h119TonePick'in d){tone=d.h119TonePick;paintAnchor();paintResult();return}
+    if('h119TonePick'in d&&h119Tones(id).includes(d.h119TonePick)){tone=d.h119TonePick;paintAnchor();paintResult();return}
   });
   root.addEventListener('change',e=>{if(e.target.id==='h119Fit'){fit=e.target.value;paintResult()}});
   root.addEventListener('toggle',e=>{if(e.target.classList.contains('h119-outfit-card')&&e.target.open){root.querySelectorAll('.h119-outfit-card[open]').forEach(x=>{if(x!==e.target)x.open=false});h119PaintPreviews(e.target)}if(e.target.classList.contains('h119-piece-group')&&e.target.open){root.querySelectorAll('.h119-piece-group[open]').forEach(x=>{if(x!==e.target)x.open=false})}},true);
@@ -360,14 +342,14 @@ function h119Nearest(hex){
   const v=rgb(hex);return Object.entries(hcPalette).filter(([k,h])=>/^#[0-9a-f]{6}$/i.test(h)&&!['شفاف','ذهبي','فضي','روز جولد'].includes(k)).map(([k,h])=>[k,rgb(h).reduce((n,x,i)=>n+(x-v[i])**2,0)]).sort((a,b)=>a[1]-b[1])[0][0];
 }
 function h119WheelExamples(palette,mode){
-  if(!palette.length)return '';
+  h227PaletteSync();if(!palette.length)return '';
   const tone=h119Nearest(palette[0].hex);
-  const ids=[3,7,1,21,206,24].filter(id=>h119Tones(id).includes(tone)).slice(0,3);
+  const ids=[...new Set(h180Essentials.filter(r=>h227Label(r)===tone&&h185Photo(r)).map(r=>r.id))].slice(0,3);
   const exact=ids.length?ids:[3,7,21];
   const match=palette.map(x=>h119Nearest(x.hex));
   const samples=exact.map(id=>{
     const pal=h119Tones(id),chosen=pal.includes(tone)?tone:h119ChooseColor(id,tone);
-    return '<button data-h119-guide-item="'+id+'" data-h119-guide-tone="'+h119E(chosen)+'">'+hePhoto(id)+'<b>'+h119E(h119Item(id).ar)+'</b>'+h119Swatch(chosen)+'</button>'
+    return '<button data-h119-guide-item="'+id+'" data-h119-guide-tone="'+h119E(chosen)+'">'+h119Preview(id,chosen)+'<b>'+h119E(h119Item(id).ar)+'</b>'+h119Swatch(chosen)+'</button>'
   }).join('');
   const examples=h119LooksFlat.map(x=>({x,score:x.parts.filter(([,c])=>match.includes(c)).length})).filter(x=>x.score>=2).sort((a,b)=>b.score-a.score).slice(0,2);
   return '<section class="h119-wheel-practice"><h3>طبّق الألوان على لبسك</h3><p>أقرب درجات عملية في المكتبة: '+match.map(h119E).join(' · ')+' (تقريب بصري)</p><div class="h119-wheel-pieces">'+samples+'</div>'+(examples.length?'<div class="h119-wheel-looks">'+examples.map(({x})=>'<button data-h119-school="'+x.school.slug+'"><img src="'+h119SchoolImage(x.school,x.index)+'" alt="'+h119E(x.look[0])+'" loading="lazy" width="500" height="625"><span>'+h119E(x.look[0])+'</span></button>').join('')+'</div>':'')+'</section>';
