@@ -15,10 +15,10 @@ const h119Ref = id => {
 const h119ToneMap=new Map(hdItems.map(t=>[Number(t.id),h114Palette(t)]));
 /* v227: exact catalogue variants take priority over illustrative colors. */
 const h227Aliases={'نبيتي':'خمري','أخضر غامق':'أخضر داكن','بني فاتح':'عسلي','بني غامق':'بني داكن','كحلي غامق':'كحلي داكن','أبيض × لبني':'لبني مخطط'};
-function h227Variants(id){return h180Essentials.filter(r=>r.id===Number(id)&&h185Photo(r))}
+const h236Variants=new Map();function h227Variants(id){id=Number(id);if(!h236Variants.has(id))h236Variants.set(id,h180Essentials.filter(r=>r.id===id&&h185Photo(r)));return h236Variants.get(id)}
 function h227Label(r){return r.color==='أبيض × لبني'?'لبني مخطط':h224Color(r)}
 function h227Exact(id,tone){const v=h227Variants(id);return v.find(r=>h227Label(r)===tone)||v.find(r=>r.color===tone||h227Aliases[r.color]===tone)}
-function h227PaletteSync(){for(const r of h180Essentials){const color=h227Label(r),hex=h224Swatch(r);if(hex)hcPalette[color]=hex}hcPalette['لبني مخطط']='linear-gradient(90deg,#fff 50%,#a9c8df 50%)'}
+let h236PaletteReady=false;function h227PaletteSync(){if(h236PaletteReady)return;for(const r of h180Essentials){const color=h227Label(r),hex=h224Swatch(r);if(hex)hcPalette[color]=hex}hcPalette['لبني مخطط']='linear-gradient(90deg,#fff 50%,#a9c8df 50%)';h236PaletteReady=true}
 function h227Normalize(tone){return h226Family(tone==='لبني مخطط'?'لبني':tone==='أخضر داكن'?'أخضر غامق':tone==='خمري'?'نبيتي':tone)}
 const h119Tones=id=>{h227PaletteSync();const v=h227Variants(id),base=h119ToneMap.get(Number(id))||[];const exact=v.map(h227Label);return [...new Set([...exact,...base.filter(c=>!v.some(r=>r.color===c||h227Aliases[r.color]===c)&&hcPalette[c])])]};
 function h227Tone(id,tone){const v=h227Exact(id,tone);return v?h227Label(v):tone}
