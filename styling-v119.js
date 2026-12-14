@@ -52,6 +52,10 @@ const heavy=/صوف ثقيل|كشمير|فلانيل|كوردروي|فرو|flann
 const linen=/كتان|linen|seersucker/i.test(m+' '+name);const knit=/تريكو|knit|sweater|cardigan/i.test(m+' '+name);const sport=[215,321,408,409,410].includes(Number(id));return {pattern,heavy,linen,knit,sport}}
 function h229Pair(a,b){let n=0;if(a.pattern!=='plain'&&b.pattern!=='plain')n-=7;else if(a.pattern!==b.pattern)n+=2;if(a.heavy&&b.linen||b.heavy&&a.linen)n-=6;if(a.linen&&b.linen)n+=2;if(a.knit&&b.heavy||b.knit&&a.heavy)n+=2;if(a.sport&&b.sport)n+=2;return n}
 function h229Look(parts){const traits=parts.map(([id,c])=>h229Traits(id,c,h119Item(id)));let score=0;for(let i=0;i<traits.length;i++)for(let j=i+1;j<traits.length;j++)score+=h229Pair(traits[i],traits[j]);const notes=[];if(traits.some(x=>x.pattern!=='plain'))notes.push(traits.filter(x=>x.pattern!=='plain').length>1?'لو هتجمع نقشات، خليك مع مقاسات مختلفة وألوان هادية.':'خلّي باقي القطع السادة توازن النقشة.');if(traits.some(x=>x.heavy)&&traits.some(x=>x.linen))notes.push('راجع توافق وزن الخامات والجو قبل اللبس.');else if(traits.some(x=>x.linen))notes.push('الكتان الخفيف مناسب للجو الدافي.');else if(traits.some(x=>x.knit)&&traits.some(x=>x.heavy))notes.push('التريكو مع الخامات الأثقل مناسب للطبقات في البرد.');return {score,notes}}
+/* v230: fit preferences apply to explicitly selected cuts, not presumed body measurements. */
+function h230Fit(id,t,selected=''){if([211,212,213].includes(Number(id))&&selected)return selected;const name=(t?.ar||'')+' '+(t?.en||'')+' '+(t?.fit||'');if(/wide leg|baggy|loose|واسع|باجي/i.test(name))return 'wide';if(/relaxed|مريح/i.test(name))return 'relaxed';if(/slim|skinny|ضيق/i.test(name))return 'slim';if(/tapered|carrot/i.test(name))return 'tapered';if(/straight|regular/i.test(name))return 'straight';return ''}
+function h230Pair(a,b,fit=''){const ra=h119Role(a),rb=h119Role(b);const bottom=ra==='bottom'?a:rb==='bottom'?b:null;if(bottom===null)return 0;const other=bottom===a?b:a,role=h119Role(other),cut=h230Fit(bottom,h119Item(bottom),fit);if(!cut)return 0;const wide=['wide','relaxed'].includes(cut),slim=['slim','tapered'].includes(cut);if(role==='shoe'){if(wide)return [319,316,317,312].includes(other)?4:[301,306,322].includes(other)?-3:0;if(slim)return [301,302,307,318,313].includes(other)?3:[317].includes(other)?-3:0;if(cut==='straight')return [318,307,312,313].includes(other)?2:0}if(role==='top'){if(wide&&[3,7,21].includes(other))return 3;if(slim&&[23,24,25].includes(other))return 2}return 0}
+function h230Look(parts,anchor,fit){const bottom=parts.find(([id])=>h119Role(id)==='bottom');if(!bottom)return {score:0,note:''};const cut=h230Fit(bottom[0],h119Item(bottom[0]),bottom[0]===anchor?fit:'');const score=parts.reduce((n,[id])=>id===bottom[0]?n:n+h230Pair(bottom[0],id,bottom[0]===anchor?fit:''),0);const note=['wide','relaxed'].includes(cut)?'وازن وسع البنطلون بقطعة علوية مرتبة وحذاء بحجم مناسب؛ مش لازم كل القطع تكون ضيقة أو واسعة.':['slim','tapered'].includes(cut)?'اختار حذاء بحجم متوازن مع فتحة البنطلون، وراجع الراحة عند الحركة.':cut==='straight'?'القصة المستقيمة مرنة؛ راجع طول البنطلون وتناسقه مع الحذاء.':'';return {score,note}}
 function h119TypeScore(anchor,id,fit='straight'){
   const a=h119Item(anchor),b=h119Item(id);
   if(!a||!b)return 0;
@@ -69,7 +73,7 @@ function h119TypeScore(anchor,id,fit='straight'){
   if(anchor===220&&[324,325,323,9,8].includes(id))score+=14;
   if(anchor===215&&[23,24,25,319,321,318].includes(id))score+=8;
   if(h119Denim(anchor)&&fit==='wide'&&[319,316,317,5,23,24].includes(id))score+=4;
-  return score;
+  return score+h230Pair(anchor,id,h119Denim(anchor)?fit:'');
 }
 function h119Ranked(anchor,ids,tone,fit='straight'){
   return ids.map(id=>{
@@ -146,7 +150,7 @@ function h119Outfits(anchor,tone,fit='straight'){
     const ids=parts.map(x=>x[0]);if(new Set(ids).size!==ids.length)return;
     const key=ids.slice().sort((a,b)=>a-b).join('-');
     if(seen.has(key))return;
-    const quality=h229Look(parts);seen.add(key);out.push({parts,label,reason:[reason,...quality.notes].join(' '),score:score+quality.score,full});
+    const quality=h229Look(parts),proportion=h230Look(parts,anchor,fit);seen.add(key);out.push({parts,label,reason:[reason,...quality.notes,proportion.note].filter(Boolean).join(' '),score:score+quality.score+proportion.score,full});
   };
   // Exact visual examples: never pretend a differently colored photo matches.
   if(role!=='detail'){
