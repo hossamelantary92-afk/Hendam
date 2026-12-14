@@ -203,6 +203,9 @@ const h229StudioRank=hdOutRank;
 hdOutRank=function(slot,r,cfg,next){let score=h229StudioRank(slot,r,cfg,next);if(r.scent)return score;const id=Number(r.t?.id||String(r.key||'').split(':').pop());const trait=h229Traits(id,r.color,r.t);for(const k of ['top','bottom','outer','shoe']){const other=next[k];if(k===slot||!other)continue;const oid=Number(other.t?.id||String(other.key||'').split(':').pop());score+=h229Pair(trait,h229Traits(oid,other.color,other.t))}if(cfg.weather==='حار'&&trait.heavy)score-=10;if(cfg.weather==='بارد'&&trait.linen)score-=6;return score};
 const h230StudioRank=hdOutRank;
 hdOutRank=function(slot,r,cfg,next){let score=h230StudioRank(slot,r,cfg,next);if(r.scent)return score;const id=Number(r.t?.id||String(r.key||'').split(':').pop());if(slot==='shoe'&&next.bottom){const bid=Number(next.bottom.t?.id||String(next.bottom.key||'').split(':').pop());const fit=next.bottom.fit||next.bottom.t?.fit||'';score+=h230Pair(bid,id,['wide','relaxed','slim','tapered','straight','regular'].includes(fit)?fit:'')}return score};
+/* Occasion-aware ranking shared with the guide. */
+const h231StudioRank=hdOutRank;
+hdOutRank=function(slot,r,cfg,next){let score=h231StudioRank(slot,r,cfg,next);if(r.scent)return score;const id=Number(r.t?.id||String(r.key||'').split(':').pop());return score+h231Piece(id,h231Code(cfg))};
 const h207Name=r=>hdGet(r.key).ar+' · '+h224Color(r);
 const h209OriginalMedia=l=>'<div class="h207-board">'+l.pieces.map((r,i)=>'<div class="h207-slot h207-slot-'+i+'"><img src="'+hdEsc(h185Photo(r))+'" alt="'+hdEsc(h207Name(r))+'" loading="lazy" decoding="async"></div>').join('')+'</div>';
 /* v210: integrated flat lays for all curated outfits; optional accessories are not counted as core pieces. */
